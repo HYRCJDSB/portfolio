@@ -5,17 +5,31 @@
   id      网址里用的名字，只用小写英文、数字和短横线，例如 "tide-museum"
   title   作品名
   year    年份
-  type    "brand" 品牌 / "ui" 界面 / "ill" 插画
+  type    "brand" 品牌 / "ui" 界面 / "ill" 插画 / "web" 交互网页
   client  客户或项目性质
   role    你负责的部分
   text    一两段介绍
   color   这个作品区域的背景色："orange" "lilac" "lime" "ink" "paper"
   cover   封面图路径，例如 "images/tide-museum/cover.jpg"；留空 "" 会用自动生成的图形
   images  作品区域里的更多图片，例如 ["images/tide-museum/01.jpg", "images/tide-museum/02.jpg"]
+  link    （可选）作品的在线网址，会显示一个“打开作品”按钮
 
   下面全部是示例内容，换成你自己的作品即可。
 */
 window.WORKS = [
+  {
+    id: "supernova",
+    title: "SUPERNOVA · 毁灭之美",
+    year: "2026",
+    type: "web",
+    client: "课程项目 · 外层空间主题",
+    role: "概念 · 角色设计 · 数据可视化 · 实时 3D 网页",
+    text: "一场只有超新星自己发光的走秀。19 颗真实超新星的光变曲线（CfA 超新星档案）化身原创外星人模特，沿一条不可逆的单行梯台走过：亮度、颜色和爆炸的那一刻都由数据决定。",
+    color: "ink",
+    cover: "images/supernova/cover.jpg",
+    images: ["images/supernova/01.jpg", "images/supernova/02.jpg", "images/supernova/03.jpg"],
+    link: "https://hyrcjdsb.github.io/supernova/"
+  },
   {
     id: "tide-museum",
     title: "潮汐美术馆",

@@ -114,6 +114,7 @@ nav{display:flex;align-items:center;gap:6px;height:64px}
 .c-lilac{background:var(--lilac);color:var(--inkc)}
 .c-lime{background:var(--lime);color:var(--inkc)}
 .c-ink{background:var(--inkc);color:var(--paperc)}
+.c-ink .btn{border-color:var(--paperc);color:var(--paperc)}.c-ink .btn:hover{background:var(--paperc);color:var(--inkc)}
 .c-paper{background:light-dark(#ffffff,#242027);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
 .note{font-size:13px;color:var(--mute);margin:14px 0 0}
 
@@ -238,9 +239,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <script>
 {
 const W=window.WORKS||[];
-const TYPE={brand:"品牌",ui:"界面",ill:"插画"};
+const TYPE={brand:"品牌",ui:"界面",ill:"插画",web:"交互网页"};
 const COL={orange:"#ff5b14",lilac:"#c7b6ff",lime:"#ddf35a",ink:"#17151a",paper:"#fff8f2"};
-const PILL={brand:"var(--orange)",ui:"var(--lilac)",ill:"var(--lime)"};
+const PILL={brand:"var(--orange)",ui:"var(--lilac)",ill:"var(--lime)",web:"var(--lilac)"};
 const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const safeId=s=>String(s).toLowerCase().replace(/[^a-z0-9-]/g,"-");
 
@@ -305,6 +306,7 @@ document.getElementById("bands").innerHTML=W.map((w,i)=>`<article class="wrap wo
       <h3 class="d">${esc(w.title)}</h3>
       <p>${esc(w.text)}</p>
       <dl><dt>类型</dt><dd>${esc(TYPE[w.type]||"")}</dd><dt>客户</dt><dd>${esc(w.client)}</dd><dt>负责</dt><dd>${esc(w.role)}</dd><dt>年份</dt><dd>${esc(w.year)}</dd></dl>
+      ${/^https:\/\//.test(w.link||"")?`<p><a class="btn" href="${esc(w.link)}" target="_blank" rel="noopener">打开作品 ↗</a></p>`:""}
     </div>
     ${(w.images||[]).length?`<div class="more">${w.images.map(s=>`<img src="${esc(s)}" alt="${esc(w.title)}" loading="lazy">`).join("")}</div>`:""}
   </div>
