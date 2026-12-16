@@ -22,7 +22,7 @@ window.WORKS = [
     cover: "images/supernova/cover.jpg",
     link: "https://hyrcjdsb.github.io/supernova/",
     slides: [
-      { src: "images/supernova/cover.jpg", alt: "黑暗里一扇亮着的门，外星人模特站在门口" },
+      { src: "images/supernova/cover.jpg", alt: "梯台尽头的门里是流动的液态汞，外星人模特正从汞里走出来" },
       { src: "images/supernova/01.jpg", alt: "超新星爆炸时四散的粒子和碎片" },
       { src: "images/supernova/02.jpg", alt: "五种颜色的模特走秀画面并排" }
     ]
