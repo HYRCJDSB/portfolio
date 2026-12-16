@@ -3,79 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yiran 作品集</title>
-<meta name="description" content="Yiran — 品牌、界面与插画设计师的作品集">
+<title>Yiran Huang 作品集</title>
+<meta name="description" content="Yiran Huang — 字体、图标与品牌视觉设计作品集">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 <style>
-/* VOICE  lively, confident, a designer's own shop window
-   IDEA   a printed sticker sheet / gig-poster run in five flat inks, orange leading
-   PICTURE the looping player: every work full-bleed in its own colour, then each work gets its own band
-   COLOUR orange #ff5b14 dominant, lilac #c7b6ff support, lime #ddf35a accent, ink #17151a, paper #fff8f2
-   TYPE   --display (your own font later; Unbounded until then) + Inter / Noto Sans SC
-   LAYOUT nav; name strip; player full width; index of works; one band per work; about; orange contact band; phone stacks */
-
-/* ▼ 以后换成你自己的字体：把字体文件放进 fonts/ 文件夹，去掉下面的注释，并把 --display 第一个名字改成你的字体名
-@font-face{font-family:"Yiran Display";src:url("fonts/YiranDisplay.woff2") format("woff2");font-weight:100 900;font-display:swap}
-*/
-:root{
-  --display:"Yiran Display","Unbounded","Noto Sans SC",sans-serif;
-  --text:"Inter","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
-  --orange:#ff5b14;--lilac:#c7b6ff;--lime:#ddf35a;--inkc:#17151a;--paperc:#fff8f2;
-  color-scheme:light dark;
-  --bg:light-dark(#fff8f2,#17151a);--ink:light-dark(#17151a,#fff3ea);
-  --mute:light-dark(#6b6370,#b3aab6);--line:light-dark(#eadfd6,#2e2a31);--soft:light-dark(#ffeee2,#221f25);
-}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--text);overflow-x:clip;-webkit-font-smoothing:antialiased}
-img,svg{max-width:100%;display:block}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:8px}
-.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.d{font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
-
-/* nav */
-header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-nav{display:flex;align-items:center;gap:6px;height:64px}
-.logo{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;font-family:var(--display);font-weight:800;font-size:20px}
-.blob{width:28px;height:28px;border-radius:50% 50% 50% 12%;background:var(--orange);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
-.logo:hover .blob{transform:rotate(-90deg)}
-.nl{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;text-decoration:none;font-weight:600}
-.nl:hover{background:var(--soft)}
-.nl.on{background:var(--ink);color:var(--bg)}
-.hi{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--orange);color:var(--inkc);text-decoration:none;font-weight:600;margin-left:4px;white-space:nowrap}
-.hi:hover{background:var(--lime)}
-
-/* name strip */
+/* home only */
 .intro{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:16px 40px;align-items:end;padding-top:clamp(20px,4vw,48px);padding-bottom:clamp(18px,2.5vw,28px)}
-.intro h1{font-size:clamp(56px,11vw,148px);line-height:.9}
+.intro h1{font-size:clamp(52px,10vw,136px);line-height:.9}
 .intro h1 i{font-style:normal;color:var(--orange)}
 .intro p{margin:0 0 .4em;font-size:clamp(17px,1.6vw,20px);max-width:28em}
 .intro p b{font-weight:600;background:linear-gradient(transparent 62%,var(--lime) 62%)}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.tags span{padding:4px 12px;border-radius:999px;font-size:14px;font-weight:600;color:var(--inkc)}
-
-/* player */
-.player{position:relative;margin:0 auto;max-width:1240px;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.stage{position:relative;border-radius:28px;overflow:hidden;background:var(--orange)}
-.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:clamp(380px,64vh,680px)}
+.player{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.stage{position:relative;border-radius:28px;overflow:hidden;background:var(--inkc)}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:clamp(380px,66vh,700px)}
 .track::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;scroll-snap-align:start;position:relative;text-decoration:none;color:var(--inkc)}
-.slide .cv{position:absolute;inset:0}
-.slide .cv svg,.slide .cv img{width:100%;height:100%;object-fit:cover}
-.cap{position:absolute;left:clamp(14px,2.4vw,28px);bottom:clamp(14px,2.4vw,28px);right:clamp(14px,2.4vw,28px);display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px}
-.cap .t{background:var(--paperc);color:var(--inkc);border-radius:18px;padding:12px 18px;max-width:100%}
-.cap .t b{display:block;font-family:var(--display);font-size:clamp(20px,2.4vw,30px);line-height:1.1;letter-spacing:-.02em}
-.cap .t small{font-size:14px;color:#6b6370}
-.cap .go{background:var(--inkc);color:var(--paperc);border-radius:999px;padding:10px 18px;font-weight:600;font-size:15px;white-space:nowrap}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide .cp{position:absolute;left:clamp(14px,2.4vw,28px);bottom:clamp(14px,2.4vw,28px);right:clamp(14px,2.4vw,28px);display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px}
+.slide .t{background:var(--paperc);border-radius:18px;padding:12px 18px;max-width:100%}
+.slide .t b{display:block;font-family:var(--display);font-size:clamp(19px,2.3vw,28px);line-height:1.1;letter-spacing:-.02em}
+.slide .t small{font-size:14px;color:#6b6370}
+.slide .go{background:var(--orange);color:var(--inkc);border-radius:999px;padding:10px 18px;font-weight:600;font-size:15px;white-space:nowrap}
 .bars{position:absolute;top:16px;left:16px;right:16px;display:flex;gap:6px;z-index:2}
 .bars button{flex:1;height:22px;border:0;padding:9px 0;background:none;cursor:pointer}
-.bars button i{display:block;height:4px;border-radius:4px;background:rgba(23,21,26,.22);overflow:hidden}
-.bars button i::after{content:"";display:block;height:100%;width:0;background:var(--inkc);border-radius:4px}
+.bars button i{display:block;height:4px;border-radius:4px;background:rgba(255,248,242,.35);overflow:hidden}
+.bars button i::after{content:"";display:block;height:100%;width:0;background:var(--paperc);border-radius:4px}
 .bars button.done i::after{width:100%}
 .bars button.now i::after{animation:fill var(--dur) linear forwards}
 .paused .bars button.now i::after{animation-play-state:paused}
@@ -85,44 +41,28 @@ nav{display:flex;align-items:center;gap:6px;height:64px}
 .ctl div{display:flex;gap:8px}
 .rb{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);background:none;color:var(--ink);font-size:18px;cursor:pointer;display:grid;place-items:center}
 .rb:hover{background:var(--ink);color:var(--bg)}
-
-/* index of works */
-.index{padding-block:clamp(40px,6vw,80px) 8px}
-.index h2{font-size:clamp(32px,4vw,52px);margin-bottom:20px}
-.list{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
-.list a{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:16px;align-items:center;padding:16px 4px;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .25s,background .25s}
-.list a:hover{background:var(--soft);padding-left:16px}
-.list b{font-size:clamp(18px,2vw,22px);font-weight:600}
-.list span{color:var(--mute);font-size:15px;white-space:nowrap}
-.pill{padding:3px 12px;border-radius:999px;font-size:13px;font-weight:600;color:var(--inkc);white-space:nowrap}
-
-/* work bands */
-.work{padding-block:clamp(16px,2vw,24px)}
-.wb{border-radius:28px;padding:clamp(20px,3.4vw,48px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3.4vw,48px);align-items:center}
-.wb.flip{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
-.wb.flip .pic{order:2}
-.pic{border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:rgba(255,255,255,.2)}
-.pic svg,.pic img{width:100%;height:100%;object-fit:cover}
-.wb h3{font-size:clamp(34px,4.6vw,60px);margin-bottom:16px}
-.wb p{margin:0 0 20px;font-size:17px;max-width:30em}
-.wb dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 18px;margin:0;font-size:15px}
-.wb dt{opacity:.65}
-.wb dd{margin:0;font-weight:500}
-.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;grid-column:1/-1}
-.more img{border-radius:14px;width:100%;height:auto}
+.works{padding-block:clamp(48px,7vw,96px) 8px}
+.works>h2{font-size:clamp(32px,4vw,52px);margin-bottom:24px}
+.wcard{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3.4vw,48px);align-items:center;border-radius:28px;padding:clamp(16px,2.6vw,36px);text-decoration:none;margin-bottom:clamp(16px,2vw,24px)}
+.wcard.flip{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.wcard.flip .pic{order:2}
+.wcard .pic{border-radius:18px;overflow:hidden;aspect-ratio:4/3}
+.wcard .pic img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.wcard:hover .pic img{transform:scale(1.03)}
+.wcard h3{font-size:clamp(30px,4vw,52px);margin:10px 0 14px}
+.wcard p{margin:0 0 18px;font-size:17px;max-width:28em}
+.wcard .meta{font-size:14px;opacity:.75;margin:0 0 20px}
+.wcard .go{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:999px;font-weight:600}
+.c-ink{background:var(--inkc);color:var(--paperc)}
+.c-ink .go{background:var(--orange);color:var(--inkc)}
+.c-lime{background:var(--lime);color:var(--inkc)}
+.c-lime .go,.c-orange .go,.c-lilac .go{background:var(--inkc);color:var(--paperc)}
 .c-orange{background:var(--orange);color:var(--inkc)}
 .c-lilac{background:var(--lilac);color:var(--inkc)}
-.c-lime{background:var(--lime);color:var(--inkc)}
-.c-ink{background:var(--inkc);color:var(--paperc)}
-.c-ink .btn{border-color:var(--paperc);color:var(--paperc)}.c-ink .btn:hover{background:var(--paperc);color:var(--inkc)}
-.c-paper{background:light-dark(#ffffff,#242027);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
-.note{font-size:13px;color:var(--mute);margin:14px 0 0}
-
-/* about */
 #about{padding-block:clamp(56px,8vw,120px)}
 .ab{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px)}
 .ab h2{font-size:clamp(32px,4vw,52px);margin-bottom:24px}
-.big{font-family:var(--display);font-weight:700;font-size:clamp(24px,3vw,38px);line-height:1.25;letter-spacing:-.02em;margin:0 0 24px;text-wrap:balance}
+.ab p.big{color:var(--ink);font-family:var(--display);font-weight:700;font-size:clamp(24px,3vw,38px);line-height:1.25;letter-spacing:-.02em;margin:0 0 24px;text-wrap:balance}
 .big em{font-style:normal;color:var(--orange)}
 .ab p{margin:0 0 14px;max-width:34em;color:var(--mute);font-size:17px}
 .side h3{font-size:15px;margin:0 0 12px}
@@ -130,41 +70,15 @@ nav{display:flex;align-items:center;gap:6px;height:64px}
 .side li{padding:8px 14px;border-radius:12px;background:var(--soft);font-size:15px;font-weight:500}
 .side li:nth-child(3n+1){background:var(--orange);color:var(--inkc)}
 .side li:nth-child(4n+2){background:var(--lilac);color:var(--inkc)}
-
-/* contact */
-#contact .box{background:var(--orange);color:var(--inkc);border-radius:28px;padding:clamp(28px,5vw,72px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;position:relative;overflow:hidden}
-#contact h2{font-size:clamp(40px,7vw,96px);line-height:.95;position:relative}
-.dots{position:absolute;right:-40px;top:-40px;width:260px;height:260px;border-radius:50%;background:var(--lime)}
-.lk{display:flex;flex-wrap:wrap;gap:10px;position:relative}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;border:1.5px solid var(--inkc);background:none;color:var(--inkc);text-decoration:none;font:600 15px var(--text);cursor:pointer}
-.btn:hover,.btn.solid{background:var(--inkc);color:var(--paperc)}
-footer{padding-block:28px 40px;color:var(--mute);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
-
-@media(max-width:900px){
-.wb,.wb.flip{grid-template-columns:minmax(0,1fr)}
-.wb.flip .pic{order:0}
-.ab{grid-template-columns:minmax(0,1fr)}
-}
-@media(max-width:720px){
-.intro{grid-template-columns:minmax(0,1fr)}
-#contact .box{grid-template-columns:minmax(0,1fr)}
-}
-@media(max-width:600px){
-.track{height:auto;aspect-ratio:4/5}
-.stage,.wb,#contact .box{border-radius:20px}
-.list a{grid-template-columns:minmax(0,1fr) auto}
-.list a .pill{display:none}
-.nl{padding:0 12px}
-.cap .go{display:none}
-}
-@media(max-width:400px){.hi{display:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.blob,.list a{transition:none}}
+@media(max-width:900px){.wcard,.wcard.flip{grid-template-columns:minmax(0,1fr)}.wcard.flip .pic{order:0}.ab{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.intro{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.track{height:auto;aspect-ratio:4/5}.stage,.wcard{border-radius:20px}.slide .go{display:none}}
+@media(prefers-reduced-motion:reduce){.wcard .pic img{transition:none}}
 </style>
 </head>
 <body>
-<header>
-  <nav class="wrap" aria-label="主导航">
+<header class="top">
+  <nav class="wrap main" aria-label="主导航">
     <a class="logo" href="#top"><span class="blob" aria-hidden="true"></span>Yiran</a>
     <a class="nl" href="#work" data-s="work">Work</a>
     <a class="nl" href="#about" data-s="about">About</a>
@@ -174,49 +88,45 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
 <main id="top">
   <section class="wrap intro" aria-label="简介">
-    <h1 class="d">Yiran<i>.</i></h1>
+    <h1 class="d">Yiran<br>Huang<i>.</i></h1>
     <div>
-      <p>做<b>品牌、界面和插画</b>的设计师。喜欢干净的结构，也喜欢一点出其不意的颜色。</p>
-      <div class="tags"><span style="background:var(--orange)">品牌</span><span style="background:var(--lilac)">界面</span><span style="background:var(--lime)">插画</span></div>
+      <p>做<b>字体、图标和品牌视觉</b>的设计师。喜欢干净的结构，也喜欢一点出其不意。</p>
+      <div class="tags"><span class="pill" style="background:var(--orange)">字体设计</span><span class="pill" style="background:var(--lilac)">图标</span><span class="pill" style="background:var(--lime)">品牌视觉</span></div>
     </div>
   </section>
 
-  <section id="work" aria-label="作品轮播">
+  <section id="work" aria-label="作品">
     <div class="player">
       <div class="stage" id="stage">
-        <div class="bars" id="bars" role="tablist" aria-label="选择作品"></div>
-        <div class="track" id="track" tabindex="0" aria-roledescription="轮播" aria-label="全部作品"></div>
+        <div class="bars" id="bars" role="tablist" aria-label="选择图片"></div>
+        <div class="track" id="track" tabindex="0" aria-roledescription="轮播" aria-label="作品轮播"></div>
       </div>
       <div class="ctl">
         <span class="cnt" id="cnt" aria-live="polite"></span>
         <div>
-          <button class="rb" id="prev" type="button" aria-label="上一个作品">←</button>
+          <button class="rb" id="prev" type="button" aria-label="上一张">←</button>
           <button class="rb" id="play" type="button" aria-label="暂停">❚❚</button>
-          <button class="rb" id="next" type="button" aria-label="下一个作品">→</button>
+          <button class="rb" id="next" type="button" aria-label="下一张">→</button>
         </div>
       </div>
     </div>
 
-    <div class="wrap index">
+    <div class="wrap works">
       <h2 class="d">Work</h2>
-      <ul class="list" id="list"></ul>
+      <div id="cards"></div>
     </div>
-    <div id="bands"></div>
-    <p class="wrap note">目前的作品、客户和介绍都是示例内容，之后换成你自己的。</p>
   </section>
 
   <section id="about" class="wrap ab" aria-labelledby="about-h">
     <div>
       <h2 id="about-h" class="d">About</h2>
       <p class="big">我相信好设计先把事情<em>说清楚</em>，再让人<em>记住</em>。</p>
-      <p>我是 Yiran，一名做品牌、界面和插画的设计师。我喜欢在清晰的结构里放进一点意外：一块大胆的颜色，一个会动的小细节。</p>
-      <p>这里会持续更新我的新作品。如果你有项目想一起做，欢迎来信。</p>
+      <p>我是 Yiran Huang。我最着迷的是字母本身：它的笔画怎么切开、怎么拼回去，同一套规则能不能长成一个图标、一张海报、一整个展览。</p>
+      <p>这里会持续更新我的新作品，每个作品都有单独的一页，记录它是怎么一步步搭起来的。</p>
     </div>
     <div class="side">
       <h3>我做的事</h3>
-      <ul><li>品牌视觉识别</li><li>UI / 产品界面</li><li>设计系统</li><li>插画与海报</li><li>字体设计</li></ul>
-      <h3>常用工具</h3>
-      <ul><li>Figma</li><li>Illustrator</li><li>Photoshop</li><li>Procreate</li><li>Glyphs</li></ul>
+      <ul><li>字体设计</li><li>图标系统</li><li>展览视觉</li><li>品牌视觉识别</li><li>版式设计</li></ul>
     </div>
   </section>
 
@@ -233,91 +143,55 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Yiran</span><a href="#top">回到顶部 ↑</a></div></footer>
+<footer class="end"><div class="wrap"><span>© 2026 Yiran Huang</span><a href="#top">回到顶部 ↑</a></div></footer>
 
 <script src="works.js"></script>
+<script src="assets/site.js"></script>
 <script>
 {
 const W=window.WORKS||[];
-const TYPE={brand:"品牌",ui:"界面",ill:"插画",web:"交互网页"};
-const COL={orange:"#ff5b14",lilac:"#c7b6ff",lime:"#ddf35a",ink:"#17151a",paper:"#fff8f2"};
-const PILL={brand:"var(--orange)",ui:"var(--lilac)",ill:"var(--lime)",web:"var(--lilac)"};
 const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
-const safeId=s=>String(s).toLowerCase().replace(/[^a-z0-9-]/g,"-");
+const url=w=>`work/${encodeURIComponent(w.id)}/`;
 
-/* 没有封面图时自动生成的图形 */
-function cover(w,i){
-  if(w.cover)return `<img src="${esc(w.cover)}" alt="${esc(w.title)}" loading="${i?"lazy":"eager"}">`;
-  const bg=COL[w.color]||COL.orange,others=Object.values(COL).filter(c=>c!==bg);
-  const a=others[i%others.length],b=others[(i+2)%others.length],c=others[(i+1)%others.length];
-  let g="";
-  if(w.type==="brand"){
-    g=`<circle cx="300" cy="320" r="200" fill="${a}"/><rect x="380" y="140" width="300" height="300" rx="150" fill="${b}"/><circle cx="530" cy="290" r="60" fill="${bg}"/>`+
-      [0,1,2,3,4].map(k=>`<rect x="80" y="${470+k*22}" width="${640-k*90}" height="10" rx="5" fill="${c}"/>`).join("");
-  }else if(w.type==="ui"){
-    g=`<rect x="270" y="60" width="260" height="520" rx="40" fill="${COL.ink===bg?COL.paper:COL.ink}"/><rect x="286" y="76" width="228" height="488" rx="28" fill="${a}"/>`+
-      [0,1,2].map(k=>`<circle cx="400" cy="250" r="${150-k*45}" fill="none" stroke="${k===1?b:bg}" stroke-width="18"/>`).join("")+
-      `<rect x="314" y="460" width="172" height="52" rx="26" fill="${b}"/><circle cx="140" cy="150" r="70" fill="${c}"/><rect x="580" y="380" width="150" height="150" rx="30" fill="${b}"/>`;
-  }else{
-    g=`<circle cx="560" cy="210" r="140" fill="${a}"/>`+
-      [0,1,2,3,4,5].map(k=>`<rect x="420" y="${100+k*42}" width="280" height="${16-k*2}" fill="${bg}"/>`).join("")+
-      `<path d="M-20 620 Q 160 330 360 430 T 820 360 L820 620Z" fill="${b}"/><path d="M-20 620 Q 220 470 420 520 T 820 500 L820 620Z" fill="${c}"/>`+
-      [[120,140],[200,90],[300,180],[90,260]].map(([x,y])=>`<path d="M${x} ${y-16} L${x+5} ${y-5} L${x+16} ${y} L${x+5} ${y+5} L${x} ${y+16} L${x-5} ${y+5} L${x-16} ${y} L${x-5} ${y-5}Z" fill="${c}"/>`).join("");
-  }
-  return `<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(w.title)}"><rect width="800" height="600" fill="${bg}"/>${g}</svg>`;
-}
-
-/* 播放器 */
+/* 播放器：所有作品的图片依次轮播 */
+const S=W.flatMap(w=>(w.slides||[]).map(s=>({...s,w})));
 const track=document.getElementById("track"),bars=document.getElementById("bars"),stage=document.getElementById("stage"),cnt=document.getElementById("cnt"),playB=document.getElementById("play");
 const DUR=4500;stage.style.setProperty("--dur",DUR+"ms");
-track.innerHTML=W.map((w,i)=>`<a class="slide" href="#${safeId(w.id)}" aria-label="${esc(w.title)}，第 ${i+1} 个，共 ${W.length} 个"><div class="cv">${cover(w,i)}</div><div class="cap"><div class="t"><b>${esc(w.title)}</b><small>${esc(TYPE[w.type]||"")} · ${esc(w.year)}</small></div><span class="go">查看作品 ↓</span></div></a>`).join("");
-bars.innerHTML=W.map((w,i)=>`<button type="button" role="tab" aria-label="${esc(w.title)}"><i></i></button>`).join("");
-let cur=0,timer=null,playing=!matchMedia("(prefers-reduced-motion: reduce)").matches,hover=false;
+track.innerHTML=S.map((s,i)=>`<a class="slide" href="${url(s.w)}" aria-label="${esc(s.w.title)}：${esc(s.alt)}"><img src="${esc(s.src)}" alt="${esc(s.alt)}" ${i?'loading="lazy"':''}><div class="cp"><div class="t"><b>${esc(s.w.title)}</b><small>${esc((s.w.tags||[]).join(" · "))} · ${esc(s.w.year)}</small></div><span class="go">看设计过程 →</span></div></a>`).join("");
+bars.innerHTML=S.map(s=>`<button type="button" role="tab" aria-label="${esc(s.alt)}"><i></i></button>`).join("");
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let cur=0,timer=null,playing=!RM,hover=false;
 function mark(){
-  [...bars.children].forEach((b,i)=>{b.className=i<cur?"done":"";b.setAttribute("aria-selected",i===cur);});
-  const b=bars.children[cur];if(b){void b.offsetWidth;b.className="now";}
-  cnt.textContent=`${cur+1} / ${W.length}  ${W[cur]?W[cur].title:""}`;
+  [...bars.children].forEach((b,i)=>{b.className=i<cur?"done":"";b.setAttribute("aria-selected",i===cur)});
+  const b=bars.children[cur];if(b){void b.offsetWidth;b.className="now"}
+  cnt.textContent=S[cur]?`${cur+1} / ${S.length}  ${S[cur].w.title}`:"";
 }
-function go(i,smooth=true){
-  if(!W.length)return;cur=(i+W.length)%W.length;
-  track.scrollTo({left:cur*track.clientWidth,behavior:smooth&&!matchMedia("(prefers-reduced-motion: reduce)").matches?"smooth":"auto"});
-  mark();sched();
-}
-function sched(){clearTimeout(timer);const run=playing&&!hover&&!document.hidden;stage.classList.toggle("paused",!run);if(run)timer=setTimeout(()=>go(cur+1),DUR);}
-function setPlay(p){playing=p;playB.textContent=p?"❚❚":"▶";playB.setAttribute("aria-label",p?"暂停":"播放");if(p)mark();sched();}
+function go(i){if(!S.length)return;cur=(i+S.length)%S.length;track.scrollTo({left:cur*track.clientWidth,behavior:RM?"auto":"smooth"});mark();sched()}
+function sched(){clearTimeout(timer);const run=playing&&!hover&&!document.hidden;stage.classList.toggle("paused",!run);if(run)timer=setTimeout(()=>go(cur+1),DUR)}
+function setPlay(p){playing=p;playB.textContent=p?"❚❚":"▶";playB.setAttribute("aria-label",p?"暂停":"播放");mark();sched()}
 document.getElementById("prev").addEventListener("click",()=>go(cur-1));
 document.getElementById("next").addEventListener("click",()=>go(cur+1));
 playB.addEventListener("click",()=>setPlay(!playing));
-bars.addEventListener("click",e=>{const b=e.target.closest("button");if(b)go([...bars.children].indexOf(b));});
+bars.addEventListener("click",e=>{const b=e.target.closest("button");if(b)go([...bars.children].indexOf(b))});
 track.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();go(cur+1)}if(e.key==="ArrowLeft"){e.preventDefault();go(cur-1)}});
 stage.addEventListener("mouseenter",()=>{hover=true;sched()});
 stage.addEventListener("mouseleave",()=>{hover=false;sched()});
 document.addEventListener("visibilitychange",sched);
-let st;track.addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(()=>{const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==cur){cur=i;mark();sched();}},120)},{passive:true});
-const ro=new ResizeObserver(()=>track.scrollTo({left:cur*track.clientWidth}));ro.observe(track);
+let st;track.addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(()=>{const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==cur){cur=i;mark();sched()}},120)},{passive:true});
+const trackRO=new ResizeObserver(()=>track.scrollTo({left:cur*track.clientWidth}));trackRO.observe(track);
 setPlay(playing);
 
-/* 作品目录 + 每个作品的区域 */
-document.getElementById("list").innerHTML=W.map(w=>`<li><a href="#${safeId(w.id)}"><b>${esc(w.title)}</b><span class="pill" style="background:${PILL[w.type]||"var(--soft)"}">${esc(TYPE[w.type]||"")}</span><span>${esc(w.year)}</span></a></li>`).join("");
-document.getElementById("bands").innerHTML=W.map((w,i)=>`<article class="wrap work" id="${safeId(w.id)}">
-  <div class="wb c-${esc(w.color||"orange")}${i%2?" flip":""}">
-    <div class="pic">${cover(w,i)}</div>
-    <div>
-      <h3 class="d">${esc(w.title)}</h3>
-      <p>${esc(w.text)}</p>
-      <dl><dt>类型</dt><dd>${esc(TYPE[w.type]||"")}</dd><dt>客户</dt><dd>${esc(w.client)}</dd><dt>负责</dt><dd>${esc(w.role)}</dd><dt>年份</dt><dd>${esc(w.year)}</dd></dl>
-      ${/^https:\/\//.test(w.link||"")?`<p><a class="btn" href="${esc(w.link)}" target="_blank" rel="noopener">打开作品 ↗</a></p>`:""}
-    </div>
-    ${(w.images||[]).length?`<div class="more">${w.images.map(s=>`<img src="${esc(s)}" alt="${esc(w.title)}" loading="lazy">`).join("")}</div>`:""}
+/* 作品卡片：点进去是单独的过程页 */
+document.getElementById("cards").innerHTML=W.map((w,i)=>`<a class="wcard c-${esc(w.color||"orange")}${i%2?" flip":""}" href="${url(w)}">
+  <div class="pic"><img src="${esc(w.cover)}" alt="${esc(w.title)}" loading="lazy"></div>
+  <div>
+    <div>${(w.tags||[]).map(t=>`<span class="pill" style="background:var(--paperc)">${esc(t)}</span>`).join(" ")}</div>
+    <h3 class="d">${esc(w.title)}</h3>
+    <p>${esc(w.blurb)}</p>
+    <p class="meta">${esc(w.course)} · ${esc(w.year)}</p>
+    <span class="go">看设计过程 →</span>
   </div>
-</article>`).join("");
-
-/* 导航高亮 + 复制邮箱 */
-const links=[...document.querySelectorAll(".nl")];
-const io=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting)links.forEach(l=>l.classList.toggle("on",l.dataset.s===en.target.id))},{rootMargin:"-40% 0px -55% 0px"});
-["work","about"].forEach(id=>io.observe(document.getElementById(id)));
-const mail=document.getElementById("mail");
-mail.addEventListener("click",()=>{const t=mail.textContent,done=m=>{mail.textContent=m;setTimeout(()=>mail.textContent=t,1600)};try{navigator.clipboard.writeText(t).then(()=>done("已复制 ✓"),()=>done(t))}catch(e){done(t)}});
+</a>`).join("");
 }
 </script>
 </body>

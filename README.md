@@ -5,18 +5,22 @@
 ## 文件结构
 
 ```
-index.html   网页本身（版式、颜色、播放器）
-works.js     作品数据 —— 加作品只改这个文件
-images/      作品图片，每个作品一个文件夹，例如 images/tide-museum/cover.jpg
-fonts/       以后放你自己设计的字体
+index.html                         首页：播放器、作品卡片、About、联系
+works.js                           首页用的作品数据（播放器图片、卡片文字）
+work/moma-deconstruction/          作品过程页：The Art of Deconstruction
+work/christmas-iconography/        作品过程页：Christmas Iconography
+assets/site.css  assets/site.js    所有页面共用的样式和交互
+assets/glyphs.js                   Deconstruction 字体的 36 个字形（矢量）
+assets/xmas-icons.js               十个圣诞图标（矢量）
+images/<作品>/                     作品图片
 ```
 
 ## 加一个新作品
 
-1. 在 `images/` 里新建一个文件夹，名字用小写英文，比如 `images/new-brand/`，把封面 `cover.jpg` 和其他图放进去。
-   图片宽度 2000px 左右、单张 500KB 以内最好。
-2. 打开 `works.js`，复制一个 `{ ... }`，改成新作品的信息，`cover` 填 `"images/new-brand/cover.jpg"`。
-3. 保存后网站一两分钟内自动更新。
+1. 在 `images/` 里建一个新文件夹放图片（宽 1800px 左右，单张 500KB 以内）。
+2. 在 `works.js` 里加一条，填标题、标签、简介、卡片图和播放器图片。
+3. 复制 `work/` 里任意一个作品文件夹，改名成新作品的 id，替换里面的文字和图片，写这个作品的过程。
+4. 上传后网站一两分钟内自动更新。
 
 ## 配色
 

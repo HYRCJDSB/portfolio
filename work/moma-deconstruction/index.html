@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Art of Deconstruction · Yiran Huang</title>
+<meta name="description" content="为 John Galliano 解构主题展设计的字体与展览视觉：设计过程拆解">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+/* page-specific: black exhibition panels inside the orange portfolio frame */
+.yh{display:block;height:100%;width:auto;max-width:100%;overflow:visible}
+.spec{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:6px}
+.spec button{aspect-ratio:1;border:0;border-radius:12px;background:#221f25;color:#fff8f2;padding:12px 8px;cursor:pointer;display:grid;place-items:center}
+.spec button:hover,.spec button[aria-pressed=true]{background:var(--orange);color:var(--inkc)}
+.spec button svg{height:100%;width:100%}
+.spec path{transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
+.zoom{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:14px;height:100%;min-height:360px}
+.zoom .gl{background:#fff8f2;border-radius:18px;display:grid;place-items:center;padding:clamp(20px,4vw,48px);min-height:280px}
+.zoom .gl svg{height:clamp(160px,24vw,260px);width:auto;overflow:visible}
+.zoom .gl path{transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
+.zoom p{margin:0;font-size:15px;color:#b3aab6}
+.zoom p b{color:#fff8f2;font-size:17px}
+.dark .seg button{background:#221f25;color:#fff8f2;border-color:#3a3640}
+.dark .seg button[aria-pressed=true]{background:var(--orange);color:#17151a;border-color:var(--orange)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px;color:#b3aab6}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.specwrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(16px,2.4vw,28px)}
+.tester{border-radius:18px;padding:clamp(20px,3vw,40px);min-height:220px;display:flex;align-items:center;overflow-x:auto;transition:background .3s,color .3s}
+.tester.dk{background:#0d0c0f;color:#fff8f2}
+.tester.lt{background:#fff8f2;color:#17151a;box-shadow:inset 0 0 0 1px var(--line)}
+.tester.or{background:var(--orange);color:#17151a}
+.tester .lines{display:grid;gap:.18em;width:100%}
+.tester .lines svg{height:var(--h);width:auto;max-width:none}
+.tex{position:relative;border-radius:18px;overflow:hidden;background:#0d0c0f;aspect-ratio:4/5;max-height:640px;margin-inline:auto;width:100%}
+.tex svg{position:absolute;inset:0;width:100%;height:100%}
+.struct{position:relative;border-radius:18px;overflow:hidden}
+.struct img{width:100%}
+.band{position:absolute;left:0;right:0;border-block:2px solid var(--orange);background:color-mix(in srgb,var(--orange) 22%,transparent);opacity:0;transition:opacity .35s}
+.band span{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:var(--orange);color:var(--inkc);font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.struct.on .band{opacity:1}
+.rules{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.rules li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:14px 16px;border-radius:16px;background:var(--soft)}
+.rules li i{width:28px;height:28px;border-radius:50%;background:var(--orange);color:var(--inkc);font-style:normal;font-weight:700;display:grid;place-items:center;font-size:14px}
+.rules b{display:block}
+.family{display:flex;gap:14px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x proximity;align-items:end}
+.family .shot{flex:none;width:auto;height:clamp(220px,32vw,360px);scroll-snap-align:start;border-radius:12px;background:#0d0c0f}
+.family .shot img{height:100%;width:auto;aspect-ratio:auto}
+.gal .shot{aspect-ratio:var(--ar,4/3)}
+.grp{margin:clamp(28px,4vw,44px) 0 14px;font-size:20px;font-weight:700}
+@media(max-width:900px){.specwrap{grid-template-columns:minmax(0,1fr)}.zoom{min-height:0}}
+@media(max-width:600px){.spec{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.spec button{padding:6px 3px;border-radius:8px}}
+@media(prefers-reduced-motion:reduce){.spec path,.zoom .gl path{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <nav class="wrap main" aria-label="主导航">
+    <a class="logo" href="../../"><span class="blob" aria-hidden="true"></span>Yiran</a>
+    <a class="nl on" href="../../#work">Work</a>
+    <a class="nl" href="../../#about">About</a>
+    <a class="hi" href="../../#contact">Say hi</a>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap p-hero">
+    <a class="crumb" href="../../#work">← 全部作品</a>
+    <h1 class="d">The Art of Deconstruction</h1>
+    <p class="lede">为 John Galliano 的“解构”主题展设计一款会裂开的字体：每个字母都由几块碎片拼成。再用这一款字体，撑起从门票到美术馆外墙的整套展览视觉。</p>
+    <dl class="facts">
+      <div><dt>课程</dt><dd>Intermediate Typography · 26/FA</dd></div>
+      <div><dt>类型</dt><dd>字体设计 · 展览视觉</dd></div>
+      <div><dt>字形</dt><dd>A–Z 与 0–9，共 36 个</dd></div>
+      <div><dt>落地</dt><dd>13 种应用</dd></div>
+    </dl>
+    <p class="note">课程概念项目，并非 MoMA 或 John Galliano 的官方委托；海报上的展期是设定的。</p>
+    <div class="cover"><img src="../../images/moma/09-atrium.jpg" alt="美术馆中庭里的巨幅展览横幅，黑底白字写着 The Art of Deconstruction"></div>
+  </section>
+
+  <nav class="toc" aria-label="本页目录"><div class="wrap">
+    <a href="#concept" data-s="concept">概念</a>
+    <a href="#typeface" data-s="typeface">字体拆解</a>
+    <a href="#tester" data-s="tester">打字试试</a>
+    <a href="#texture" data-s="texture">动态纹理</a>
+    <a href="#system" data-s="system">版式系统</a>
+    <a href="#applications" data-s="applications">应用</a>
+  </div></nav>
+
+  <section class="wrap sec two" id="concept">
+    <div>
+      <p class="kick">概念</p>
+      <h2 class="d">把衣服上的“解构”，搬到字母上</h2>
+    </div>
+    <div class="prose">
+      <p>展览的主角是 Galliano 的一个系列：旧衣服被剪开、翻面、再拼回去，白衬衫的领口被拆散，礼服、沙漏廓形这些高级时装的标志被一件件打破重组。</p>
+      <p>我把同样的动作用在字母上。每个字母先被切成几块，碎片之间留出缺口不去缝合，有的笔画翻转了方向，有的弧线被劈成两半互相错开。读的时候字母还在，但能看见它是怎么被“剪”出来的，就像一件故意露出线头的外套。</p>
+      <p>整套视觉只用黑、白和灰，把所有注意力留给字形本身。</p>
+      <figure class="fig" style="margin-top:18px"><button class="shot" type="button" data-full="../../images/moma/flat-monogram.jpg" data-cap="JG 字标：黑白两版"><img src="../../images/moma/flat-monogram.jpg" alt="JG 字标黑白两版平面稿" width="906" height="1400" style="max-height:420px;width:auto;margin-inline:auto"></button>
+      <figcaption>J 和 G 是整套字里尾巴最长的两个字母，叠在一起成了展览字标，小字的 OHN 和 ALLIANO 贴着它们的弧线排。</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="typeface">
+    <p class="kick">字体拆解</p>
+    <h2 class="d">36 个字形，每个由几块碎片拼成</h2>
+    <div class="two" style="margin-bottom:24px">
+      <div class="prose"><p>切换到“拆开”，每个字母的碎片会向外散开；切到“碎片上色”，能看清一个字母由几块组成。点任意一个字形，右边会放大显示。</p></div>
+      <div class="stats" id="stats" style="margin:0"></div>
+    </div>
+    <div class="panel dark">
+      <div class="toolbar">
+        <div class="seg" role="group" aria-label="显示方式" id="specMode">
+          <button type="button" data-m="whole" aria-pressed="true">完整</button>
+          <button type="button" data-m="apart" aria-pressed="false">拆开</button>
+          <button type="button" data-m="color" aria-pressed="false">碎片上色</button>
+        </div>
+        <div class="legend" id="legend" hidden><span><i style="background:#ff5b14"></i>第 1 块</span><span><i style="background:#c7b6ff"></i>第 2 块</span><span><i style="background:#ddf35a"></i>第 3 块</span><span><i style="background:#7fd8ff"></i>第 4 块</span></div>
+      </div>
+      <div class="specwrap">
+        <div class="spec" id="spec"></div>
+        <div class="zoom">
+          <div class="gl" id="zoomGl"></div>
+          <p id="zoomTx"></p>
+        </div>
+      </div>
+    </div>
+    <div class="two" style="margin-top:clamp(28px,4vw,48px)">
+      <div class="prose">
+        <p><b>粗细反差很大。</b>竖笔又粗又直，弧线却收成发丝一样细的尖角，碎片之间的缺口因此特别明显。</p>
+        <p><b>圆被劈开。</b>C、O、Q 和 0 的圆都被切成左右两片，一片粗一片细，错开半拍。</p>
+      </div>
+      <div class="prose">
+        <p><b>横笔变成小钩子。</b>E、F、H 中间的横笔不再是一条线，而是一块独立的小弯钩，像别在衣服上的一枚扣子。</p>
+        <p><b>保留了衬线。</b>底部的出锋让它仍然带着一点古典时装字体的气质，和 Galliano 的高级定制对得上。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="tester">
+    <p class="kick">打字试试</p>
+    <h2 class="d">用这款字体打一行字</h2>
+    <p class="mute" style="margin:0 0 20px">支持英文字母和数字，其他字符会被跳过。</p>
+    <div class="panel">
+      <div class="toolbar">
+        <label class="ctl" style="flex:2 1 260px"><span>文字</span><input type="text" id="tIn" value="THE ART OF DECONSTRUCTION" maxlength="60" autocomplete="off" spellcheck="false"></label>
+        <label class="ctl"><span>字号 <output id="tSzO"></output></span><input type="range" id="tSz" min="28" max="160" value="72"></label>
+        <label class="ctl"><span>字距 <output id="tTrO"></output></span><input type="range" id="tTr" min="-6" max="40" value="6"></label>
+        <div class="seg" role="group" aria-label="底色" id="tBg">
+          <button type="button" data-b="dk" aria-pressed="true">黑底</button>
+          <button type="button" data-b="lt" aria-pressed="false">白底</button>
+          <button type="button" data-b="or" aria-pressed="false">橙底</button>
+        </div>
+      </div>
+      <div class="tester dk" id="tOut"><div class="lines" id="tLines"></div></div>
+      <div class="seg" role="group" aria-label="示例" id="tPre" style="margin-top:14px">
+        <button type="button">JOHN GALLIANO</button><button type="button">COUTURE</button><button type="button">2027 2028</button><button type="button">FASHION</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec two rev" id="texture">
+    <div>
+      <div class="tex" id="tex" aria-label="用字体本身生成的模糊纹理"></div>
+    </div>
+    <div class="prose">
+      <p class="kick">动态纹理</p>
+      <h2 class="d">背景也是字母</h2>
+      <p>海报背后那层像布料又像漩涡的灰色纹理，材料就是标题里的字母：同一组字被复制很多层，一层层放大或拉长，再模糊掉。前面清楚的字和后面模糊的字是同一种东西，画面里没有别的图像。</p>
+      <p>旁边是用字体本身重现的效果，可以自己调。</p>
+      <div class="toolbar" style="margin-top:18px">
+        <div class="seg" role="group" aria-label="纹理方式" id="xMode">
+          <button type="button" data-m="radial" aria-pressed="true">放射</button>
+          <button type="button" data-m="streak" aria-pressed="false">拉丝</button>
+        </div>
+        <label class="ctl"><span>层数 <output id="xLO"></output></span><input type="range" id="xL" min="0" max="24" value="14"></label>
+        <label class="ctl"><span>模糊 <output id="xBO"></output></span><input type="range" id="xB" min="0" max="12" value="5"></label>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="system">
+    <p class="kick">版式系统</p>
+    <h2 class="d">一套三层结构，适配 13 种尺寸</h2>
+    <div class="two" style="margin-top:20px">
+      <div>
+        <div class="struct" id="struct">
+          <img src="../../images/moma/flat-poster-b.jpg" alt="地铁海报平面稿：顶部三个词，中间标题，底部信息">
+          <div class="band" style="top:2.2%;height:8.4%"><span>页眉：三个词分散排开</span></div>
+          <div class="band" style="top:45.5%;height:12.5%"><span>标题带：两条细线夹住</span></div>
+          <div class="band" style="top:92%;height:6%"><span>页脚：机构与日期</span></div>
+        </div>
+        <button class="btn" type="button" id="structBtn" style="margin-top:14px" aria-pressed="false">显示结构线</button>
+      </div>
+      <div class="prose">
+        <p>所有物料共用同一个骨架，换尺寸时只是拉伸和重新断行：</p>
+        <ul class="rules">
+          <li><i>1</i><div><b>页眉</b>JOHN / GALLIANO / FASHION 三个词，用细线隔开，左中右分散对齐。</div></li>
+          <li><i>2</i><div><b>标题带</b>“THE ART OF DECONSTRUCTION” 被两条细线夹住。横版排成两行；竖版断成 DECON / STRUC / TION 这样的短行，用断行制造“被剪开”的节奏。</div></li>
+          <li><i>3</i><div><b>页脚</b>左边 MoMA，右边展期和开放时间，用最朴素的无衬线小字，和标题拉开距离。</div></li>
+        </ul>
+        <p style="margin-top:16px">背景纹理在横版里横向铺开，在竖版里变成一圈圈的漩涡，结构不变，气氛跟着画幅变。</p>
+      </div>
+    </div>
+    <h3 class="grp">平面稿：同一套规则的 13 个变体</h3>
+    <div class="family" id="family"></div>
+    <p class="cap">左右滑动查看，点击放大。</p>
+  </section>
+
+  <section class="wrap sec" id="applications">
+    <p class="kick">应用</p>
+    <h2 class="d">从门票到美术馆外墙</h2>
+    <div id="apps"></div>
+
+    <a class="next" href="../christmas-iconography/">
+      <div><small>下一个作品</small><b>Christmas Iconography</b></div>
+      <span class="arr" aria-hidden="true">→</span>
+    </a>
+  </section>
+</main>
+
+<footer class="end"><div class="wrap"><span>© 2026 Yiran Huang</span><a href="../../">回到首页 ↑</a></div></footer>
+
+<script src="../../assets/glyphs.js"></script>
+<script>
+{
+const G=window.GLYPHS,YH=window.YH,CAP=YH.CAP;
+const COLS=["#ff5b14","#c7b6ff","#ddf35a","#7fd8ff"];
+const CHARS="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".split("");
+const IMG="../../images/moma/";
+const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+
+/* 单个字形 svg；每块碎片带编号，方便拆开和上色 */
+function glyphSVG(ch,pad=14){
+  const g=G[ch];
+  return `<svg viewBox="${-pad} ${-pad} ${g.w+pad*2} ${CAP+pad*2}" aria-hidden="true">${g.p.map((d,i)=>`<path d="${d}" data-i="${i}" fill="currentColor"/>`).join("")}</svg>`;
+}
+/* 拆开：每块碎片沿着“离字形中心的方向”往外推 */
+function setMode(svg,mode,amt){
+  const paths=[...svg.querySelectorAll("path")];if(!paths.length)return;
+  let cx=0,cy=0,bbs=[];
+  try{bbs=paths.map(p=>p.getBBox())}catch(e){return}
+  const all=bbs.reduce((a,b)=>({x0:Math.min(a.x0,b.x),y0:Math.min(a.y0,b.y),x1:Math.max(a.x1,b.x+b.width),y1:Math.max(a.y1,b.y+b.height)}),{x0:1e9,y0:1e9,x1:-1e9,y1:-1e9});
+  cx=(all.x0+all.x1)/2;cy=(all.y0+all.y1)/2;
+  paths.forEach((p,i)=>{
+    const b=bbs[i],dx=b.x+b.width/2-cx,dy=b.y+b.height/2-cy,len=Math.hypot(dx,dy)||1;
+    const k=mode==="whole"?0:amt;
+    p.style.transform=`translate(${(dx/len*k).toFixed(1)}px,${(dy/len*k).toFixed(1)}px)`;
+    p.setAttribute("fill",mode==="whole"?"currentColor":COLS[i%COLS.length]);
+  });
+}
+
+/* 统计 */
+const total=CHARS.reduce((s,c)=>s+G[c].p.length,0);
+const most=CHARS.filter(c=>G[c].p.length===Math.max(...CHARS.map(c=>G[c].p.length)));
+document.getElementById("stats").innerHTML=`<div><b>${CHARS.length}</b><span>个字形</span></div><div><b>${total}</b><span>块碎片</span></div><div><b>${(total/CHARS.length).toFixed(1)}</b><span>块 / 字形 平均</span></div><div><b>${most.length}</b><span>个字形用到 ${G[most[0]].p.length} 块（${most.join(" ")}）</span></div>`;
+
+/* 字形表 */
+const spec=document.getElementById("spec"),zoomGl=document.getElementById("zoomGl"),zoomTx=document.getElementById("zoomTx"),legend=document.getElementById("legend");
+let mode="whole",sel="G";
+spec.innerHTML=CHARS.map(c=>`<button type="button" data-c="${c}" aria-label="字形 ${c}" aria-pressed="${c===sel}">${glyphSVG(c,10)}</button>`).join("");
+function paintAll(){
+  spec.querySelectorAll("svg").forEach(s=>setMode(s,mode,mode==="whole"?0:9));
+  const z=zoomGl.querySelector("svg");if(z)setMode(z,mode==="whole"?"color":mode,mode==="apart"?16:0);
+  legend.hidden=mode==="whole";
+}
+function pick(c){
+  sel=c;spec.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===c));
+  zoomGl.innerHTML=glyphSVG(c,20);zoomGl.style.color="#17151a";
+  const n=G[c].p.length;
+  zoomTx.innerHTML=`<b>${esc(c)}</b>　由 ${n} 块碎片组成${n===1?"，是少数没被切开的字形":""}。`;
+  requestAnimationFrame(paintAll);
+}
+spec.addEventListener("click",e=>{const b=e.target.closest("button");if(b)pick(b.dataset.c)});
+document.getElementById("specMode").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;mode=b.dataset.m;
+  [...e.currentTarget.children].forEach(x=>x.setAttribute("aria-pressed",x===b));paintAll();
+});
+pick(sel);
+
+
+/* 打字 */
+const tIn=document.getElementById("tIn"),tSz=document.getElementById("tSz"),tTr=document.getElementById("tTr"),tLines=document.getElementById("tLines"),tOut=document.getElementById("tOut");
+function renderT(){
+  const size=+tSz.value,tr=+tTr.value;
+  document.getElementById("tSzO").textContent=size+"px";document.getElementById("tTrO").textContent=tr;
+  const words=tIn.value.toUpperCase().split(/\s+/).filter(Boolean);
+  const avail=Math.max(120,tOut.clientWidth-parseFloat(getComputedStyle(tOut).paddingLeft)*2-4);
+  const widest=Math.max(1,...words.map(w=>YH.layout(w,tr).w));
+  const eff=Math.min(size,Math.floor(avail/widest*CAP)),scale=eff/CAP;
+  const lines=[];let line="";
+  for(const w of words){
+    const test=line?line+" "+w:w;
+    if(line&&YH.layout(test,tr).w*scale>avail){lines.push(line);line=w}else line=test;
+  }
+  if(line)lines.push(line);
+  tLines.style.setProperty("--h",eff+"px");
+  tLines.innerHTML=lines.length?lines.map(l=>YH.type(l,{track:tr})).join(""):'<p style="margin:0;opacity:.6">输入一些英文字母或数字</p>';
+}
+[tIn,tSz,tTr].forEach(el=>el.addEventListener("input",renderT));
+document.getElementById("tBg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tOut.className="tester "+b.dataset.b;[...e.currentTarget.children].forEach(x=>x.setAttribute("aria-pressed",x===b))});
+document.getElementById("tPre").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tIn.value=b.textContent;renderT()});
+const testerRO=new ResizeObserver(renderT);testerRO.observe(tOut);
+
+/* 纹理 */
+const tex=document.getElementById("tex"),xL=document.getElementById("xL"),xB=document.getElementById("xB");let xm="radial";
+function renderX(){
+  const W=tex.clientWidth||400,H=tex.clientHeight||500,n=+xL.value,blur=+xB.value;
+  document.getElementById("xLO").textContent=n;document.getElementById("xBO").textContent=blur;
+  const l1=YH.layout("JOHN",4),l2=YH.layout("GALLIANO",4);
+  const s=Math.min((W*.84)/Math.max(l1.w,l2.w),H/(CAP*4.2));
+  const word=(t,l,y)=>`<g transform="translate(${(W-l.w*s)/2} ${y}) scale(${s})">${YH.type(t,{track:4}).replace(/^<svg[^>]*>|<\/svg>$/g,"")}</g>`;
+  const y1=H/2-CAP*s*1.12,y2=H/2+CAP*s*.12;
+  const front=word("JOHN",l1,y1)+word("GALLIANO",l2,y2);
+  let back="";
+  for(let i=n;i>=1;i--){
+    const k=i/Math.max(n,1),op=(.7-.5*k).toFixed(2);
+    const tf=xm==="radial"?`translate(${W/2} ${H/2}) scale(${1+i*.16}) translate(${-W/2} ${-H/2})`:`translate(${W/2} ${H/2}) scale(${1+i*.015} ${1+i*.42}) translate(${-W/2} ${-H/2})`;
+    back+=`<g transform="${tf}" opacity="${op}">${front}</g>`;
+  }
+  tex.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><filter id="bl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${blur}"/></filter></defs><g style="color:#cfc9d3" filter="${blur?"url(#bl)":""}">${back}</g><g style="color:#fff8f2">${front}</g></svg>`;
+}
+[xL,xB].forEach(el=>el.addEventListener("input",renderX));
+document.getElementById("xMode").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;xm=b.dataset.m;[...e.currentTarget.children].forEach(x=>x.setAttribute("aria-pressed",x===b));renderX()});
+const texRO=new ResizeObserver(renderX);texRO.observe(tex);
+
+/* 结构线 */
+const sb=document.getElementById("structBtn"),stc=document.getElementById("struct");
+sb.addEventListener("click",()=>{const on=!stc.classList.contains("on");stc.classList.toggle("on",on);sb.setAttribute("aria-pressed",on);sb.textContent=on?"隐藏结构线":"显示结构线"});
+}
+</script>
+<script>
+{
+/* 平面稿和应用图（放在单独脚本里，生成后再交给 site.js 的灯箱） */
+const IMG="../../images/moma/";
+const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const SZ={"flat-poster-a": [906, 1400], "flat-poster-b": [906, 1400], "flat-flag": [467, 1400], "flat-totem": [502, 1400], "flat-panel": [935, 1400], "flat-ig-1": [1120, 1400], "flat-ig-2": [1120, 1400], "flat-ig-3": [1118, 1400], "flat-monogram": [906, 1400], "flat-banner": [1400, 560], "flat-ticket": [1400, 509], "flat-catalog": [1082, 1400], "flat-wall": [1400, 906]};
+const flats=[["flat-poster-a","候车亭海报"],["flat-poster-b","地铁海报"],["flat-flag","外墙竖幅"],["flat-totem","大厅导视柱"],["flat-panel","展区介绍板"],["flat-ig-1","社交媒体 · 1"],["flat-ig-2","社交媒体 · 预告"],["flat-ig-3","社交媒体 · 字体"],["flat-monogram","街旗字标"],["flat-banner","中庭横幅"],["flat-ticket","门票"],["flat-catalog","图录封面"],["flat-wall","展墙文字"]];
+document.getElementById("family").innerHTML=flats.map(([f,c])=>`<button class="shot" type="button" data-full="${IMG+f}.jpg" data-cap="平面稿：${esc(c)}"><img src="${IMG+f}.jpg" alt="${esc(c)}平面稿" width="${SZ[f][0]}" height="${SZ[f][1]}" loading="lazy"></button>`).join("");
+const groups=[
+  ["城市里",[["04-bus-shelter","雨天的候车亭海报","s4","3/4"],["05-subway","53 街地铁站的两张海报","s8","3/2"],["07-facade","美术馆外墙的三幅竖幅","s8","16/9"],["06-street-flags","街灯上的黑白字标旗","s4","8/9"]]],
+  ["美术馆里",[["09-atrium","中庭巨幅横幅","s12","16/9"],["10-lobby-totem","大厅导视柱","s4","3/4"],["08-section-panel","展区介绍板，旁边是展品","s8","3/2"],["03-wall-text","展墙文字","s12","2/1"]]],
+  ["印刷和屏幕上",[["01-ticket","门票","s6","3/2"],["02-catalog","展览图录","s6","3/2"],["11-instagram-1","社交媒体：主视觉","s4","4/5"],["12-instagram-2","社交媒体：预告","s4","4/5"],["13-instagram-3","社交媒体：字体","s4","4/5"]]]
+];
+document.getElementById("apps").innerHTML=groups.map(([g,items])=>`<h3 class="grp">${esc(g)}</h3><div class="gal">${items.map(([f,c,s,ar])=>`<figure class="fig ${s}" style="margin:0"><button class="shot" type="button" style="--ar:${ar}" data-full="${IMG+f}.jpg" data-cap="${esc(c)}"><img src="${IMG+f}-s.jpg" alt="${esc(c)}" loading="lazy"></button><figcaption>${esc(c)}</figcaption></figure>`).join("")}</div>`).join("");
+}
+</script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
