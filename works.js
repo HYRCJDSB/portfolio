@@ -28,6 +28,21 @@ window.WORKS = [
     ]
   },
   {
+    id: "two-sides-of-vinyl",
+    title: "Two Sides of Vinyl",
+    year: "2026",
+    tags: ["交互网页", "数据叙事"],
+    blurb: "一张可以翻面的唱片：A 面是虫胶和森林，B 面是石油和 PVC，数据藏在每一个动作后面。",
+    course: "物件生命周期研究 · 交互网页",
+    color: "orange",
+    cover: "images/vinyl/cover.jpg",
+    link: "work/two-sides-of-vinyl/live/",
+    slides: [
+      { src: "images/vinyl/cover.jpg", alt: "唱机上的唱片，一半森林绿一半墨黑" },
+      { src: "images/vinyl/pump.jpg", alt: "线描抽油机和它周围的数据" }
+    ]
+  },
+  {
     id: "moma-deconstruction",
     title: "The Art of Deconstruction",
     year: "2026",

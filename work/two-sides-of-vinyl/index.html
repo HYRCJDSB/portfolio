@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Sides of Vinyl · Yiran Huang</title>
+<meta name="description" content="Two Sides of Vinyl：一张唱片的两面，两种材料的故事。交互网页的设计过程拆解">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700;900&family=Kalnia:wght@400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+/* page-specific: the piece's own two palettes inside the orange portfolio frame */
+:root{--ga:#081711;--ga2:#0c2119;--gb:#0a0c0f;--gb2:#121419;--gold:#e2a94f;--gold2:#f4cf86;--teal:#8cc3b2}
+.live{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;background:var(--orange);color:var(--inkc);text-decoration:none;font-weight:700;margin-top:22px}
+.live:hover{background:var(--lime)}
+.track{display:grid;gap:10px;margin-top:22px}
+.side{border-radius:20px;padding:clamp(16px,2.4vw,24px);color:#e9e3d4}
+.side.a{background:linear-gradient(160deg,var(--ga2),var(--ga))}
+.side.b{background:linear-gradient(160deg,var(--gb2),var(--gb))}
+.side h3{font:400 clamp(20px,2.2vw,26px) "Kalnia",Georgia,serif;color:var(--gold2);margin:0 0 4px}
+.side>p{margin:0 0 14px;color:#a9b3ad;font-size:15px}
+.steps{list-style:none;margin:0;padding:0;display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.steps li{flex:0 0 clamp(150px,18vw,190px);border-top:2px solid var(--gold);padding:10px 2px 0;font-size:14px;line-height:1.45}
+.steps b{display:block;font:400 13px "Jost",sans-serif;color:var(--gold);letter-spacing:.06em}
+.steps span{display:block;font-weight:600;color:#fff8f2;margin:2px 0 4px}
+.steps small{display:block;color:#a9b3ad;font-size:13px}
+.flipper{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(18px,3vw,40px);align-items:start}
+.flipimg{border-radius:20px;overflow:hidden;aspect-ratio:1800/1062;background:#000}
+.flipimg img{width:100%;height:100%;object-fit:cover}
+.spec{width:100%;border-collapse:collapse;font-size:15px}
+.spec th,.spec td{padding:10px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.spec th{font-weight:600;color:var(--mute);width:6.5em;white-space:nowrap}
+.sw{display:inline-flex;gap:6px;vertical-align:middle}
+.sw i{width:22px;height:22px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+.ch{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,3vw,44px);align-items:center;padding-block:clamp(22px,3vw,36px);border-top:1px solid var(--line)}
+.ch:first-of-type{border-top:0}
+.ch.rev{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.ch.rev .fig{order:2}
+.ch h3{font-size:clamp(22px,2.4vw,30px);margin:0 0 10px}
+.ch p{margin:0 0 10px;font-size:16px;max-width:32em}
+.ch .tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ch .tg span{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--soft)}
+.ch .shot{max-height:640px;background:#000}
+.ch .shot img{max-height:640px;object-fit:contain}
+.playbox{border-radius:24px;overflow:hidden;background:#050806;box-shadow:inset 0 0 0 1px var(--line)}
+.playbox iframe{display:block;width:100%;height:min(80vh,760px);border:0}
+.type{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.type div{border-radius:18px;padding:20px;background:var(--gb);color:#e9e3d4}
+.type b{display:block;font-size:13px;color:var(--gold);font-weight:500;margin-bottom:6px}
+.type .k{font:400 clamp(34px,4vw,48px)/1.05 "Kalnia",Georgia,serif;color:var(--gold2)}
+.type .j{font:300 clamp(22px,2.4vw,28px)/1.3 "Jost",sans-serif}
+@media(max-width:900px){.flipper,.ch,.ch.rev{grid-template-columns:minmax(0,1fr)}.ch.rev .fig{order:0}}
+@media(max-width:600px){.type{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <nav class="wrap main" aria-label="主导航">
+    <a class="logo" href="../../"><span class="blob" aria-hidden="true"></span>Yiran</a>
+    <a class="nl on" href="../../#work">Work</a>
+    <a class="nl" href="../../#about">About</a>
+    <a class="hi" href="../../#contact">Say hi</a>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap p-hero">
+    <a class="crumb" href="../../#work">← 全部作品</a>
+    <h1 class="d">Two Sides of Vinyl</h1>
+    <p class="lede">一张唱片有两面，唱片的材料也有两个时代：A 面是树和昆虫分泌的虫胶，B 面是来自石油和盐的 PVC。整个网页就是一张可以翻面、可以播放的唱片。</p>
+    <dl class="facts">
+      <div><dt>类型</dt><dd>交互网页 · 数据叙事</dd></div>
+      <div><dt>起点</dt><dd>物件生命周期研究：黑胶唱片</dd></div>
+      <div><dt>做法</dt><dd>SVG · Canvas · Web Audio 合成声音</dd></div>
+      <div><dt>年份</dt><dd>2026</dd></div>
+    </dl>
+    <a class="live" href="live/">打开作品 ↗</a>
+    <div class="cover"><img src="../../images/vinyl/cover.jpg" alt="唱机上的唱片，左半边是 A 面的森林绿，右半边是 B 面的墨黑" width="1800" height="1062"></div>
+  </section>
+
+  <nav class="toc" aria-label="本页目录"><div class="wrap">
+    <a href="#research" data-s="research">研究</a>
+    <a href="#idea" data-s="idea">概念</a>
+    <a href="#sides" data-s="sides">两面对照</a>
+    <a href="#chapters" data-s="chapters">交互拆解</a>
+    <a href="#sound" data-s="sound">声音与字体</a>
+    <a href="#play" data-s="play">试玩</a>
+  </div></nav>
+
+  <section class="wrap sec" id="research">
+    <p class="kick">研究</p>
+    <h2 class="d">先做一份唱片的生命周期时间线</h2>
+    <div class="two" style="margin-top:16px">
+      <div class="prose">
+        <p>网页之前是一份研究：追踪一张黑胶唱片从哪里来、到哪里去。我选它是因为它有两个材料时代，能看到从天然材料到化石燃料的转变；它的供应链横跨多个国家；而且它还在增长，2025 年美国黑胶销售额超过 10 亿美元，连续第 19 年上涨。</p>
+        <p>时间线本身就借了唱片的结构：A 面从手里的唱片往回追溯到源头，B 面往前追到它不再被使用的那一天。</p>
+      </div>
+      <div class="stats" style="margin:0">
+        <div><b>9</b><span>步往回追溯（A 面）</span></div>
+        <div><b>4</b><span>步往前追踪（B 面）</span></div>
+        <div><b>10</b><span>类经手这张唱片的人</span></div>
+        <div><b>22</b><span>个引用来源</span></div>
+      </div>
+    </div>
+    <div class="track">
+      <div class="side a">
+        <h3>Side A · Track Back</h3>
+        <p>从手里的唱片，一路追回盐、石油和一只虫的树脂。</p>
+        <ol class="steps" id="stepsA"></ol>
+      </div>
+      <div class="side b">
+        <h3>Side B · Track Forward</h3>
+        <p>唱片不会自己分解，它的寿命只在有人决定它结束时才结束。</p>
+        <ol class="steps" id="stepsB"></ol>
+      </div>
+    </div>
+    <p class="note">数字来自研究文档里引用的资料，部分是单一来源或估算，原文档里已标出需要核实的条目。</p>
+  </section>
+
+  <section class="wrap sec two" id="idea">
+    <div>
+      <p class="kick">概念</p>
+      <h2 class="d">网页本身就是一张唱片</h2>
+    </div>
+    <div class="prose">
+      <p>研究里最有意思的发现是：唱片的声音曾经住在虫胶里，现在住在盐和石油里。我想让人“翻面”就能换一个时代，所以整个页面被设计成一台唱机。</p>
+      <p>点金色的唱片标签，唱片翻过来，整页的颜色、背景纹理、数据和音乐一起换到另一面；把唱臂拖到唱片上，音乐开始播放，抬起来就停。</p>
+      <p>两面的叙事结构一样：从自然出发，一层层往下，最后都“滴”在同一张唱片上。A 面滴下来的是树脂，B 面滴下来的是石油。</p>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="sides">
+    <p class="kick">两面对照</p>
+    <h2 class="d">同一个骨架，两套材料</h2>
+    <div class="seg" role="group" aria-label="切换 A 面或 B 面" id="sideSeg" style="margin:6px 0 18px">
+      <button type="button" data-s="a" aria-pressed="true">Side A · 虫胶</button>
+      <button type="button" data-s="b" aria-pressed="false">Side B · PVC</button>
+    </div>
+    <div class="flipper">
+      <div class="flipimg"><img id="sideImg" src="../../images/vinyl/side-a.jpg" alt="A 面：森林绿背景上的唱片和唱臂" width="1800" height="1062"></div>
+      <table class="spec"><tbody id="sideSpec"></tbody></table>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="chapters">
+    <p class="kick">交互拆解</p>
+    <h2 class="d">每一段数据都藏在一个动作后面</h2>
+    <p class="mute" style="max-width:42em;margin:0 0 8px">网页里几乎没有一段直接摆出来的数字。数据要么在你悬停时展开，要么在你冻结、拆开、关掉某个东西之后才出现：读到数字的那一刻，也是你亲手做了某件事的时候。</p>
+    <div id="chs"></div>
+  </section>
+
+  <section class="wrap sec" id="sound">
+    <p class="kick">声音与字体</p>
+    <h2 class="d">两面各有自己的音乐</h2>
+    <div class="two" style="margin-top:16px">
+      <div class="prose">
+        <p>声音全部在浏览器里用 Web Audio 实时合成，没有加载任何音频文件。A 面放的是格里格《培尔·金特》里的《晨景》；B 面是为这个页面写的原创 lo-fi 曲子，叫 “Pressed From Oil”。</p>
+        <p>可以打开“黑胶底噪”，加上一层老唱片的沙沙声；也可以上传自己的音乐，放到当前这一面上播放。</p>
+      </div>
+      <div>
+        <div class="type">
+          <div><b>标题 · 数字 · 唱片标签</b><span class="k">Kalnia</span><p style="margin:8px 0 0;font-size:14px;color:#a9b3ad">带一点老唱片标签的古典味</p></div>
+          <div><b>其余所有文字</b><span class="j">Jost Light</span><p style="margin:8px 0 0;font-size:14px;color:#a9b3ad">细而安静，像夜里博物馆的展签</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="play">
+    <p class="kick">试玩</p>
+    <h2 class="d">直接在这里翻面、放歌</h2>
+    <p class="mute" style="margin:0 0 18px">点金色标签翻面，拖唱臂播放。全屏体验请 <a href="live/">打开作品 ↗</a>。</p>
+    <div class="playbox"><iframe src="live/" title="Two Sides of Vinyl 交互网页" loading="lazy" allow="fullscreen; autoplay"></iframe></div>
+
+    <a class="next" href="../moma-deconstruction/">
+      <div><small>下一个作品</small><b>The Art of Deconstruction</b></div>
+      <span class="arr" aria-hidden="true">→</span>
+    </a>
+  </section>
+</main>
+
+<footer class="end"><div class="wrap"><span>© 2026 Yiran Huang</span><a href="../../">回到首页 ↑</a></div></footer>
+
+<script>
+{
+const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const IMG="../../images/vinyl/";
+
+/* 研究时间线（来自生命周期研究文档） */
+const A=[["A1","你手里的唱片","12 寸 PVC 唱片。2025 年美国卖出 4,680 万张"],["A2","运输与销售","压制排期曾长达 9–12 个月（2021）"],["A3","压制","PVC 熔成“饼”，在两块压模之间压成型"],["A4","制作压模","漆盘镀银再镀镍：父盘、母盘、压模"],["A5","刻录漆盘","2020 年全球只剩两家漆盘厂，其中一家当年烧毁"],["A6","制造 PVC","盐里的氯 + 天然气或石油里的乙烯"],["A7","开采原料","盐矿或卤水，气田或油田"],["A8","虫胶唱片","印度和泰国森林里，紫胶虫分泌的树脂"],["A9","转折","1948 年，Columbia 推出 12 寸 LP，PVC 取代虫胶"]];
+const B=[["B1","播放与流转","二手买卖是对环境影响最小的买法"],["B2","寿命结束","PVC 不会自然分解，很多回收项目不收"],["B3","第二次生命","把次品和边角料磨碎，压成新唱片"],["B4","新材料","生物基 PVC、可回收的 PET 唱片"]];
+const li=([n,t,d])=>`<li><b>${esc(n)}</b><span>${esc(t)}</span><small>${esc(d)}</small></li>`;
+document.getElementById("stepsA").innerHTML=A.map(li).join("");
+document.getElementById("stepsB").innerHTML=B.map(li).join("");
+
+/* 两面对照 */
+const SIDES={
+  a:{img:"side-a.jpg",alt:"A 面：森林绿背景上的唱片和唱臂",rows:[
+    ["材料","虫胶：紫胶虫分泌在树枝上的树脂，混合石板粉、棉纤维和炭黑"],
+    ["时代","页面标注 1898—1964"],
+    ["转速","78 转，每面 3–5 分钟"],
+    ["颜色",'<span class="sw"><i style="background:#081711"></i><i style="background:#2f6b55"></i><i style="background:#e2a94f"></i></span>　森林绿 + 琥珀金'],
+    ["背景纹理","竖向的木纹"],
+    ["叙事","森林 → 紫胶虫 → 树皮 → 树脂滴到唱片上"],
+    ["音乐","格里格《晨景》"]]},
+  b:{img:"side-b.jpg",alt:"B 面：墨黑背景上的唱片和唱臂",rows:[
+    ["材料","PVC：约 43% 来自石油或天然气，57% 是盐里的氯"],
+    ["时代","页面标注 1964—"],
+    ["转速","33⅓ 转，每面 20 分钟以上"],
+    ["颜色",'<span class="sw"><i style="background:#0a0c0f"></i><i style="background:#9aa3ad"></i><i style="background:#d9a441"></i></span>　墨黑 + 石油金'],
+    ["背景纹理","横向的岩层，夹着小化石"],
+    ["叙事","古海洋 → 化石 → 分子 → 抽油机 → 石油滴到唱片上"],
+    ["音乐","原创 lo-fi “Pressed From Oil”"]]}
+};
+const sideImg=document.getElementById("sideImg"),sideSpec=document.getElementById("sideSpec");
+function showSide(k){const s=SIDES[k];sideImg.src=IMG+s.img;sideImg.alt=s.alt;sideSpec.innerHTML=s.rows.map(([a,b])=>`<tr><th>${esc(a)}</th><td>${b}</td></tr>`).join("")}
+document.getElementById("sideSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;[...e.currentTarget.children].forEach(x=>x.setAttribute("aria-pressed",x===b));showSide(b.dataset.s)});
+showSide("a");
+
+/* 交互拆解 */
+const CH=[
+  ["forest.jpg","A 面 · 森林","悬停，森林展开数据","七棵主树各对应一条森林数据，文字竖着写在树干旁边。鼠标移上去或往下滚动，树会被拉高，数据从上往下展开；最高、最亮的那棵是“每年为黑胶包装砍掉约 30–50 万棵树”。",["悬停 / 滚动展开","竖排数据","树高 = 重点"]],
+  ["swarm.jpg","A 面 · 虫群","冻结虫子，读出它们的数字","二十多只紫胶虫在页面里自由飞，落到树脂上，树脂就慢慢长大。打开“冻结虫子”，它们停在原地，每只虫旁边浮出一条关于紫胶的数据。树脂长满后滴下来，落在旋转的唱片上，溅开一圈涟漪，唱片表面慢慢被镀上一层琥珀色。",["自由飞行","冻结后出现数据","树脂滴落"]],
+  ["ocean.jpg","B 面 · 古海洋","海浪分层，像地层一样展开","B 面从一片古代海洋开始。悬停时，海浪之间的距离被拉开，每一层浪下面露出一条关于石油如何形成的数据，从“石油从哪里来”一路往下到“一张唱片里有多少石油”。",["悬停展开","海浪 = 地层"]],
+  ["lab.jpg","B 面 · 分子实验室","把化石拆成分子，自己合成 PVC","点一块化石，它碎成原子，自动拼成甲烷、乙烷、己烷这些分子。拖动原子可以断开和连接化学键，目标是一步步做出乙烯、氯乙烯，最后是 PVC 链。做出来的分子会变成一个图标，可以拖进下面的抽油机。",["点击拆解","拖拽成键","三个目标"]],
+  ["pump.jpg","B 面 · 抽油机","关掉泵，才看得到代价","抽油机一直在运转，每转一圈，就有一滴石油落在唱片上。把开关拨到“关”，机器停下来，周围才浮出数字：一张标准唱片约 140 克 PVC，美国 1977 年唱片业用了 5,800 万公斤塑料。",["开关","停下来才看到数据"]]
+];
+document.getElementById("chs").innerHTML=CH.map(([f,k,t,d,tags],i)=>`<div class="ch${i%2?" rev":""}"><figure class="fig"><button class="shot" type="button" data-full="${IMG+f}" data-cap="${esc(k)}：${esc(t)}"><img src="${IMG+f}" alt="${esc(k)}的截图" loading="lazy"></button></figure><div><p class="kick">${esc(k)}</p><h3 class="d">${esc(t)}</h3><p>${esc(d)}</p><div class="tg">${tags.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div></div>`).join("");
+}
+</script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
