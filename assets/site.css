@@ -225,9 +225,9 @@ dialog.lb .nv{position:fixed;top:50%;transform:translateY(-50%);width:48px;heigh
 dialog.lb .pv{left:14px}dialog.lb .nx{right:14px}
 
 /* ---------- flipbook (assets/flipbook.js): a sticky desk where scrolling turns the pages ---------- */
-.fbtrack{position:relative;height:calc(100svh + var(--leaves,8)*var(--per,62svh));margin-top:clamp(20px,3vw,36px)}
-.fbstage{position:sticky;top:64px;height:calc(100svh - 64px);display:flex;flex-direction:column;padding:12px 0 14px;background:var(--fbbg,light-dark(#ece6dc,#1d1a1f));overflow:hidden}
-@media(min-width:900px){.fbstage{top:114px;height:calc(100svh - 114px)}}
+.fbtrack{position:relative;height:calc(100vh + var(--leaves,8)*62vh);height:calc(100svh + var(--leaves,8)*var(--per,62svh));margin-top:clamp(20px,3vw,36px)}
+.fbstage{position:sticky;top:64px;height:calc(100vh - 64px);height:calc(100svh - 64px);display:flex;flex-direction:column;padding:12px 0 14px;background:var(--fbbg,light-dark(#ece6dc,#1d1a1f));overflow:hidden}
+@media(min-width:900px){.fbstage{top:114px;height:calc(100vh - 114px);height:calc(100svh - 114px)}}
 .fbtrack.free{height:auto}.fbtrack.free .fbstage{position:relative;top:0;height:auto;padding:22px 0}.fbtrack.free .fb-box{flex:none}
 .fb-box{position:relative;flex:1;min-height:160px}
 .fb-cv{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;outline:none;cursor:pointer}
