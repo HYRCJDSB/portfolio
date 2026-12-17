@@ -1,37 +1,39 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-lang="zh">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Two Sides of Vinyl · Yiran Huang</title>
-<meta name="description" content="Two Sides of Vinyl：一张唱片的两面，两种材料的故事。交互网页的设计过程拆解">
+<script>try{var l=localStorage.getItem("yh-lang")}catch(e){}document.documentElement.dataset.lang=l||(/^zh/i.test(navigator.language||"")?"zh":"en")</script>
+<title data-en="Two Sides of Vinyl — Yiran Huang">Two Sides of Vinyl — Yiran Huang</title>
+<meta name="description" content="一张唱片的两面，两种材料的故事 / One record, two sides, two materials: an interactive data story">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700;900&family=Kalnia:wght@400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/site.css?v=20261217">
 <style>
-/* page-specific: the piece's own two palettes inside the orange portfolio frame */
+/* the piece's own two palettes inside the portfolio frame */
 :root{--ga:#081711;--ga2:#0c2119;--gb:#0a0c0f;--gb2:#121419;--gold:#e2a94f;--gold2:#f4cf86;--teal:#8cc3b2}
-.live{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;background:var(--orange);color:var(--inkc);text-decoration:none;font-weight:700;margin-top:22px}
-.live:hover{background:var(--lime)}
-.track{display:grid;gap:10px;margin-top:22px}
-.side{border-radius:20px;padding:clamp(16px,2.4vw,24px);color:#e9e3d4}
+.cover{background:var(--ga)}
+.cover video{width:100%;aspect-ratio:16/9;object-fit:cover}
+.hero-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.tracks{display:grid;gap:10px;margin-top:22px}
+.side{border-radius:var(--r-m);padding:clamp(16px,2.4vw,24px);color:#e9e3d4}
 .side.a{background:linear-gradient(160deg,var(--ga2),var(--ga))}
 .side.b{background:linear-gradient(160deg,var(--gb2),var(--gb))}
 .side h3{font:400 clamp(20px,2.2vw,26px) "Kalnia",Georgia,serif;color:var(--gold2);margin:0 0 4px}
 .side>p{margin:0 0 14px;color:#a9b3ad;font-size:15px}
-.steps{list-style:none;margin:0;padding:0;display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
-.steps li{flex:0 0 clamp(150px,18vw,190px);border-top:2px solid var(--gold);padding:10px 2px 0;font-size:14px;line-height:1.45}
-.steps b{display:block;font:400 13px "Jost",sans-serif;color:var(--gold);letter-spacing:.06em}
-.steps span{display:block;font-weight:600;color:#fff8f2;margin:2px 0 4px}
-.steps small{display:block;color:#a9b3ad;font-size:13px}
+.tsteps{list-style:none;margin:0;padding:0;display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.tsteps li{flex:0 0 clamp(150px,18vw,190px);border-top:2px solid var(--gold);padding:10px 2px 0;font-size:14px;line-height:1.45}
+.tsteps b{display:block;font:400 13px "Jost",sans-serif;color:var(--gold);letter-spacing:.06em}
+.tsteps span{display:block;font-weight:600;color:#fff8f2;margin:2px 0 4px}
+.tsteps small{display:block;color:#a9b3ad;font-size:13px}
 .flipper{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(18px,3vw,40px);align-items:start}
-.flipimg{border-radius:20px;overflow:hidden;aspect-ratio:1800/1062;background:#000}
+.flipimg{border-radius:var(--r-m);overflow:hidden;aspect-ratio:1800/1062;background:#000}
 .flipimg img{width:100%;height:100%;object-fit:cover}
 .spec{width:100%;border-collapse:collapse;font-size:15px}
 .spec th,.spec td{padding:10px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.spec th{font-weight:600;color:var(--mute);width:6.5em;white-space:nowrap}
-.sw{display:inline-flex;gap:6px;vertical-align:middle}
+.spec th{font-weight:600;color:var(--mute);width:7em;white-space:nowrap}
+.sw{display:inline-flex;gap:6px;vertical-align:middle;margin-right:8px}
 .sw i{width:22px;height:22px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
 .ch{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,3vw,44px);align-items:center;padding-block:clamp(22px,3vw,36px);border-top:1px solid var(--line)}
 .ch:first-of-type{border-top:0}
@@ -43,192 +45,266 @@
 .ch .tg span{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--soft)}
 .ch .shot{max-height:640px;background:#000}
 .ch .shot img{max-height:640px;object-fit:contain}
-.playbox{border-radius:24px;overflow:hidden;background:#050806;box-shadow:inset 0 0 0 1px var(--line)}
+.playbox{border-radius:var(--r-l);overflow:hidden;background:#050806;box-shadow:inset 0 0 0 1px var(--line)}
 .playbox iframe{display:block;width:100%;height:min(80vh,760px);border:0}
 .type{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
 .type div{border-radius:18px;padding:20px;background:var(--gb);color:#e9e3d4}
 .type b{display:block;font-size:13px;color:var(--gold);font-weight:500;margin-bottom:6px}
 .type .k{font:400 clamp(34px,4vw,48px)/1.05 "Kalnia",Georgia,serif;color:var(--gold2)}
 .type .j{font:300 clamp(22px,2.4vw,28px)/1.3 "Jost",sans-serif}
-@media(max-width:900px){.flipper,.ch,.ch.rev{grid-template-columns:minmax(0,1fr)}.ch.rev .fig{order:0}}
+/* storyboard */
+.board{background:linear-gradient(90deg,var(--ga) 0 50%,var(--gb) 50%);color:#e9e3d4;border-radius:var(--r-m);padding:clamp(16px,2.4vw,28px)}
+.sbbar{display:flex;gap:3px;margin:6px 0 4px}
+.sbbar button{flex:var(--d) 1 0;min-width:0;min-height:54px;border:1px solid rgba(233,227,212,.18);border-radius:8px;background:rgba(10,12,15,.55);color:#e9e3d4;font:400 12px "Jost",sans-serif;cursor:pointer;padding:6px;text-align:left;line-height:1.25;overflow:hidden}
+.sbbar button b{display:block;font:400 14px "Kalnia",serif;color:var(--gold2)}
+.sbbar button:hover{border-color:var(--gold)}
+.sbbar button[aria-pressed=true]{background:var(--gold);color:#17151a;border-color:var(--gold)}
+.sbbar button[aria-pressed=true] b{color:#17151a}
+.sbparts{display:flex;gap:3px;font:400 12px "Jost",sans-serif;color:#a9b3ad}
+.sbparts span{flex:var(--d) 1 0;border-top:2px solid var(--teal);padding-top:4px;min-width:0}
+.sbd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:16px}
+.sbd div{background:rgba(10,12,15,.6);border:1px solid rgba(233,227,212,.14);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5}
+.sbd b{display:block;font:400 12px "Jost",sans-serif;color:var(--gold);letter-spacing:.06em;margin-bottom:4px}
+.sbset{width:100%;border-collapse:collapse;font-size:14px;margin-top:14px}
+.sbset th,.sbset td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.sbset th{color:var(--mute);font-weight:600;width:7em}
+@media(max-width:900px){.flipper,.ch,.ch.rev{grid-template-columns:minmax(0,1fr)}.ch.rev .fig{order:0}.sbbar button{font-size:0;padding:4px}.sbbar button b{font-size:12px}}
 @media(max-width:600px){.type{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
-<header class="top">
-  <nav class="wrap main" aria-label="主导航">
-    <a class="logo" href="../../"><span class="blob" aria-hidden="true"></span>Yiran</a>
-    <a class="nl on" href="../../#work">Work</a>
-    <a class="nl" href="../../#about">About</a>
-    <a class="hi" href="../../#contact">Say hi</a>
-  </nav>
-</header>
+<header class="top"></header>
 
-<main>
+<main id="top">
   <section class="wrap p-hero">
-    <a class="crumb" href="../../#work">← 全部作品</a>
+    <a class="crumb" href="../../#work">← <span lang="zh-CN">全部作品</span><span lang="en">All work</span></a>
+    <p class="kick"><span lang="zh-CN">交互网页 · 数据叙事</span><span lang="en">Interactive web · data storytelling</span></p>
     <h1 class="d">Two Sides of Vinyl</h1>
-    <p class="lede">一张唱片有两面，唱片的材料也有两个时代：A 面是树和昆虫分泌的虫胶，B 面是来自石油和盐的 PVC。整个网页就是一张可以翻面、可以播放的唱片。</p>
+    <p class="lede" lang="zh-CN">一张唱片有两面，唱片的材料也有两个时代：A 面是树和昆虫分泌的虫胶，B 面是来自石油和盐的 PVC。整个网页就是一张可以翻面、可以播放的唱片。</p>
+    <p class="lede" lang="en">A record has two sides, and so does the history of its material: side A is shellac, a resin made by insects on trees; side B is PVC, made from oil and salt. The whole website is a record you can flip and play.</p>
+    <div class="p-tags">
+      <a href="#" data-tag="web"><span lang="zh-CN">交互网页</span><span lang="en">Interactive web</span></a>
+      <a href="#" data-tag="story"><span lang="zh-CN">数据叙事</span><span lang="en">Data storytelling</span></a>
+      <a href="#" data-tag="illustration"><span lang="zh-CN">插画</span><span lang="en">Illustration</span></a>
+      <a href="#" data-tag="sound"><span lang="zh-CN">声音</span><span lang="en">Sound</span></a>
+      <a href="#" data-tag="research"><span lang="zh-CN">研究</span><span lang="en">Research</span></a>
+    </div>
     <dl class="facts">
-      <div><dt>类型</dt><dd>交互网页 · 数据叙事</dd></div>
-      <div><dt>起点</dt><dd>物件生命周期研究：黑胶唱片</dd></div>
-      <div><dt>做法</dt><dd>SVG · Canvas · Web Audio 合成声音</dd></div>
-      <div><dt>年份</dt><dd>2026</dd></div>
+      <div><dt><span lang="zh-CN">类型</span><span lang="en">Type</span></dt><dd><span lang="zh-CN">交互网页 · 数据叙事</span><span lang="en">Interactive web · data story</span></dd></div>
+      <div><dt><span lang="zh-CN">起点</span><span lang="en">Starting point</span></dt><dd><span lang="zh-CN">物件生命周期研究：黑胶唱片</span><span lang="en">An object life-cycle study: the vinyl record</span></dd></div>
+      <div><dt><span lang="zh-CN">做法</span><span lang="en">Built with</span></dt><dd><span lang="zh-CN">SVG · Canvas · Web Audio 合成声音</span><span lang="en">SVG · Canvas · Web Audio synthesis</span></dd></div>
+      <div><dt><span lang="zh-CN">年份</span><span lang="en">Year</span></dt><dd>2026</dd></div>
     </dl>
-    <a class="live" href="live/">打开作品 ↗</a>
-    <div class="cover"><img src="../../images/vinyl/cover.jpg" alt="唱机上的唱片，左半边是 A 面的森林绿，右半边是 B 面的墨黑" width="1800" height="1062"></div>
+    <div class="hero-acts"><a class="btn solid" href="live/"><span lang="zh-CN">打开作品</span><span lang="en">Open the piece</span> ↗</a><a class="btn" href="#play"><span lang="zh-CN">在本页试玩</span><span lang="en">Play it here</span> ↓</a></div>
+    <figure class="cover"><div class="vid"><video muted playsinline loop preload="auto" poster="../../images/vinyl/flip.jpg" data-src="../../images/vinyl/flip.mp4"></video></div></figure>
+    <p class="cap"><span lang="zh-CN">实时录屏：唱针落下，A 面开始转动，点金色标签翻到 B 面。</span><span lang="en">Real-time capture: the needle drops, side A spins, and a click on the gold label flips it to side B.</span></p>
   </section>
 
-  <nav class="toc" aria-label="本页目录"><div class="wrap">
-    <a href="#research" data-s="research">研究</a>
-    <a href="#idea" data-s="idea">概念</a>
-    <a href="#sides" data-s="sides">两面对照</a>
-    <a href="#chapters" data-s="chapters">交互拆解</a>
-    <a href="#sound" data-s="sound">声音与字体</a>
-    <a href="#play" data-s="play">试玩</a>
+  <nav class="toc" aria-label="本页目录" data-label-en="On this page"><div class="wrap">
+    <a href="#research" data-s="research"><span lang="zh-CN">研究</span><span lang="en">Research</span></a>
+    <a href="#idea" data-s="idea"><span lang="zh-CN">概念</span><span lang="en">Concept</span></a>
+    <a href="#sides" data-s="sides"><span lang="zh-CN">两面对照</span><span lang="en">Two sides</span></a>
+    <a href="#chapters" data-s="chapters"><span lang="zh-CN">交互拆解</span><span lang="en">Interactions</span></a>
+    <a href="#sound" data-s="sound"><span lang="zh-CN">声音与字体</span><span lang="en">Sound &amp; type</span></a>
+    <a href="#storyboard" data-s="storyboard"><span lang="zh-CN">动画分镜</span><span lang="en">Storyboard</span></a>
+    <a href="#play" data-s="play"><span lang="zh-CN">试玩</span><span lang="en">Play</span></a>
   </div></nav>
 
   <section class="wrap sec" id="research">
-    <p class="kick">研究</p>
-    <h2 class="d">先做一份唱片的生命周期时间线</h2>
+    <p class="kick"><i>01</i><span lang="zh-CN">研究</span><span lang="en">Research</span></p>
+    <h2 class="d"><span lang="zh-CN">先做一份唱片的生命周期时间线</span><span lang="en">First, a life-cycle timeline of a record</span></h2>
     <div class="two" style="margin-top:16px">
       <div class="prose">
-        <p>网页之前是一份研究：追踪一张黑胶唱片从哪里来、到哪里去。我选它是因为它有两个材料时代，能看到从天然材料到化石燃料的转变；它的供应链横跨多个国家；而且它还在增长，2025 年美国黑胶销售额超过 10 亿美元，连续第 19 年上涨。</p>
-        <p>时间线本身就借了唱片的结构：A 面从手里的唱片往回追溯到源头，B 面往前追到它不再被使用的那一天。</p>
+        <p lang="zh-CN">网页之前是一份研究：追踪一张黑胶唱片从哪里来、到哪里去。我选它是因为它有两个材料时代，能看到从天然材料到化石燃料的转变；它的供应链横跨多个国家；而且它还在增长，2025 年美国黑胶销售额超过 10 亿美元，连续第 19 年上涨。</p>
+        <p lang="en">Before the website there was research: tracing where a vinyl record comes from and where it goes. I chose it because it has two material eras, showing the shift from natural materials to fossil fuels; its supply chain crosses several countries; and it is still growing: US vinyl sales passed one billion dollars in 2025, the 19th year of growth in a row.</p>
+        <p lang="zh-CN">时间线本身就借了唱片的结构：A 面从手里的唱片往回追溯到源头，B 面往前追到它不再被使用的那一天。</p>
+        <p lang="en">The timeline borrows the record's own structure: side A tracks back from the record in your hands to its source, side B tracks forward to the day it is no longer used.</p>
       </div>
       <div class="stats" style="margin:0">
-        <div><b>9</b><span>步往回追溯（A 面）</span></div>
-        <div><b>4</b><span>步往前追踪（B 面）</span></div>
-        <div><b>10</b><span>类经手这张唱片的人</span></div>
-        <div><b>22</b><span>个引用来源</span></div>
+        <div><b>9</b><span><span lang="zh-CN">步往回追溯（A 面）</span><span lang="en">steps back (side A)</span></span></div>
+        <div><b>4</b><span><span lang="zh-CN">步往前追踪（B 面）</span><span lang="en">steps forward (side B)</span></span></div>
+        <div><b>10</b><span><span lang="zh-CN">类经手这张唱片的人</span><span lang="en">kinds of people who handle it</span></span></div>
+        <div><b>22</b><span><span lang="zh-CN">个引用来源</span><span lang="en">cited sources</span></span></div>
       </div>
     </div>
-    <div class="track">
-      <div class="side a">
-        <h3>Side A · Track Back</h3>
-        <p>从手里的唱片，一路追回盐、石油和一只虫的树脂。</p>
-        <ol class="steps" id="stepsA"></ol>
-      </div>
-      <div class="side b">
-        <h3>Side B · Track Forward</h3>
-        <p>唱片不会自己分解，它的寿命只在有人决定它结束时才结束。</p>
-        <ol class="steps" id="stepsB"></ol>
-      </div>
+    <div class="tracks">
+      <div class="side a"><h3>Side A · Track Back</h3><p><span lang="zh-CN">从手里的唱片，一路追回盐、石油和一只虫的树脂。</span><span lang="en">From the record in your hands back to salt, oil and the resin of an insect.</span></p><ol class="tsteps" id="stepsA"></ol></div>
+      <div class="side b"><h3>Side B · Track Forward</h3><p><span lang="zh-CN">唱片不会自己分解，它的寿命只在有人决定它结束时才结束。</span><span lang="en">A record never breaks down on its own; its life ends only when someone decides it does.</span></p><ol class="tsteps" id="stepsB"></ol></div>
     </div>
-    <p class="note">数字来自研究文档里引用的资料，部分是单一来源或估算，原文档里已标出需要核实的条目。</p>
+    <p class="note"><span lang="zh-CN">数字来自研究文档里引用的资料，部分是单一来源或估算，原文档里已标出需要核实的条目。</span><span lang="en">The figures come from the sources cited in the research document; some are single-source or estimates, and those are flagged in the original.</span></p>
   </section>
 
   <section class="wrap sec two" id="idea">
     <div>
-      <p class="kick">概念</p>
-      <h2 class="d">网页本身就是一张唱片</h2>
+      <p class="kick"><i>02</i><span lang="zh-CN">概念</span><span lang="en">Concept</span></p>
+      <h2 class="d"><span lang="zh-CN">网页本身就是一张唱片</span><span lang="en">The website is the record</span></h2>
     </div>
     <div class="prose">
-      <p>研究里最有意思的发现是：唱片的声音曾经住在虫胶里，现在住在盐和石油里。我想让人“翻面”就能换一个时代，所以整个页面被设计成一台唱机。</p>
-      <p>点金色的唱片标签，唱片翻过来，整页的颜色、背景纹理、数据和音乐一起换到另一面；把唱臂拖到唱片上，音乐开始播放，抬起来就停。</p>
-      <p>两面的叙事结构一样：从自然出发，一层层往下，最后都“滴”在同一张唱片上。A 面滴下来的是树脂，B 面滴下来的是石油。</p>
+      <p lang="zh-CN">研究里最有意思的发现是：唱片的声音曾经住在虫胶里，现在住在盐和石油里。我想让人“翻面”就能换一个时代，所以整个页面被设计成一台唱机。</p>
+      <p lang="en">The most interesting finding was that the sound of a record once lived in shellac and now lives in salt and oil. I wanted a flip of the record to change the era, so the whole page became a turntable.</p>
+      <p lang="zh-CN">点金色的唱片标签，唱片翻过来，整页的颜色、背景纹理、数据和音乐一起换到另一面；把唱臂拖到唱片上，音乐开始播放，抬起来就停。</p>
+      <p lang="en">Click the gold label and the record turns over: the colours, background texture, data and music all switch to the other side. Drag the tonearm onto the record and the music plays; lift it and it stops.</p>
+      <p lang="zh-CN">两面的叙事结构一样：从自然出发，一层层往下，最后都“滴”在同一张唱片上。A 面滴下来的是树脂，B 面滴下来的是石油。</p>
+      <p lang="en">Both sides share one narrative structure: they start in nature, go down layer by layer, and end with a drop falling onto the same record. On side A the drop is resin; on side B it is oil.</p>
     </div>
   </section>
 
   <section class="wrap sec" id="sides">
-    <p class="kick">两面对照</p>
-    <h2 class="d">同一个骨架，两套材料</h2>
-    <div class="seg" role="group" aria-label="切换 A 面或 B 面" id="sideSeg" style="margin:6px 0 18px">
-      <button type="button" data-s="a" aria-pressed="true">Side A · 虫胶</button>
-      <button type="button" data-s="b" aria-pressed="false">Side B · PVC</button>
+    <p class="kick"><i>03</i><span lang="zh-CN">两面对照</span><span lang="en">Two sides</span></p>
+    <h2 class="d"><span lang="zh-CN">同一个骨架，两套材料</span><span lang="en">One skeleton, two materials</span></h2>
+    <div class="seg" role="group" aria-label="切换 A 面或 B 面" data-label-en="Switch side" id="sideSeg" style="margin:6px 0 18px">
+      <button type="button" data-s="a" aria-pressed="true"><span lang="zh-CN">Side A · 虫胶</span><span lang="en">Side A · shellac</span></button>
+      <button type="button" data-s="b" aria-pressed="false"><span lang="zh-CN">Side B · PVC</span><span lang="en">Side B · PVC</span></button>
     </div>
     <div class="flipper">
-      <div class="flipimg"><img id="sideImg" src="../../images/vinyl/side-a.jpg" alt="A 面：森林绿背景上的唱片和唱臂" width="1800" height="1062"></div>
+      <div class="flipimg"><img id="sideImg" src="../../images/vinyl/side-a.jpg" alt="" width="1800" height="1062"></div>
       <table class="spec"><tbody id="sideSpec"></tbody></table>
     </div>
   </section>
 
   <section class="wrap sec" id="chapters">
-    <p class="kick">交互拆解</p>
-    <h2 class="d">每一段数据都藏在一个动作后面</h2>
-    <p class="mute" style="max-width:42em;margin:0 0 8px">网页里几乎没有一段直接摆出来的数字。数据要么在你悬停时展开，要么在你冻结、拆开、关掉某个东西之后才出现：读到数字的那一刻，也是你亲手做了某件事的时候。</p>
-    <div id="chs"></div>
+    <p class="kick"><i>04</i><span lang="zh-CN">交互拆解</span><span lang="en">Interactions</span></p>
+    <h2 class="d"><span lang="zh-CN">每一段数据都藏在一个动作后面</span><span lang="en">Every piece of data hides behind a gesture</span></h2>
+    <p class="mute" style="max-width:42em;margin:0 0 8px"><span lang="zh-CN">网页里几乎没有一段直接摆出来的数字。数据要么在你悬停时展开，要么在你冻结、拆开、关掉某个东西之后才出现：读到数字的那一刻，也是你亲手做了某件事的时候。</span><span lang="en">Almost no number is simply laid out. The data unfolds when you hover, or appears only after you freeze, break apart or switch off something: the moment you read a number is the moment you did something yourself.</span></p>
+    <div id="chs" data-lb></div>
   </section>
 
   <section class="wrap sec" id="sound">
-    <p class="kick">声音与字体</p>
-    <h2 class="d">两面各有自己的音乐</h2>
+    <p class="kick"><i>05</i><span lang="zh-CN">声音与字体</span><span lang="en">Sound &amp; type</span></p>
+    <h2 class="d"><span lang="zh-CN">两面各有自己的音乐</span><span lang="en">Each side has its own music</span></h2>
     <div class="two" style="margin-top:16px">
       <div class="prose">
-        <p>声音全部在浏览器里用 Web Audio 实时合成，没有加载任何音频文件。A 面放的是格里格《培尔·金特》里的《晨景》；B 面是为这个页面写的原创 lo-fi 曲子，叫 “Pressed From Oil”。</p>
-        <p>可以打开“黑胶底噪”，加上一层老唱片的沙沙声；也可以上传自己的音乐，放到当前这一面上播放。</p>
+        <p lang="zh-CN">声音全部在浏览器里用 Web Audio 实时合成，没有加载任何音频文件。A 面放的是格里格《培尔·金特》里的《晨景》；B 面是为这个页面写的原创 lo-fi 曲子，叫 “Pressed From Oil”。</p>
+        <p lang="en">All the sound is synthesised live in the browser with Web Audio; no audio file is loaded. Side A plays “Morning Mood” from Grieg's Peer Gynt; side B plays an original lo-fi track written for the page, “Pressed From Oil”.</p>
+        <p lang="zh-CN">可以打开“黑胶底噪”，加上一层老唱片的沙沙声；也可以上传自己的音乐，放到当前这一面上播放。</p>
+        <p lang="en">You can switch on “vinyl crackle” for the hiss of an old record, or upload your own music to play on the current side.</p>
       </div>
-      <div>
-        <div class="type">
-          <div><b>标题 · 数字 · 唱片标签</b><span class="k">Kalnia</span><p style="margin:8px 0 0;font-size:14px;color:#a9b3ad">带一点老唱片标签的古典味</p></div>
-          <div><b>其余所有文字</b><span class="j">Jost Light</span><p style="margin:8px 0 0;font-size:14px;color:#a9b3ad">细而安静，像夜里博物馆的展签</p></div>
-        </div>
+      <div class="type">
+        <div><b><span lang="zh-CN">标题 · 数字 · 唱片标签</span><span lang="en">Titles · numbers · labels</span></b><span class="k">Kalnia</span><p style="margin:8px 0 0;font-size:14px;color:#a9b3ad"><span lang="zh-CN">带一点老唱片标签的古典味</span><span lang="en">A hint of an old record label</span></p></div>
+        <div><b><span lang="zh-CN">其余所有文字</span><span lang="en">Everything else</span></b><span class="j">Jost Light</span><p style="margin:8px 0 0;font-size:14px;color:#a9b3ad"><span lang="zh-CN">细而安静，像夜里博物馆的展签</span><span lang="en">Thin and quiet, like museum labels at night</span></p></div>
       </div>
     </div>
   </section>
 
-  <section class="wrap sec" id="play">
-    <p class="kick">试玩</p>
-    <h2 class="d">直接在这里翻面、放歌</h2>
-    <p class="mute" style="margin:0 0 18px">点金色标签翻面，拖唱臂播放。全屏体验请 <a href="live/">打开作品 ↗</a>。</p>
-    <div class="playbox"><iframe src="live/" title="Two Sides of Vinyl 交互网页" loading="lazy" allow="fullscreen; autoplay"></iframe></div>
+  <section class="wrap sec" id="storyboard">
+    <p class="kick"><i>06</i><span lang="zh-CN">动画分镜</span><span lang="en">Storyboard</span></p>
+    <h2 class="d"><span lang="zh-CN">一部 58 秒、没有一个字的宣传动画</span><span lang="en">A 58-second promo film without a single word</span></h2>
+    <div class="two" style="margin-top:16px">
+      <div class="prose">
+        <p lang="zh-CN">网页之外，我为它写了一部宣传动画的分镜：一张黑胶被取出，画面一分为二，A 轨（虫胶）和 B 轨（石油）左右同时播放，最后两条线合围成同一张唱片，再拉远成地球。</p>
+        <p lang="en">Beyond the website I storyboarded a promo film: a record slides out of its sleeve, the screen splits in two, track A (shellac) and track B (oil) play side by side, and finally two lines close into one record that pulls back into the Earth.</p>
+        <p lang="zh-CN">全片只有一条贯穿的“线”：每次转场都由上一镜的某条线变成下一镜的主体（纹路 → 地平线 → 树干，浪线 → 岩层），不用硬切。所有元素都直接取自网页的线稿，动画和网站一眼就能对上。</p>
+        <p lang="en">One line runs through the whole film: every transition turns a line from the last shot into the subject of the next (grooves → horizon → tree trunk, wave → rock strata), with no hard cuts. Every element comes straight from the website's line art, so the film and the site match at a glance.</p>
+      </div>
+      <table class="sbset"><tbody id="sbSet"></tbody></table>
+    </div>
+    <div class="board" style="margin-top:20px">
+      <div class="sbparts" id="sbParts"></div>
+      <div class="sbbar" id="sbBar" role="group" aria-label="选择镜头" data-label-en="Choose a shot"></div>
+      <div class="sbd" id="sbD" aria-live="polite"></div>
+    </div>
+    <p class="note"><span lang="zh-CN">左右两屏每组同时开始、同时结束，关键动作对齐同一拍，尤其是最后两滴同时落到唱片上的那一下。</span><span lang="en">Left and right always start and end together, with key moves on the same beat, above all the two drops that land on the record at once.</span></p>
+  </section>
 
-    <a class="next" href="../moma-deconstruction/">
-      <div><small>下一个作品</small><b>The Art of Deconstruction</b></div>
-      <span class="arr" aria-hidden="true">→</span>
-    </a>
+  <section class="wrap sec" id="play">
+    <p class="kick"><i>07</i><span lang="zh-CN">试玩</span><span lang="en">Play</span></p>
+    <h2 class="d"><span lang="zh-CN">直接在这里翻面、放歌</span><span lang="en">Flip it and play it right here</span></h2>
+    <p class="mute" style="margin:0 0 18px"><span lang="zh-CN">点金色标签翻面，拖唱臂播放。全屏体验请</span><span lang="en">Click the gold label to flip, drag the tonearm to play. For the full screen,</span> <a href="live/"><span lang="zh-CN">打开作品 ↗</span><span lang="en">open the piece ↗</span></a></p>
+    <div class="playbox"><iframe src="live/" title="Two Sides of Vinyl" loading="lazy" allow="fullscreen; autoplay"></iframe></div>
+    <a class="next" href="../moma-deconstruction/"><span><small><span lang="zh-CN">下一个作品</span><span lang="en">Next project</span></small><b>The Art of Deconstruction</b></span><span class="arr" aria-hidden="true">→</span></a>
   </section>
 </main>
 
-<footer class="end"><div class="wrap"><span>© 2026 Yiran Huang</span><a href="../../">回到首页 ↑</a></div></footer>
+<footer class="end"><div class="wrap"><span>© 2026 Yiran Huang</span><a href="#top"><span lang="zh-CN">回到顶部 ↑</span><span lang="en">Back to top ↑</span></a></div></footer>
 
+<script src="../../works.js?v=20261217"></script>
+<script src="../../assets/site.js?v=20261217"></script>
 <script>
 {
-const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const {lang,esc}=window.YHI18N,t=(zh,en)=>lang()==="en"?en:zh;
 const IMG="../../images/vinyl/";
-
-/* 研究时间线（来自生命周期研究文档） */
-const A=[["A1","你手里的唱片","12 寸 PVC 唱片。2025 年美国卖出 4,680 万张"],["A2","运输与销售","压制排期曾长达 9–12 个月（2021）"],["A3","压制","PVC 熔成“饼”，在两块压模之间压成型"],["A4","制作压模","漆盘镀银再镀镍：父盘、母盘、压模"],["A5","刻录漆盘","2020 年全球只剩两家漆盘厂，其中一家当年烧毁"],["A6","制造 PVC","盐里的氯 + 天然气或石油里的乙烯"],["A7","开采原料","盐矿或卤水，气田或油田"],["A8","虫胶唱片","印度和泰国森林里，紫胶虫分泌的树脂"],["A9","转折","1948 年，Columbia 推出 12 寸 LP，PVC 取代虫胶"]];
-const B=[["B1","播放与流转","二手买卖是对环境影响最小的买法"],["B2","寿命结束","PVC 不会自然分解，很多回收项目不收"],["B3","第二次生命","把次品和边角料磨碎，压成新唱片"],["B4","新材料","生物基 PVC、可回收的 PET 唱片"]];
-const li=([n,t,d])=>`<li><b>${esc(n)}</b><span>${esc(t)}</span><small>${esc(d)}</small></li>`;
-document.getElementById("stepsA").innerHTML=A.map(li).join("");
-document.getElementById("stepsB").innerHTML=B.map(li).join("");
-
-/* 两面对照 */
+const L=o=>lang()==="en"?o.en:o.zh;
+/* research timeline (from the life-cycle research document) */
+const A=[["A1",{zh:"你手里的唱片",en:"The record in your hands"},{zh:"12 寸 PVC 唱片。2025 年美国卖出 4,680 万张",en:"A 12-inch PVC record. 46.8 million sold in the US in 2025"}],
+  ["A2",{zh:"运输与销售",en:"Shipping and retail"},{zh:"压制排期曾长达 9–12 个月（2021）",en:"Pressing queues once ran 9–12 months (2021)"}],
+  ["A3",{zh:"压制",en:"Pressing"},{zh:"PVC 熔成“饼”，在两块压模之间压成型",en:"PVC melted into a ‘biscuit’ and pressed between two stampers"}],
+  ["A4",{zh:"制作压模",en:"Making stampers"},{zh:"漆盘镀银再镀镍：父盘、母盘、压模",en:"The lacquer is silvered, then nickel-plated: father, mother, stamper"}],
+  ["A5",{zh:"刻录漆盘",en:"Cutting the lacquer"},{zh:"2020 年全球只剩两家漆盘厂，其中一家当年烧毁",en:"In 2020 only two lacquer makers were left in the world; one burned down that year"}],
+  ["A6",{zh:"制造 PVC",en:"Making PVC"},{zh:"盐里的氯 + 天然气或石油里的乙烯",en:"Chlorine from salt + ethylene from natural gas or oil"}],
+  ["A7",{zh:"开采原料",en:"Extraction"},{zh:"盐矿或卤水，气田或油田",en:"Salt mines or brine; gas or oil fields"}],
+  ["A8",{zh:"虫胶唱片",en:"Shellac records"},{zh:"印度和泰国森林里，紫胶虫分泌的树脂",en:"Resin secreted by lac insects in the forests of India and Thailand"}],
+  ["A9",{zh:"转折",en:"The turn"},{zh:"1948 年，Columbia 推出 12 寸 LP，PVC 取代虫胶",en:"1948: Columbia launches the 12-inch LP and PVC replaces shellac"}]];
+const B=[["B1",{zh:"播放与流转",en:"Playing and passing on"},{zh:"二手买卖是对环境影响最小的买法",en:"Buying second-hand has the smallest footprint"}],
+  ["B2",{zh:"寿命结束",en:"End of life"},{zh:"PVC 不会自然分解，很多回收项目不收",en:"PVC does not break down, and many recycling schemes refuse it"}],
+  ["B3",{zh:"第二次生命",en:"A second life"},{zh:"把次品和边角料磨碎，压成新唱片",en:"Rejects and offcuts ground down and pressed into new records"}],
+  ["B4",{zh:"新材料",en:"New materials"},{zh:"生物基 PVC、可回收的 PET 唱片",en:"Bio-based PVC and recyclable PET records"}]];
+const li=([n,a,b])=>`<li><b>${esc(n)}</b><span>${esc(L(a))}</span><small>${esc(L(b))}</small></li>`;
+/* the two sides */
 const SIDES={
-  a:{img:"side-a.jpg",alt:"A 面：森林绿背景上的唱片和唱臂",rows:[
-    ["材料","虫胶：紫胶虫分泌在树枝上的树脂，混合石板粉、棉纤维和炭黑"],
-    ["时代","页面标注 1898—1964"],
-    ["转速","78 转，每面 3–5 分钟"],
-    ["颜色",'<span class="sw"><i style="background:#081711"></i><i style="background:#2f6b55"></i><i style="background:#e2a94f"></i></span>　森林绿 + 琥珀金'],
-    ["背景纹理","竖向的木纹"],
-    ["叙事","森林 → 紫胶虫 → 树皮 → 树脂滴到唱片上"],
-    ["音乐","格里格《晨景》"]]},
-  b:{img:"side-b.jpg",alt:"B 面：墨黑背景上的唱片和唱臂",rows:[
-    ["材料","PVC：约 43% 来自石油或天然气，57% 是盐里的氯"],
-    ["时代","页面标注 1964—"],
-    ["转速","33⅓ 转，每面 20 分钟以上"],
-    ["颜色",'<span class="sw"><i style="background:#0a0c0f"></i><i style="background:#9aa3ad"></i><i style="background:#d9a441"></i></span>　墨黑 + 石油金'],
-    ["背景纹理","横向的岩层，夹着小化石"],
-    ["叙事","古海洋 → 化石 → 分子 → 抽油机 → 石油滴到唱片上"],
-    ["音乐","原创 lo-fi “Pressed From Oil”"]]}
+  a:{img:"side-a.jpg",alt:{zh:"A 面：森林绿背景上的唱片和唱臂",en:"Side A: the record and tonearm on forest green"},rows:[
+    [{zh:"材料",en:"Material"},{zh:"虫胶：紫胶虫分泌在树枝上的树脂，混合石板粉、棉纤维和炭黑",en:"Shellac: resin left on branches by lac insects, mixed with slate powder, cotton fibre and carbon black"}],
+    [{zh:"时代",en:"Era"},{zh:"页面上标注 1898—1964",en:"Labelled 1898–1964 on the page"}],
+    [{zh:"转速",en:"Speed"},{zh:"78 转，每面 3–5 分钟",en:"78 rpm, 3–5 minutes a side"}],
+    [{zh:"颜色",en:"Colour"},{zh:"森林绿 + 琥珀金",en:"Forest green + amber gold"},["#081711","#2f6b55","#e2a94f"]],
+    [{zh:"背景纹理",en:"Texture"},{zh:"竖向的木纹",en:"Vertical wood grain"}],
+    [{zh:"叙事",en:"Story"},{zh:"森林 → 紫胶虫 → 树皮 → 树脂滴到唱片上",en:"Forest → lac insects → bark → resin drips onto the record"}],
+    [{zh:"音乐",en:"Music"},{zh:"格里格《晨景》",en:"Grieg, “Morning Mood”"}]]},
+  b:{img:"side-b.jpg",alt:{zh:"B 面：墨黑背景上的唱片和唱臂",en:"Side B: the record and tonearm on ink black"},rows:[
+    [{zh:"材料",en:"Material"},{zh:"PVC：约 43% 来自石油或天然气，57% 是盐里的氯",en:"PVC: about 43% from oil or gas, 57% chlorine from salt"}],
+    [{zh:"时代",en:"Era"},{zh:"页面上标注 1964—",en:"Labelled 1964– on the page"}],
+    [{zh:"转速",en:"Speed"},{zh:"33⅓ 转，每面 20 分钟以上",en:"33⅓ rpm, 20+ minutes a side"}],
+    [{zh:"颜色",en:"Colour"},{zh:"墨黑 + 石油金",en:"Ink black + oil gold"},["#0a0c0f","#9aa3ad","#d9a441"]],
+    [{zh:"背景纹理",en:"Texture"},{zh:"横向的岩层，夹着小化石",en:"Horizontal rock strata with small fossils"}],
+    [{zh:"叙事",en:"Story"},{zh:"古海洋 → 化石 → 分子 → 抽油机 → 石油滴到唱片上",en:"Ancient ocean → fossils → molecules → pump jack → oil drips onto the record"}],
+    [{zh:"音乐",en:"Music"},{zh:"原创 lo-fi “Pressed From Oil”",en:"Original lo-fi, “Pressed From Oil”"}]]}
 };
+let side="a";
 const sideImg=document.getElementById("sideImg"),sideSpec=document.getElementById("sideSpec");
-function showSide(k){const s=SIDES[k];sideImg.src=IMG+s.img;sideImg.alt=s.alt;sideSpec.innerHTML=s.rows.map(([a,b])=>`<tr><th>${esc(a)}</th><td>${b}</td></tr>`).join("")}
-document.getElementById("sideSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;[...e.currentTarget.children].forEach(x=>x.setAttribute("aria-pressed",x===b));showSide(b.dataset.s)});
-showSide("a");
-
-/* 交互拆解 */
+function showSide(){const s=SIDES[side];sideImg.src=IMG+s.img;sideImg.alt=L(s.alt);sideSpec.innerHTML=s.rows.map(([a,b,sw])=>`<tr><th>${esc(L(a))}</th><td>${sw?`<span class="sw">${sw.map(c=>`<i style="background:${c}"></i>`).join("")}</span>`:""}${esc(L(b))}</td></tr>`).join("")}
+document.getElementById("sideSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;[...e.currentTarget.children].forEach(x=>x.setAttribute("aria-pressed",x===b));side=b.dataset.s;showSide()});
+/* interactions */
 const CH=[
-  ["forest.jpg","A 面 · 森林","悬停，森林展开数据","七棵主树各对应一条森林数据，文字竖着写在树干旁边。鼠标移上去或往下滚动，树会被拉高，数据从上往下展开；最高、最亮的那棵是“每年为黑胶包装砍掉约 30–50 万棵树”。",["悬停 / 滚动展开","竖排数据","树高 = 重点"]],
-  ["swarm.jpg","A 面 · 虫群","冻结虫子，读出它们的数字","二十多只紫胶虫在页面里自由飞，落到树脂上，树脂就慢慢长大。打开“冻结虫子”，它们停在原地，每只虫旁边浮出一条关于紫胶的数据。树脂长满后滴下来，落在旋转的唱片上，溅开一圈涟漪，唱片表面慢慢被镀上一层琥珀色。",["自由飞行","冻结后出现数据","树脂滴落"]],
-  ["ocean.jpg","B 面 · 古海洋","海浪分层，像地层一样展开","B 面从一片古代海洋开始。悬停时，海浪之间的距离被拉开，每一层浪下面露出一条关于石油如何形成的数据，从“石油从哪里来”一路往下到“一张唱片里有多少石油”。",["悬停展开","海浪 = 地层"]],
-  ["lab.jpg","B 面 · 分子实验室","把化石拆成分子，自己合成 PVC","点一块化石，它碎成原子，自动拼成甲烷、乙烷、己烷这些分子。拖动原子可以断开和连接化学键，目标是一步步做出乙烯、氯乙烯，最后是 PVC 链。做出来的分子会变成一个图标，可以拖进下面的抽油机。",["点击拆解","拖拽成键","三个目标"]],
-  ["pump.jpg","B 面 · 抽油机","关掉泵，才看得到代价","抽油机一直在运转，每转一圈，就有一滴石油落在唱片上。把开关拨到“关”，机器停下来，周围才浮出数字：一张标准唱片约 140 克 PVC，美国 1977 年唱片业用了 5,800 万公斤塑料。",["开关","停下来才看到数据"]]
+  ["forest.jpg",{zh:"A 面 · 森林",en:"Side A · Forest"},{zh:"悬停，森林展开数据",en:"Hover and the forest unfolds its data"},{zh:"七棵主树各对应一条森林数据，文字竖着写在树干旁边。鼠标移上去或往下滚动，树会被拉高，数据从上往下展开；最高、最亮的那棵是“每年为黑胶包装砍掉约 30–50 万棵树”。",en:"Seven main trees each hold one fact about forests, written vertically beside the trunk. Hover or scroll and the trees stretch taller as the data unfolds; the tallest, brightest one says that around 300,000–500,000 trees are cut every year for record packaging."},[{zh:"悬停 / 滚动展开",en:"Hover / scroll to unfold"},{zh:"竖排数据",en:"Vertical data"},{zh:"树高 = 重点",en:"Tree height = emphasis"}]],
+  ["swarm.jpg",{zh:"A 面 · 虫群",en:"Side A · Swarm"},{zh:"冻结虫子，读出它们的数字",en:"Freeze the insects to read their numbers"},{zh:"二十多只紫胶虫在页面里自由飞，落到树脂上，树脂就慢慢长大。打开“冻结虫子”，它们停在原地，每只虫旁边浮出一条关于紫胶的数据。树脂长满后滴下来，落在旋转的唱片上，溅开一圈涟漪，唱片表面慢慢被镀上一层琥珀色。",en:"Twenty-odd lac insects fly freely; when they land on the resin it slowly grows. Switch on “freeze insects” and they stop where they are, each showing a fact about lac. When the resin is full it drips onto the spinning record, sends out a ripple, and slowly coats the surface in amber."},[{zh:"自由飞行",en:"Free flight"},{zh:"冻结后出现数据",en:"Data appears when frozen"},{zh:"树脂滴落",en:"Resin drips"}]],
+  ["ocean.jpg",{zh:"B 面 · 古海洋",en:"Side B · Ancient ocean"},{zh:"海浪分层，像地层一样展开",en:"Waves separate like rock strata"},{zh:"B 面从一片古代海洋开始。悬停时，海浪之间的距离被拉开，每一层浪下面露出一条关于石油如何形成的数据，从“石油从哪里来”一路往下到“一张唱片里有多少石油”。",en:"Side B starts in an ancient ocean. On hover the waves move apart and each layer reveals a fact about how oil forms, from where oil comes from all the way down to how much oil is in one record."},[{zh:"悬停展开",en:"Hover to unfold"},{zh:"海浪 = 地层",en:"Waves = strata"}]],
+  ["lab.jpg",{zh:"B 面 · 分子实验室",en:"Side B · Molecule lab"},{zh:"把化石拆成分子，自己合成 PVC",en:"Break fossils into molecules and make PVC yourself"},{zh:"点一块化石，它碎成原子，自动拼成甲烷、乙烷、己烷这些分子。拖动原子可以断开和连接化学键，目标是一步步做出乙烯、氯乙烯，最后是 PVC 链。做出来的分子会变成一个图标，可以拖进下面的抽油机。",en:"Click a fossil and it shatters into atoms that assemble into methane, ethane and hexane. Drag atoms to break and make bonds; the goal is ethylene, then vinyl chloride, and finally a PVC chain. Each finished molecule becomes an icon you can drag into the pump jack below."},[{zh:"点击拆解",en:"Click to break"},{zh:"拖拽成键",en:"Drag to bond"},{zh:"三个目标",en:"Three goals"}]],
+  ["pump.jpg",{zh:"B 面 · 抽油机",en:"Side B · Pump jack"},{zh:"关掉泵，才看得到代价",en:"Switch off the pump to see the cost"},{zh:"抽油机一直在运转，每转一圈，就有一滴石油落在唱片上。把开关拨到“关”，机器停下来，周围才浮出数字：一张标准唱片约 140 克 PVC，美国 1977 年唱片业用了 5,800 万公斤塑料。",en:"The pump jack keeps working, and every turn drops oil onto the record. Flip the switch to “off” and only when it stops do the numbers appear: a standard record holds about 140 g of PVC, and in 1977 the US record industry used 58 million kg of plastic."},[{zh:"开关",en:"Switch"},{zh:"停下来才看到数据",en:"Data only when stopped"}]]
 ];
-document.getElementById("chs").innerHTML=CH.map(([f,k,t,d,tags],i)=>`<div class="ch${i%2?" rev":""}"><figure class="fig"><button class="shot" type="button" data-full="${IMG+f}" data-cap="${esc(k)}：${esc(t)}"><img src="${IMG+f}" alt="${esc(k)}的截图" loading="lazy"></button></figure><div><p class="kick">${esc(k)}</p><h3 class="d">${esc(t)}</h3><p>${esc(d)}</p><div class="tg">${tags.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div></div>`).join("");
+function chapters(){document.getElementById("chs").innerHTML=CH.map(([f,k,h,d,tags],i)=>`<div class="ch${i%2?" rev":""}"><figure class="fig"><button class="shot" type="button" data-full="${IMG+f}" data-cap="${esc(k.zh)}：${esc(h.zh)}" data-cap-en="${esc(k.en)}: ${esc(h.en)}"><img src="${IMG+f}" alt="${esc(L(k))}" loading="lazy"></button></figure><div><p class="kick">${esc(L(k))}</p><h3 class="d">${esc(L(h))}</h3><p>${esc(L(d))}</p><div class="tg">${tags.map(x=>`<span>${esc(L(x))}</span>`).join("")}</div></div></div>`).join("")}
+/* storyboard */
+const SET=[[{zh:"片长",en:"Length"},{zh:"约 58 秒，3 段：序章 3 个镜头、分屏并行 5 组、合围 4 个镜头",en:"About 58 s in 3 parts: a 3-shot prologue, 5 split-screen pairs, a 4-shot finale"}],
+  [{zh:"画幅",en:"Format"},{zh:"主版 16:9（1920×1080）左右分屏；9:16 竖版改成上下分屏，A 在上、B 在下",en:"16:9 master (1920×1080) split left and right; a 9:16 version splits top and bottom, A above B"}],
+  [{zh:"画风",en:"Style"},{zh:"和网页一样的细线条：只有描边、没有实色填充，金色唱片标签是唯一的实色块",en:"The website's fine line art: outlines only, no fills; the gold label is the only solid shape"}],
+  [{zh:"线条颜色",en:"Line colours"},{zh:"鼠尾草绿 #8cc3b2、金 #d9a441、浅灰 #c9ccd1",en:"Sage #8cc3b2, gold #d9a441, light grey #c9ccd1"}],
+  [{zh:"文字",en:"Words"},{zh:"全片没有标题、字幕或字卡，只保留标签上本来就有的 A、B、78、33⅓",en:"No titles, subtitles or cards; only the A, B, 78 and 33⅓ already drawn on the labels"}],
+  [{zh:"音乐",en:"Music"},{zh:"A 轨《晨景》偏左声道，B 轨 “Pressed From Oil” 偏右声道，合围时向中间靠拢合奏",en:"Track A “Morning Mood” on the left channel, track B “Pressed From Oil” on the right; they meet in the middle at the finale"}]];
+const PARTS=[[12,{zh:"序章与分轨 · 0:00–0:12",en:"Prologue · 0:00–0:12"}],[30,{zh:"分屏并行 · 0:12–0:42",en:"Split screen · 0:12–0:42"}],[16,{zh:"合围与结尾 · 0:42–0:58",en:"Finale · 0:42–0:58"}]];
+const SHOTS=[
+  ["1","0:00",4,{zh:"墨黑底，鼠尾草绿线描的唱片纸套；一只金色线描的手从右侧伸入，捏住唱片慢慢抽出",en:"Ink black; a sage line-drawn sleeve; a gold line-drawn hand reaches in from the right and slowly draws the record out"},{zh:"纸套摩擦声，极轻的黑胶爆豆声",en:"Sleeve rustle, the faintest vinyl crackle"}],
+  ["2","0:04",4,{zh:"唱片在空中竖起并翻转一周，标签上的字母从 A 翻到 B 再翻回，交代“两面”",en:"The record stands up and spins once in the air; the label turns from A to B and back: two sides"},{zh:"唱臂落下的轻响，音乐未起",en:"The soft drop of the tonearm; no music yet"}],
+  ["3","0:08",4,{zh:"唱片转 90° 只露侧面，站在画面正中；森林绿从它向左铺开，墨黑向右铺开",en:"The record turns 90° to show only its edge, centre frame; forest green spreads left from it, ink black right"},{zh:"唱针入槽的沙沙声，音乐从中间向左右展开",en:"The needle finds the groove; the music opens out left and right"}],
+  ["P1","0:12",6,{zh:"左：绿线落地成地平线，树林长出，中间一棵金色最高。右：第一条浪线落下，海浪展开，浮游生物下沉",en:"Left: a green line becomes the horizon and the forest grows, the gold tree tallest. Right: the first wave line falls, waves unfold, plankton sinks"},{zh:"左声道长笛，右声道 lo-fi 底鼓；鸟鸣与海浪",en:"Flute on the left, lo-fi kick on the right; birds and waves"}],
+  ["P2","0:18",6,{zh:"左：树根亮起金色小眼睛，紫胶虫飞出。右：浪线压成岩层，古叶、三叶虫、蕨类化石嵌在层间发光",en:"Left: gold eyes light up in the roots and lac insects fly out. Right: waves press into strata, with glowing leaf, trilobite and fern fossils"},{zh:"翅膀嗡嗡声；右边低音贝斯和压强的闷响",en:"Wings buzzing; bass and the thud of pressure on the right"}],
+  ["P3","0:24",6,{zh:"左：镜头下移到树皮，虫胶一颗颗冒出。右：镜头上升穿出地面，抽油机开始起伏",en:"Left: down to the bark as resin beads appear. Right: up through the ground as the pump jack starts to nod"},{zh:"双簧管接过旋律；抽油机对齐鼓点",en:"The oboe takes the tune; the pump locks to the beat"}],
+  ["P4","0:30",6,{zh:"左：虫胶长满发出暖光。右：化石碎成光点，聚成分子，依次点亮乙烯、氯乙烯、PVC",en:"Left: the resin fills and glows warm. Right: a fossil breaks into light, forms molecules and lights up ethylene, vinyl chloride, PVC"},{zh:"弦乐铺开；每点亮一个图标一声铃音",en:"Strings swell; a chime for each icon"}],
+  ["P5","0:36",6,{zh:"两滴同一拍落下：左边虫胶向右坠落，右边油滴向左坠落，落在中间唱片的两侧",en:"Two drops on the same beat: resin falls right from the left, oil falls left from the right, onto either side of the record"},{zh:"两声滴落的重拍同时响起",en:"Two heavy drops land together"}],
+  ["C1","0:42",5,{zh:"绿线和金灰线从两侧绕回中间，合成一个完整的圆，唱片转回正面",en:"The green and gold-grey lines curve back to meet, closing a full circle as the record turns face-on"},{zh:"两段音乐向中间靠拢",en:"Both tracks move to the centre"}],
+  ["C2","0:47",4,{zh:"合成的唱片平躺在唱机上，标签一半森林绿、一半墨黑；唱臂落下",en:"The joined record lies on the turntable, its label half forest, half ink; the tonearm drops"},{zh:"两段音乐完整合奏，音量最高点",en:"Both tracks together, at full volume"}],
+  ["C3","0:51",4,{zh:"镜头拉远，唱片纹路变成地球的等高线：左半是树林，右半是海浪和岩层",en:"Pull back: the grooves become the Earth's contours, forest on the left, waves and strata on the right"},{zh:"音乐渐弱，只剩弦乐长音",en:"The music fades to a long string note"}],
+  ["C4","0:55",3,{zh:"地球缩回一个小小的金色标签，慢慢停住；唱臂抬起，切黑",en:"The Earth shrinks back into a small gold label that slows to a stop; the tonearm lifts; black"},{zh:"唱针抬起的一声轻响，然后静音",en:"The lift of the needle, then silence"}]];
+let shot=0;
+function story(){
+  document.getElementById("sbSet").innerHTML=SET.map(([a,b])=>`<tr><th>${esc(L(a))}</th><td>${esc(L(b))}</td></tr>`).join("");
+  document.getElementById("sbParts").innerHTML=PARTS.map(([d,n])=>`<span style="--d:${d}">${esc(L(n))}</span>`).join("");
+  document.getElementById("sbBar").innerHTML=SHOTS.map(([id,tm,d],i)=>`<button type="button" style="--d:${d}" aria-pressed="${i===shot}"><b>${esc(id)}</b>${esc(tm)}</button>`).join("");
+  const s=SHOTS[shot];
+  document.getElementById("sbD").innerHTML=`<div><b>${esc(t("镜头","SHOT"))} ${esc(s[0])} · ${esc(s[1])} · ${s[2]} ${esc(t("秒","s"))}</b>${esc(L(s[3]))}</div><div><b>${esc(t("声音","SOUND"))}</b>${esc(L(s[4]))}</div>`;
+}
+document.getElementById("sbBar").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;shot=[...e.currentTarget.children].indexOf(b);story()});
+function all(){document.getElementById("stepsA").innerHTML=A.map(li).join("");document.getElementById("stepsB").innerHTML=B.map(li).join("");showSide();chapters();story()}
+all();
+document.addEventListener("langchange",all);
 }
 </script>
-<script src="../../assets/site.js"></script>
 </body>
 </html>

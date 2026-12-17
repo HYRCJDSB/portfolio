@@ -153,7 +153,7 @@ D.addEventListener("click",e=>{const a=e.target.closest("[data-tag]");if(!a)retu
 
 /* ---------------- 3. small shared behaviours ---------------- */
 /* highlight the link whose section is in view */
-const links=[...D.querySelectorAll("[data-s]")];
+const links=[...D.querySelectorAll("[data-s]")].filter(l=>D.getElementById(l.dataset.s));
 if(links.length&&"IntersectionObserver" in window){
   const secObs=new IntersectionObserver(es=>{
     for(const en of es)if(en.isIntersecting)links.forEach(l=>l.classList.toggle("on",l.dataset.s===en.target.id));

@@ -1,121 +1,523 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-lang="zh">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SUPERNOVA · Yiran Huang</title>
-<meta name="description" content="SUPERNOVA · 毁灭之美：用真实超新星数据驱动的实时 3D 走秀网页">
+<script>try{var l=localStorage.getItem("yh-lang")}catch(e){}document.documentElement.dataset.lang=l||(/^zh/i.test(navigator.language||"")?"zh":"en")</script>
+<title data-en="SUPERNOVA · The Beauty of Destruction — Yiran Huang">SUPERNOVA · 毁灭之美 — Yiran Huang</title>
+<meta name="description" content="19 颗真实超新星的光变曲线化身外星人模特的实时 3D 走秀 / A real-time 3D fashion show where the light curves of 19 real supernovae become alien models">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css?v=20261217">
 <style>
-.live{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;background:var(--orange);color:var(--inkc);text-decoration:none;font-weight:700;margin-top:22px}
-.live:hover{background:var(--lime)}
-.data{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
-.data div{background:var(--inkc);color:var(--paperc);border-radius:18px;padding:18px}
-.data b{display:block;font-family:var(--display);font-size:20px;margin-bottom:6px}
-.data p{margin:0;font-size:15px;color:#cfc9d3}
-.acts{display:grid;gap:clamp(20px,3vw,36px);margin-top:24px}
-.act{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(18px,3vw,40px);align-items:center}
-.act:nth-child(even){grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
-.act:nth-child(even) .fig{order:2}
-.act h3{font-size:clamp(22px,2.4vw,30px);margin:0 0 10px}
-.act p{margin:0;font-size:16px;max-width:30em}
-.act .n{display:inline-block;font-weight:700;color:var(--orange);margin-bottom:6px}
-.fig .shot{aspect-ratio:16/9;background:#000}
-@media(max-width:900px){.act,.act:nth-child(even){grid-template-columns:minmax(0,1fr)}.act:nth-child(even) .fig{order:0}}
-@media(max-width:600px){.data{grid-template-columns:minmax(0,1fr)}}
+/* SUPERNOVA's own palette inside its panels: night #040406, ivory #F1ECE6, purple #C85AFF, magenta #FF4FD8, lilac #E3A8FF */
+:root{--sn-bg:#040406;--sn-ink:#F1ECE6;--sn-p:#C85AFF;--sn-m:#FF4FD8;--sn-l:#E3A8FF}
+.sn-title{font-family:"Unbounded",var(--display);font-weight:900;letter-spacing:-.03em}
+.p-hero .sub{margin:-8px 0 16px;font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.cover{background:var(--sn-bg)}
+.cover video{width:100%;aspect-ratio:16/9;object-fit:cover}
+.hero-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.night{background:var(--sn-bg);color:var(--sn-ink);border:1px solid #1d1a24;border-radius:var(--r-m);padding:clamp(16px,2.4vw,28px);position:relative;overflow:hidden}
+.night .mute,.night small{color:#a59fb0}
+.night .seg button{background:#14121a;color:var(--sn-ink);border-color:#2c2836}
+.night .seg button[aria-pressed=true]{background:var(--sn-p);color:var(--sn-bg);border-color:var(--sn-p)}
+.glow{background:radial-gradient(60% 80% at 80% 20%,rgba(200,90,255,.22),transparent 70%),radial-gradient(40% 50% at 10% 100%,rgba(255,79,216,.14),transparent 70%),var(--sn-bg)}
+.mono{font-family:"Space Mono",ui-monospace,monospace}
+.sg{font-family:"Space Grotesk","Inter",sans-serif}
+
+/* data explorer */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 11px;border-radius:999px;border:1px solid #2c2836;background:#100e15;color:var(--sn-ink);font:500 13px "Space Grotesk","Inter",sans-serif;cursor:pointer}
+.chips button i{width:9px;height:9px;border-radius:50%;box-shadow:0 0 8px currentColor}
+.chips button:hover{border-color:#6a6478}
+.chips button[aria-pressed=true]{border-color:var(--sn-ink);background:#1d1a26}
+.chips .grp{flex-basis:100%;font:600 12px var(--text);color:#a59fb0;margin:6px 0 0}
+.lc{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,360px);gap:clamp(16px,2.4vw,28px);margin-top:16px;align-items:start}
+.lc svg{width:100%;height:auto;overflow:visible}
+.lc .ax text{font:500 11px "Space Mono",monospace;fill:#8b8596}
+.lc .ax line{stroke:#25212d}
+.lc .others path{fill:none;stroke:#3a3546;stroke-width:1}
+.lc .sel{fill:none;stroke-width:2.4;filter:drop-shadow(0 0 6px currentColor)}
+.lc .bline{fill:none;stroke-width:1.4;stroke-dasharray:4 4;opacity:.75}
+.lc .pt{stroke:#040406;stroke-width:1}
+.lc .mk line{stroke:#F1ECE6;stroke-width:1;stroke-dasharray:3 3}
+.lc .mk circle{fill:#F1ECE6}
+.legend2{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:#a59fb0;margin-top:6px}
+.legend2 i{display:inline-block;width:18px;height:2px;vertical-align:middle;margin-right:5px}
+/* the data card, as on the live site */
+.card{background:rgba(4,4,6,.78);border:1px solid #2a2633;border-radius:18px;padding:18px;font-family:"Space Grotesk","Inter","Noto Sans SC",sans-serif;backdrop-filter:blur(6px)}
+.card .nm{font-family:"Space Mono",monospace;font-size:12px;color:#a59fb0;letter-spacing:.06em}
+.card .nk{font-family:"Unbounded",var(--display);font-weight:800;font-size:20px;line-height:1.1;letter-spacing:-.01em;margin:4px 0 2px}
+.card .nk small{display:block;font:600 13px "Noto Sans SC",var(--text);color:#cfc6dc;margin-top:3px}
+.card .cl{font-size:13px;color:#cfc6dc;margin:6px 0 10px}
+.card .tx{font-size:14px;line-height:1.5;margin:0 0 12px;color:#e9e2ec}
+.card .mini{display:block;width:100%;height:auto;border-radius:10px;background:#0b0a10}
+.card dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 10px}
+.card dt{font:700 10px "Space Mono",monospace;color:#8b8596;letter-spacing:.08em}
+.card dd{margin:2px 0 0;font:700 17px "Space Mono",monospace}
+.card input{margin-top:2px}
+
+/* colour */
+.fam{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.fam figure{margin:0}
+.fam img{border-radius:14px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.fam figcaption{font-size:13px;margin-top:6px;color:var(--mute)}
+.fam figcaption b{display:block;color:var(--ink);font-size:14px}
+.huemap svg{width:100%;height:auto}
+.huemap text{font:500 11px "Space Grotesk","Noto Sans SC",sans-serif;fill:#a59fb0}
+.huemap .row text.t{fill:#F1ECE6;font-weight:700}
+.huemap circle{cursor:pointer;stroke:#040406;stroke-width:1.5}
+.huemap circle.on{stroke:#F1ECE6;stroke-width:2.5}
+.pal{display:grid;gap:8px;margin-top:4px}
+.pal .r{display:grid;grid-template-columns:72px repeat(5,1fr);gap:4px;align-items:center;font:600 12px var(--text);color:#a59fb0}
+.pal .r span{height:30px;border-radius:7px}
+.pal .grad{height:34px;border-radius:9px;margin-top:6px}
+.pal .gl{display:flex;justify-content:space-between;font:500 11px "Space Mono",monospace;color:#8b8596;margin-top:4px}
+.brand{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}
+.brand div{border-radius:14px;padding:44px 12px 12px;font-size:13px;border:1px solid var(--line)}
+.brand b{display:block;font-family:"Space Mono",monospace;font-size:13px}
+
+/* stage schematic */
+.rw{display:block;width:100%;height:auto;border-radius:12px;background:#07060a}
+.rw-ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:10px;font:500 13px "Space Mono",monospace;color:#a59fb0}
+
+/* calibration */
+.cal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(220px,300px);gap:12px;align-items:start;margin-top:14px}
+.cal figure{margin:0}
+.cal img{border-radius:12px;width:100%;aspect-ratio:700/640;object-fit:cover;background:#000}
+.cal figcaption{font-size:13px;margin-top:6px;color:#a59fb0}
+.bars3{display:grid;gap:12px}
+.bars3 div{display:grid;gap:4px;font-size:13px}
+.bars3 .b{height:16px;border-radius:5px;background:#1a1722;overflow:hidden}
+.bars3 .b i{display:block;height:100%;border-radius:5px;transition:width .5s var(--ease)}
+.tbl.dk th,.tbl.dk td{border-bottom-color:#25212d}
+.tbl.dk th{color:#8b8596}
+.tbl .was{color:#8b8596;text-decoration:line-through;text-decoration-color:rgba(255,79,216,.6)}
+
+/* explosion + identity */
+.stage6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stage6 figure{margin:0;position:relative}
+.stage6 .shot img{aspect-ratio:16/9}
+.stage6 figcaption{font-size:13px;margin-top:6px;color:var(--mute)}
+.stage6 figcaption b{color:var(--orange);font-variant-numeric:tabular-nums;margin-right:6px}
+.pick{position:absolute;top:10px;left:10px;background:var(--sn-p);color:var(--sn-bg);font:700 12px var(--text);padding:3px 10px;border-radius:999px;z-index:1}
+.gal figure,.fig{position:relative}
+.typo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:14px}
+.typo div{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card)}
+.typo b{display:block;font-size:30px;line-height:1.1;margin-bottom:6px}
+.typo span{font-size:13px;color:var(--mute)}
+.ia{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap;margin-top:8px}
+.ia span{font-size:44px;line-height:1}
+
+/* opening timeline */
+.tl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:12px}
+.tl button{display:grid;gap:4px;text-align:left;padding:10px;border-radius:12px;border:1px solid #2c2836;background:#100e15;color:var(--sn-ink);font:500 13px var(--text);cursor:pointer;line-height:1.4}
+.tl button b{font:700 15px "Space Mono",monospace;color:var(--sn-l)}
+.tl button[aria-pressed=true]{border-color:var(--sn-p);background:#1d1528}
+.tlbar{height:4px;border-radius:4px;background:#1d1a24;margin-top:10px;overflow:hidden}
+.tlbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sn-p),var(--sn-m))}
+.door6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.door6 figure,.door4 figure{margin:0}
+.door6 img,.door4 img{border-radius:10px;aspect-ratio:400/554;object-fit:cover;width:100%}
+.door6 figcaption,.door4 figcaption{font-size:12px;margin-top:5px;color:#a59fb0;line-height:1.4}
+.door6 figcaption b,.door4 figcaption b{display:block;color:var(--sn-ink);font-size:13px}
+.door4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;margin-top:12px}
+.vs div{background:#100e15;border:1px solid #2c2836;border-radius:12px;padding:12px;font-size:14px}
+.vs b{font:700 20px "Space Mono",monospace;display:block;color:var(--sn-ink)}
+.vs .arr{font-size:22px;color:var(--sn-m)}
+
+@media(max-width:900px){
+.lc,.cal{grid-template-columns:minmax(0,1fr)}
+.fam{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stage6{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tl,.door6{grid-template-columns:repeat(3,minmax(0,1fr))}
+.brand{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:600px){.fam,.door4{grid-template-columns:repeat(2,minmax(0,1fr))}.tl,.door6{grid-template-columns:repeat(2,minmax(0,1fr))}.brand{grid-template-columns:repeat(2,minmax(0,1fr))}.vs{grid-template-columns:minmax(0,1fr)}.vs .arr{transform:rotate(90deg);justify-self:center}}
 </style>
 </head>
 <body>
-<header class="top">
-  <nav class="wrap main" aria-label="主导航">
-    <a class="logo" href="../../"><span class="blob" aria-hidden="true"></span>Yiran</a>
-    <a class="nl on" href="../../#work">Work</a>
-    <a class="nl" href="../../#about">About</a>
-    <a class="hi" href="../../#contact">Say hi</a>
-  </nav>
-</header>
+<header class="top"></header>
 
-<main>
+<main id="top">
   <section class="wrap p-hero">
-    <a class="crumb" href="../../#work">← 全部作品</a>
-    <h1 class="d">SUPERNOVA · 毁灭之美</h1>
-    <p class="lede">一场只有超新星自己发光的走秀。19 颗真实超新星的光变曲线化身原创外星人模特，沿一条不可逆的单行梯台走过：亮度、颜色和爆炸的那一刻都由数据决定。</p>
+    <a class="crumb" href="../../#work">← <span lang="zh-CN">全部作品</span><span lang="en">All work</span></a>
+    <p class="kick"><span lang="zh-CN">实时 3D 网页 · 数据可视化 · 角色设计</span><span lang="en">Real-time 3D web · data visualisation · character design</span></p>
+    <h1 class="sn-title">SUPERNOVA</h1>
+    <p class="sub"><span lang="zh-CN">毁灭之美 · The Beauty of Destruction</span><span lang="en">The Beauty of Destruction · 毁灭之美</span></p>
+    <p class="lede" lang="zh-CN">一场只有超新星自己发光的无声走秀。19 颗真实超新星的光变曲线化身原创外星人模特，沿一条不可逆的单行梯台走过：亮度、颜色和爆炸的那一刻都由数据决定。</p>
+    <p class="lede" lang="en">A silent fashion show lit only by the supernovae themselves. The light curves of 19 real supernovae become original alien models walking a one-way runway; their brightness, colour and the moment they explode all come from the data.</p>
+    <div class="p-tags">
+      <a href="#" data-tag="web"><span lang="zh-CN">交互网页</span><span lang="en">Interactive web</span></a>
+      <a href="#" data-tag="3d">3D</a>
+      <a href="#" data-tag="dataviz"><span lang="zh-CN">数据可视化</span><span lang="en">Data visualisation</span></a>
+      <a href="#" data-tag="character"><span lang="zh-CN">角色设计</span><span lang="en">Character design</span></a>
+      <a href="#" data-tag="brand"><span lang="zh-CN">品牌视觉</span><span lang="en">Brand identity</span></a>
+      <a href="#" data-tag="ai"><span lang="zh-CN">AI 工作流</span><span lang="en">AI workflow</span></a>
+    </div>
     <dl class="facts">
-      <div><dt>项目</dt><dd>课程项目 · 外层空间主题</dd></div>
-      <div><dt>负责</dt><dd>概念 · 角色设计 · 数据可视化 · 实时 3D 网页</dd></div>
-      <div><dt>数据</dt><dd>CfA 超新星档案 · 19 颗</dd></div>
-      <div><dt>年份</dt><dd>2026</dd></div>
+      <div><dt><span lang="zh-CN">项目</span><span lang="en">Project</span></dt><dd><span lang="zh-CN">课程项目 · 外层空间主题</span><span lang="en">Course project · outer space</span></dd></div>
+      <div><dt><span lang="zh-CN">负责</span><span lang="en">Role</span></dt><dd><span lang="zh-CN">概念 · 角色 · 数据 · 视觉 · 实时 3D 网页</span><span lang="en">Concept · character · data · identity · real-time 3D web</span></dd></div>
+      <div><dt><span lang="zh-CN">数据</span><span lang="en">Data</span></dt><dd><span lang="zh-CN">CfA 超新星档案 · 19 颗 · B / V 波段</span><span lang="en">CfA Supernova Archive · 19 · B and V bands</span></dd></div>
+      <div><dt><span lang="zh-CN">工具</span><span lang="en">Tools</span></dt><dd>Three.js · Hunyuan3D · FLORA · Python</dd></div>
     </dl>
-    <a class="live" href="https://hyrcjdsb.github.io/supernova/">打开作品 ↗</a>
-    <div class="cover"><img src="../../images/supernova/cover.jpg" alt="黑暗中一条梯台通向尽头的门，门里是发光的液态汞，外星人模特正从汞里走出来" width="1920" height="1080"></div>
+    <div class="hero-acts">
+      <a class="btn solid" href="https://hyrcjdsb.github.io/supernova/"><span lang="zh-CN">打开作品</span><span lang="en">Open the piece</span> ↗</a>
+      <a class="btn" href="#show"><span lang="zh-CN">看 26 秒录屏</span><span lang="en">Watch 26 s of the show</span> ↓</a>
+    </div>
+    <figure class="cover"><div class="vid"><video muted playsinline loop preload="auto" poster="../../images/supernova/entrance.jpg" data-src="../../images/supernova/entrance.mp4"></video></div></figure>
+    <p class="cap"><span lang="zh-CN">实时渲染录屏：标题悬在全黑会场上空，镜头俯冲到门口，第一位模特 SN 2006gz「超钱德拉」从液态汞里走出来。</span><span lang="en">Real-time capture: the title hangs over the dark venue, the camera swoops to the door and the first model, SN 2006gz “Super-Chandra”, steps out of the liquid mercury.</span></p>
   </section>
 
-  <nav class="toc" aria-label="本页目录"><div class="wrap">
-    <a href="#idea" data-s="idea">概念</a>
-    <a href="#data" data-s="data">数据怎么变成画面</a>
-    <a href="#show" data-s="show">一场走秀</a>
+  <nav class="toc" aria-label="本页目录" data-label-en="On this page"><div class="wrap">
+    <a href="#concept" data-s="concept"><span lang="zh-CN">概念</span><span lang="en">Concept</span></a>
+    <a href="#data" data-s="data"><span lang="zh-CN">数据收集</span><span lang="en">Data</span></a>
+    <a href="#character" data-s="character"><span lang="zh-CN">角色设计</span><span lang="en">Character</span></a>
+    <a href="#colour" data-s="colour"><span lang="zh-CN">颜色设计</span><span lang="en">Colour</span></a>
+    <a href="#stage" data-s="stage"><span lang="zh-CN">舞台</span><span lang="en">Stage</span></a>
+    <a href="#particles" data-s="particles"><span lang="zh-CN">粒子与亮度</span><span lang="en">Particles</span></a>
+    <a href="#explosion" data-s="explosion"><span lang="zh-CN">爆炸</span><span lang="en">Explosion</span></a>
+    <a href="#identity" data-s="identity"><span lang="zh-CN">视觉识别</span><span lang="en">Identity</span></a>
+    <a href="#opening" data-s="opening"><span lang="zh-CN">开场与门</span><span lang="en">Opening &amp; door</span></a>
+    <a href="#show" data-s="show"><span lang="zh-CN">演出</span><span lang="en">The show</span></a>
   </div></nav>
 
-  <section class="wrap sec two" id="idea">
-    <div>
-      <p class="kick">概念</p>
-      <h2 class="d">超新星最亮的时候，就是它毁灭的时候</h2>
-    </div>
+  <!-- 01 concept -->
+  <section class="wrap sec two rev" id="concept">
+    <figure class="fig"><button class="shot" type="button" data-full="../../images/supernova/p/title-b.jpg" data-cap="FLORA 生成的概念图：标题方向 B" data-cap-en="FLORA concept image: title direction B"><img src="../../images/supernova/p/title-b.jpg" width="1400" height="788" alt="概念图：外星人模特站在冲击波球壳里" data-alt-en="Concept image: the alien model inside a shockwave shell" loading="lazy"></button><figcaption><span lang="zh-CN">最早的概念图（FLORA）：模特、碎片、冲击波，全部从它自己身上发光。</span><span lang="en">An early concept image (FLORA): model, shards and shockwave, all lit from the model itself.</span></figcaption></figure>
     <div class="prose">
-      <p>超新星是恒星生命的最后一刻：它在爆炸中短暂地亮过整个星系，然后熄灭。我把这一刻做成一场时装秀，每一颗超新星是一位模特，梯台只有一个方向，走上去就不能回头。</p>
-      <p>舞台上没有灯光，唯一的光来自模特自己。</p>
+      <p class="kick"><i>01</i><span lang="zh-CN">概念</span><span lang="en">Concept</span></p>
+      <h2 class="d"><span lang="zh-CN">超新星最亮的时候，就是它毁灭的时候</span><span lang="en">A supernova is brightest at the moment it destroys itself</span></h2>
+      <p lang="zh-CN">超新星是恒星生命的最后一刻：它在爆炸中短暂地亮过整个星系，然后熄灭。我把这一刻做成一场无声的时装发布会：每一颗超新星是一位模特，梯台只有一个方向，走上去就不能回头。</p>
+      <p lang="en">A supernova is the last moment of a star's life: for a short while it outshines its whole galaxy, then it fades. I turned that moment into a silent fashion show. Every supernova is a model, and the runway runs one way only: once you step on, there is no turning back.</p>
+      <p lang="zh-CN">舞台上没有一盏跟随灯，唯一的光来自模特自己：它有多亮、是什么颜色、什么时候爆炸，全部由真实的观测数据决定。</p>
+      <p lang="en">There is not a single follow spot. The only light comes from the models: how bright they are, their colour and the moment they explode all come from real observations.</p>
+      <div class="stats">
+        <div><b>19</b><span><span lang="zh-CN">颗真实超新星</span><span lang="en">real supernovae</span></span></div>
+        <div><b>5</b><span><span lang="zh-CN">种类型、5 个色系</span><span lang="en">types, 5 colour families</span></span></div>
+        <div><b>40 s</b><span><span lang="zh-CN">一次走秀 = 一条光变曲线</span><span lang="en">one walk = one light curve</span></span></div>
+        <div><b>0</b><span><span lang="zh-CN">盏跟随灯</span><span lang="en">follow spots</span></span></div>
+      </div>
     </div>
   </section>
 
+  <!-- 02 data -->
   <section class="wrap sec" id="data">
-    <p class="kick">数据怎么变成画面</p>
-    <h2 class="d">19 颗真实超新星，19 位模特</h2>
-    <p class="mute" style="max-width:40em;margin:0">每位模特的样子和动作都来自一颗真实超新星在 CfA 超新星档案里的光变曲线，也就是它的亮度随时间的变化。</p>
-    <div class="data">
-      <div><b>亮度</b><p>光变曲线有多亮，模特就有多亮。</p></div>
-      <div><b>颜色</b><p>每颗超新星有自己的颜色，模特身上的光也跟着变。</p></div>
-      <div><b>爆炸</b><p>曲线到达峰值的那一刻，模特在梯台上爆开。</p></div>
+    <p class="kick"><i>02</i><span lang="zh-CN">数据收集</span><span lang="en">Data collection</span></p>
+    <h2 class="d"><span lang="zh-CN">从一颗开始，扩到 19 颗</span><span lang="en">Starting from one, growing to nineteen</span></h2>
+    <div class="two even">
+      <div class="prose">
+        <p lang="zh-CN">数据来自哈佛—史密森天体物理中心的 CfA 超新星档案。每颗超新星有一张观测表：日期、波段、星等。我需要两样东西：V 波段决定亮度，B 波段和 V 相减（B − V）决定颜色；而且观测要跨过峰值，前后都有。</p>
+        <p lang="en">The data comes from the CfA Supernova Archive at the Harvard–Smithsonian Center for Astrophysics. Each supernova has an observation table: date, band, magnitude. I needed two things: the V band for brightness, and the B band minus V (B − V) for colour, with observations on both sides of the peak.</p>
+        <p lang="zh-CN">星等越大越暗，而且是对数关系。换成舞台上的亮度用一条公式：<b class="mono">b = 10^(−0.4·Δm)</b>，Δm 是比峰值暗了多少等。暗 1 等，只剩 40% 的光。</p>
+        <p lang="en">Magnitudes grow as things get fainter, on a log scale. One formula turns them into brightness on stage: <b class="mono">b = 10^(−0.4·Δm)</b>, where Δm is how many magnitudes below the peak. One magnitude fainter leaves 40% of the light.</p>
+      </div>
+      <ol class="steps">
+        <li><span><b><span lang="zh-CN">先用一颗试</span><span lang="en">Test with one</span></b><span lang="zh-CN">SN 2006gz：107 次观测、U B V r′ i′ 五个波段，碳信号最强、熄灭最慢的 Ia 之一。第一版网页预演就是用它跑的。</span><span lang="en">SN 2006gz: 107 observations in five bands (U B V r′ i′), one of the slowest-fading Ia with the strongest carbon signal. The first web preview ran on it.</span></span></li>
+        <li><span><b><span lang="zh-CN">最小方案：快和慢</span><span lang="en">Minimum set: fast and slow</span></b><span lang="zh-CN">加上 SN 1998bu（普通 Ia，从峰值前 5.5 天开始的 80 行）和 SN 1999by（偏暗 Ia，22 行，跟到峰值后约 213 天），和 2006gz 形成快 / 慢对比。</span><span lang="en">Add SN 1998bu (normal Ia, 80 rows from 5.5 days before peak) and SN 1999by (faint Ia, 22 rows running to about 213 days after peak): a fast / slow contrast with 2006gz.</span></span></li>
+        <li><span><b><span lang="zh-CN">排除用不了的</span><span lang="en">Rule out what can't be used</span></b><span lang="zh-CN">SN 1999em 原本要做 IIP 型，但它的页面只有光谱、没有光变曲线；核心坍缩型大多只在批量数据包里（Hicken 等 2017）。SN 1997ef 只有 V 波段，做得出亮度、做不出颜色变化，但它是唯一的极超新星，所以留下。</span><span lang="en">SN 1999em was meant to be the IIP model, but its page has spectra only, no light curve; most core-collapse types live in bulk packages (Hicken et al. 2017). SN 1997ef has only the V band, so it drives brightness but not colour change; as the only hypernova it stayed.</span></span></li>
+        <li><span><b><span lang="zh-CN">最后 19 颗</span><span lang="en">The final 19</span></b><span lang="zh-CN">8 颗普通 Ia、6 颗偏亮 91T 型、3 颗偏暗 91bg 型、1 颗特殊 Ia、1 颗极超新星。每颗按峰值对齐，算出峰值星等、峰值后 30 天还剩多少光，再换成舞台上的亮度和颜色。7 颗在论文里有称号，就用称号当名字。</span><span lang="en">8 normal Ia, 6 bright 91T-like, 3 faint 91bg-like, 1 peculiar Ia and 1 hypernova. Each is aligned on its peak; the peak magnitude and the light left 30 days later are worked out, then turned into brightness and colour on stage. Seven have nicknames in the literature, and those became their names.</span></span></li>
+      </ol>
+    </div>
+
+    <h3 class="sub"><span lang="zh-CN">19 条光变曲线：点一颗看它的数据卡片</span><span lang="en">19 light curves: pick one to see its data card</span></h3>
+    <div class="night glow">
+      <div class="chips" id="chips" role="group" aria-label="选择超新星" data-label-en="Choose a supernova"></div>
+      <div class="lc">
+        <div>
+          <svg id="lcSvg" viewBox="0 0 720 380" role="img"></svg>
+          <div class="legend2"><span><i style="background:#C85AFF"></i><span lang="zh-CN">V 波段（亮度）</span><span lang="en">V band (brightness)</span></span><span><i style="background:repeating-linear-gradient(90deg,#FF4FD8 0 4px,transparent 4px 8px)"></i><span lang="zh-CN">B 波段</span><span lang="en">B band</span></span><span><i style="background:#3a3546"></i><span lang="zh-CN">其他 18 颗</span><span lang="en">the other 18</span></span></div>
+        </div>
+        <div class="card" id="card" aria-live="polite"></div>
+      </div>
+    </div>
+    <p class="note"><span lang="zh-CN">纵轴是换算后的亮度（峰值 = 100%），点是 CfA 的真实观测，线连接每一次观测。拖动卡片下面的滑块，可以沿着这颗超新星的曲线走一遍。</span><span lang="en">The vertical axis is brightness after conversion (peak = 100%); dots are real CfA observations and the line joins them. Drag the slider under the card to walk along that supernova's curve.</span></p>
+
+    <h3 class="sub"><span lang="zh-CN">收集数据时的清单</span><span lang="en">The list I kept while collecting</span></h3>
+    <div class="tscroll" lang="zh-CN"><table class="tbl">
+      <thead><tr><th>优先级</th><th>超新星</th><th>类型</th><th>梯台造型</th><th>光变曲线波段</th><th class="n">光谱</th><th>状态</th><th>备注</th></tr></thead>
+      <tbody>
+        <tr><td>已有</td><td>SN 2006gz</td><td>Ia-pec 特殊 Ia</td><td>慢慢熄灭（压轴）</td><td>U B V r′ i′</td><td class="n">17</td><td>已有 · 107 次观测</td><td>已用于网页预演；碳信号最强、衰减最慢的 Ia 之一</td></tr>
+        <tr><td>最小方案</td><td>SN 1998bu</td><td>Ia-norm 普通 Ia</td><td>普通对照</td><td>U B V R I</td><td class="n">35</td><td>已有 · 80 行</td><td>光谱很多，可给其他造型加元素</td></tr>
+        <tr><td>最小方案</td><td>SN 1999by</td><td>Ia-91bg 偏暗 Ia</td><td>偏暗、快速熄灭</td><td>U B V R I + J H K</td><td class="n">18</td><td>已有 · 22 行</td><td>与 2006gz 形成快 / 慢对比</td></tr>
+        <tr><td>可选</td><td>SN 2005bf</td><td>Ib-pec 特殊 Ib</td><td>双峰节奏</td><td>U B V r′ i′ + J H K</td><td class="n">1</td><td>待获取</td><td>以双峰光变曲线著称</td></tr>
+        <tr><td>可选</td><td>SN 1997ef</td><td>Ic-hyper 极超新星</td><td>瞬间喷射</td><td>仅 V</td><td class="n">25</td><td>→ 采用</td><td>单波段：能做亮度节奏，做不出颜色变化</td></tr>
+        <tr><td>备选</td><td>SN 2006aj</td><td>Ic-hyper 极超新星</td><td>瞬间喷射</td><td>仅 V</td><td class="n">12</td><td>待获取</td><td>与伽马射线暴 GRB 060218 相关</td></tr>
+        <tr><td>可选</td><td>Hicken 等 2017</td><td>II 型（含 IIP）</td><td>长久的平台</td><td>批量光变曲线</td><td class="n">—</td><td>待获取</td><td>单颗表里的核心坍缩型大多没有光变曲线</td></tr>
+        <tr><td>不适用</td><td>SN 1999em</td><td>IIP</td><td>（原计划的 IIP 模板）</td><td>无</td><td class="n">25</td><td>不适用</td><td>单颗表里只有光谱，没有光变曲线</td></tr>
+      </tbody></table></div>
+    <div class="tscroll" lang="en"><table class="tbl">
+      <thead><tr><th>Priority</th><th>Supernova</th><th>Type</th><th>Runway role</th><th>Light-curve bands</th><th class="n">Spectra</th><th>Status</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>Have it</td><td>SN 2006gz</td><td>Ia-pec</td><td>Slow fade (finale)</td><td>U B V r′ i′</td><td class="n">17</td><td>Have · 107 obs.</td><td>Used in the web preview; strongest carbon signal, one of the slowest Ia</td></tr>
+        <tr><td>Minimum</td><td>SN 1998bu</td><td>Ia-norm</td><td>Normal reference</td><td>U B V R I</td><td class="n">35</td><td>Have · 80 rows</td><td>Many spectra, could add details to other looks</td></tr>
+        <tr><td>Minimum</td><td>SN 1999by</td><td>Ia-91bg</td><td>Faint, fast fade</td><td>U B V R I + J H K</td><td class="n">18</td><td>Have · 22 rows</td><td>Fast / slow contrast with 2006gz</td></tr>
+        <tr><td>Optional</td><td>SN 2005bf</td><td>Ib-pec</td><td>Double-peaked rhythm</td><td>U B V r′ i′ + J H K</td><td class="n">1</td><td>To fetch</td><td>Known for its double-peaked light curve</td></tr>
+        <tr><td>Optional</td><td>SN 1997ef</td><td>Ic-hyper</td><td>Instant ejection</td><td>V only</td><td class="n">25</td><td>→ Used</td><td>One band: brightness rhythm but no colour change</td></tr>
+        <tr><td>Backup</td><td>SN 2006aj</td><td>Ic-hyper</td><td>Instant ejection</td><td>V only</td><td class="n">12</td><td>To fetch</td><td>Linked to the gamma-ray burst GRB 060218</td></tr>
+        <tr><td>Optional</td><td>Hicken et al. 2017</td><td>Type II (incl. IIP)</td><td>Long plateau</td><td>Bulk light curves</td><td class="n">—</td><td>To fetch</td><td>Most core-collapse pages have no light curve</td></tr>
+        <tr><td>Not usable</td><td>SN 1999em</td><td>IIP</td><td>(planned IIP template)</td><td>None</td><td class="n">25</td><td>Not usable</td><td>Spectra only, no light curve</td></tr>
+      </tbody></table></div>
+  </section>
+
+  <!-- 03 character -->
+  <section class="wrap sec" id="character">
+    <p class="kick"><i>03</i><span lang="zh-CN">角色设计</span><span lang="en">Character design</span></p>
+    <h2 class="d"><span lang="zh-CN">原创外星人：鱿鱼头，拖地长衫</span><span lang="en">An original alien: a squid-mantle head and a floor-length robe</span></h2>
+    <div class="two">
+      <div class="prose">
+        <p lang="zh-CN">头部是一个整体：像鱿鱼外套膜一样的弧形头顶，帽檐向下、向内收拢，不是兜帽。两只发光的眼睛。身体穿一件拖地的新中式素色长衫，去掉腰带，让衣摆和拖尾自由飘动。</p>
+        <p lang="en">The head is one piece, not a hood: a curved dome like a squid's mantle, its brim curling down and in. Two glowing eyes. The body wears a plain, floor-length robe with a new-Chinese cut; the belt was removed so the hem and train move freely.</p>
+        <p lang="zh-CN">同一个角色走 19 次。它本身是素色的，颜色全部来自贴在长衫上的粒子，所以每一颗超新星都能把它“穿”成自己的样子。</p>
+        <p lang="en">The same character walks 19 times. It is plain on its own; all of its colour comes from the particles on the robe, so each supernova can dress it in its own way.</p>
+        <div class="stats">
+          <div><b>2.33</b><span><span lang="zh-CN">头身比</span><span lang="en">head-to-body ratio</span></span></div>
+          <div><b>0.43</b><span><span lang="zh-CN">头高（身高 = 1）</span><span lang="en">head height (height = 1)</span></span></div>
+          <div><b>223 KB</b><span><span lang="zh-CN">压缩后嵌进网页的模型</span><span lang="en">compressed model in the page</span></span></div>
+        </div>
+      </div>
+      <figure class="fig"><button class="shot" type="button" data-full="../../images/supernova/p/sketch.jpg" data-cap="手稿：一体式鱿鱼头 + 拖地长衫" data-cap-en="Sketch: one-piece squid head + floor-length robe"><img src="../../images/supernova/p/sketch.jpg" width="900" height="900" alt="角色手稿" data-alt-en="Character sketch" loading="lazy"></button><figcaption><span lang="zh-CN">手稿定下比例：一体式鱿鱼头 + 拖地长衫。</span><span lang="en">The sketch sets the proportions: one-piece squid head + floor-length robe.</span></figcaption></figure>
+    </div>
+    <ol class="steps" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">
+      <li><span><b><span lang="zh-CN">手稿</span><span lang="en">Sketch</span></b><span lang="zh-CN">定下比例：一体式鱿鱼头 + 拖地长衫。</span><span lang="en">Sets the proportions: one-piece squid head + floor-length robe.</span></span></li>
+      <li><span><b><span lang="zh-CN">AI 设定图 → AI 建模</span><span lang="en">AI concept → AI 3D model</span></b><span lang="zh-CN">FLORA · Nano Banana 出设定图，再用 Hunyuan3D 建出模型。</span><span lang="en">Concept renders in FLORA · Nano Banana, then a 3D model in Hunyuan3D.</span></span></li>
+      <li><span><b><span lang="zh-CN">Python 清理模型</span><span lang="en">Python clean-up</span></b><span lang="zh-CN">去掉腰带、平滑布料、加入发光的眼睛，再压缩到 223 KB。</span><span lang="en">Remove the belt, smooth the cloth, add glowing eyes, then compress to 223 KB.</span></span></li>
+      <li><span><b><span lang="zh-CN">上台</span><span lang="en">On stage</span></b><span lang="zh-CN">悬浮滑行，不左右晃；长衫下摆随速度向后拖曳。</span><span lang="en">Hovers and glides without swaying; the hem trails with speed.</span></span></li>
+    </ol>
+    <div class="gal" style="margin-top:18px" data-lb>
+      <figure class="fig s8"><button class="shot" type="button" data-full="../../images/supernova/p/turnaround.jpg" data-cap="三视图：正、侧、背、侧" data-cap-en="Turnaround: front, side, back, side"><img src="../../images/supernova/p/turnaround.jpg" width="1200" height="420" alt="角色三视图" data-alt-en="Character turnaround" loading="lazy"></button><figcaption><span lang="zh-CN">模型三视图：正 · 侧 · 背 · 侧。</span><span lang="en">Model turnaround: front · side · back · side.</span></figcaption></figure>
+      <figure class="fig s4"><button class="shot" type="button" data-full="../../images/supernova/p/card-fig-2006gz.png" data-cap="数据卡片里的小人：转 15° 渲染，带一点颜色拖尾" data-cap-en="The figure on the data card: rendered at 15°, with a short colour trail"><img src="../../images/supernova/p/card-fig-2006gz.png" width="470" height="350" alt="带金色粒子拖尾的小人" data-alt-en="The figure with a gold particle trail" loading="lazy" style="background:#fff"></button><figcaption><span lang="zh-CN">卡片上的小人：转 15° 渲染，长衫上贴着这颗超新星颜色的粒子。</span><span lang="en">The card figure: rendered at 15°, its robe covered in the supernova's coloured particles.</span></figcaption></figure>
+      <figure class="fig s6"><button class="shot" type="button" data-full="../../images/supernova/p/door-silhouette.jpg" data-cap="出场前：磨砂光幕后的一道剪影" data-cap-en="Before the entrance: a silhouette behind a frosted screen"><img src="../../images/supernova/p/door-silhouette.jpg" width="1600" height="900" alt="光幕后的剪影" data-alt-en="Silhouette behind the light screen" loading="lazy"></button><figcaption><span lang="zh-CN">出场前：磨砂光幕后的一道剪影（第一版的门）。</span><span lang="en">Before the entrance: a silhouette behind a frosted screen (the first door).</span></figcaption></figure>
+      <figure class="fig s6"><button class="shot" type="button" data-full="../../images/supernova/p/walk-purple.jpg" data-cap="走秀中：紫色的光尘贴在长衫上" data-cap-en="On the runway: purple light dust on the robe"><img src="../../images/supernova/p/walk-purple.jpg" width="1600" height="900" alt="紫色粒子走秀" data-alt-en="Walking in purple particles" loading="lazy"></button><figcaption><span lang="zh-CN">走秀中：同一个素色角色，被数据“穿”上紫色。</span><span lang="en">On the runway: the same plain character, dressed in purple by the data.</span></figcaption></figure>
     </div>
   </section>
 
-  <section class="wrap sec" id="show">
-    <p class="kick">一场走秀</p>
-    <h2 class="d">从开场到碎片</h2>
-    <div class="acts">
-      <div class="act">
-        <figure class="fig"><button class="shot" type="button" data-full="../../images/supernova/opening.jpg" data-cap="开场：标题悬在会场上空"><img src="../../images/supernova/opening.jpg" alt="SUPERNOVA 标题悬在全黑会场的上空，下面一条亮着虚线边灯的梯台通向尽头的门" loading="lazy"></button></figure>
-        <div><span class="n">开场</span><h3 class="d">标题悬在会场上空</h3><p>打开网页，标题先停在全黑的会场上空，一道光沿梯台冲向尽头的门；镜头跟着俯冲下去，停在门口时第一位模特正好走出来，走秀就此开始。</p></div>
+  <!-- 04 colour -->
+  <section class="wrap sec" id="colour">
+    <p class="kick"><i>04</i><span lang="zh-CN">颜色设计</span><span lang="en">Colour design</span></p>
+    <h2 class="d"><span lang="zh-CN">每一颗超新星一个色系</span><span lang="en">Every supernova gets its own colour family</span></h2>
+    <div class="two even">
+      <div class="prose">
+        <p lang="zh-CN">颜色不是挑出来的，而是四条数据一层层算出来的：</p>
+        <p lang="en">The colours were not picked; four pieces of data build them up, layer by layer:</p>
       </div>
-      <div class="act">
-        <figure class="fig"><button class="shot" type="button" data-full="../../images/supernova/door.jpg" data-cap="登场：一扇会流动的门"><img src="../../images/supernova/door.jpg" alt="门里一面流动的液态汞，中间亮四边暗，外星人模特刚从汞里走出来" loading="lazy"></button></figure>
-        <div><span class="n">登场</span><h3 class="d">一扇会流动的门</h3><p>门平时关着，只留一道细缝。模特到来前，两扇门慢慢滑开，门后是一面一直在流动的液态汞，中间最亮、四边压暗。模特从汞里穿出来的那一刻闪一下白热，汞面荡开一圈波纹，然后冷却成这颗超新星的颜色。</p></div>
-      </div>
-      <div class="act">
-        <figure class="fig"><button class="shot" type="button" data-full="../../images/supernova/02.jpg" data-cap="走秀：每位模特一种颜色"><img src="../../images/supernova/02.jpg" alt="紫、粉、金、绿、橙五种颜色的模特画面并排" loading="lazy"></button></figure>
-        <div><span class="n">走秀</span><h3 class="d">每位模特一种颜色</h3><p>同一个角色，被不同超新星的数据点亮成紫、粉、金、绿和橙，身后拖着各自颜色的光尘。</p></div>
-      </div>
-      <div class="act">
-        <figure class="fig"><button class="shot" type="button" data-full="../../images/supernova/01.jpg" data-cap="爆炸：亮度到达峰值"><img src="../../images/supernova/01.jpg" alt="粒子和金色碎片向四周炸开" loading="lazy"></button></figure>
-        <div><span class="n">爆炸</span><h3 class="d">亮度到达峰值</h3><p>数据走到最亮的那一刻，模特炸成粒子和金色的碎片。</p></div>
-      </div>
-      <div class="act">
-        <figure class="fig"><button class="shot" type="button" data-full="../../images/supernova/03.jpg" data-cap="余烬：留在梯台上的光尘"><img src="../../images/supernova/03.jpg" alt="粉色光尘在黑暗中慢慢飘散" loading="lazy"></button></figure>
-        <div><span class="n">余烬</span><h3 class="d">留在梯台上的光尘</h3><p>爆炸之后只剩一片慢慢散开的光尘，下一位模特从门里走出来。</p></div>
+      <div></div>
+    </div>
+    <ol class="steps" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
+      <li><span><b><span lang="zh-CN">类型 → 色系</span><span lang="en">Type → colour family</span></b><span lang="zh-CN">普通 Ia 蓝紫 · 91T 粉 · 91bg 橙红 · 特殊 Ia 金 · 极超新星 青。</span><span lang="en">Normal Ia violet-blue · 91T pink · 91bg red-orange · peculiar Ia gold · hypernova cyan.</span></span></li>
+      <li><span><b><span lang="zh-CN">30 天变暗多少 → 色相</span><span lang="en">Fade after 30 days → hue</span></b><span lang="zh-CN">同一色系里，熄灭越慢越偏蓝，越快越偏紫红。普通 Ia 从 205° 一路走到 285°。</span><span lang="en">Within a family, slower fades lean blue and faster ones lean magenta. Normal Ia run from 205° to 285°.</span></span></li>
+      <li><span><b><span lang="zh-CN">变亮 → 峰值 → 熄灭</span><span lang="en">Rise → peak → fade</span></b><span lang="zh-CN">每颗光斑在本色系的三组颜色之间渐变：峰值前偏冷偏亮，峰值接近白热，之后往红那边退。</span><span lang="en">Each bokeh blends through three colour sets of its family: cool and bright before the peak, nearly white-hot at it, then drifting towards red.</span></span></li>
+      <li><span><b><span lang="zh-CN">B − V → 冷却</span><span lang="en">B − V → cooling</span></b><span lang="zh-CN">色指数越大越红：光斑随超新星冷却逐渐偏向橙红。只有 V 波段的 1997ef 没有这一层。</span><span lang="en">The higher the colour index, the redder: the bokeh warm towards orange-red as the supernova cools. 1997ef, with V only, has no such layer.</span></span></li>
+    </ol>
+    <div class="fam" style="margin-top:22px" data-lb>
+      <figure><button class="shot" type="button" data-full="../../images/supernova/p/c-1998bu.jpg" data-cap="SN 1998bu · 普通 Ia · 蓝紫" data-cap-en="SN 1998bu · normal Ia · violet-blue"><img src="../../images/supernova/p/c-1998bu.jpg" alt="" loading="lazy"></button><figcaption><b>SN 1998bu</b><span lang="zh-CN">普通 Ia · 蓝紫</span><span lang="en">Normal Ia · violet-blue</span></figcaption></figure>
+      <figure><button class="shot" type="button" data-full="../../images/supernova/p/c-1999aa.jpg" data-cap="SN 1999aa · 偏亮 Ia · 91T 型 · 粉" data-cap-en="SN 1999aa · bright Ia · 91T-like · pink"><img src="../../images/supernova/p/c-1999aa.jpg" alt="" loading="lazy"></button><figcaption><b>SN 1999aa</b><span lang="zh-CN">偏亮 Ia · 91T 型 · 粉</span><span lang="en">Bright Ia · 91T-like · pink</span></figcaption></figure>
+      <figure><button class="shot" type="button" data-full="../../images/supernova/p/c-2006gz.jpg" data-cap="SN 2006gz · 特殊 Ia · 金" data-cap-en="SN 2006gz · peculiar Ia · gold"><img src="../../images/supernova/p/c-2006gz.jpg" alt="" loading="lazy"></button><figcaption><b>SN 2006gz</b><span lang="zh-CN">特殊 Ia · 金</span><span lang="en">Peculiar Ia · gold</span></figcaption></figure>
+      <figure><button class="shot" type="button" data-full="../../images/supernova/p/c-1997ef.jpg" data-cap="SN 1997ef · 极超新星 · Ic 型 · 青" data-cap-en="SN 1997ef · hypernova · Ic · cyan"><img src="../../images/supernova/p/c-1997ef.jpg" alt="" loading="lazy"></button><figcaption><b>SN 1997ef</b><span lang="zh-CN">极超新星 · Ic 型 · 青</span><span lang="en">Hypernova · Ic · cyan</span></figcaption></figure>
+      <figure><button class="shot" type="button" data-full="../../images/supernova/p/c-1999by.jpg" data-cap="SN 1999by · 偏暗 Ia · 91bg 型 · 橙红" data-cap-en="SN 1999by · faint Ia · 91bg-like · red-orange"><img src="../../images/supernova/p/c-1999by.jpg" alt="" loading="lazy"></button><figcaption><b>SN 1999by</b><span lang="zh-CN">偏暗 Ia · 91bg 型 · 橙红</span><span lang="en">Faint Ia · 91bg-like · red-orange</span></figcaption></figure>
+    </div>
+    <h3 class="sub"><span lang="zh-CN">19 颗的色相，和它们的四组颜色</span><span lang="en">The 19 hues, and their four colour sets</span></h3>
+    <div class="night">
+      <div class="two even" style="gap:clamp(16px,3vw,36px)">
+        <div class="huemap" id="hueMap"></div>
+        <div id="pal"></div>
       </div>
     </div>
-    <p class="note">这个作品的草图、角色设计稿和数据处理过程还没有放上来，之后可以补充到这一页。</p>
+    <p class="note"><span lang="zh-CN">色板用的是网页引擎里同一套算法：以这颗超新星的色相为中心，变亮组往两边各偏 20° 左右，峰值组压低饱和度接近白，熄灭组往红的方向偏 10°–50°，星云组左右各偏 24° 和 40°。</span><span lang="en">The swatches use the same rules as the web engine: around each supernova's hue, the rise set spreads about 20° either way, the peak set loses saturation towards white, the fade set shifts 10°–50° towards red, and the nebula set spreads 24° and 40° either side.</span></p>
+    <h3 class="sub"><span lang="zh-CN">品牌色</span><span lang="en">Brand colours</span></h3>
+    <div class="brand">
+      <div style="background:#040406;color:#F1ECE6"><b>#040406</b><span lang="zh-CN">夜黑 · 会场</span><span lang="en">Night · the venue</span></div>
+      <div style="background:#F1ECE6;color:#040406"><b>#F1ECE6</b><span lang="zh-CN">象牙白 · 文字</span><span lang="en">Ivory · text</span></div>
+      <div style="background:#C85AFF;color:#040406"><b>#C85AFF</b><span lang="zh-CN">紫</span><span lang="en">Purple</span></div>
+      <div style="background:#FF4FD8;color:#040406"><b>#FF4FD8</b><span lang="zh-CN">品红</span><span lang="en">Magenta</span></div>
+      <div style="background:#E3A8FF;color:#040406"><b>#E3A8FF</b><span lang="zh-CN">淡紫</span><span lang="en">Lilac</span></div>
+    </div>
+  </section>
 
-    <a class="next" href="../two-sides-of-vinyl/">
-      <div><small>下一个作品</small><b>Two Sides of Vinyl</b></div>
-      <span class="arr" aria-hidden="true">→</span>
-    </a>
+  <!-- 05 stage -->
+  <section class="wrap sec" id="stage">
+    <p class="kick"><i>05</i><span lang="zh-CN">舞台</span><span lang="en">Stage</span></p>
+    <h2 class="d"><span lang="zh-CN">一条抬高的单行梯台</span><span lang="en">A raised one-way runway</span></h2>
+    <div class="two">
+      <div class="prose">
+        <p lang="zh-CN">超新星的过程不可逆，所以只有去程，没有回头。每位模特从门里出来，用 40 秒走完全程，正好走完自己的一整条光变曲线；下一位隔 14 秒出场，19 位循环不停。</p>
+        <p lang="en">A supernova cannot be undone, so no model ever turns back. Each one comes out of the door and takes 40 seconds to walk the runway, exactly one full light curve; the next follows 14 seconds later, and the 19 loop forever.</p>
+        <p lang="zh-CN">会场四周全黑，梯台只被粒子照亮。三个机位：侧面跟拍、斜上 45° 固定、正上方俯拍。</p>
+        <p lang="en">The venue is black all round; only the particles light the runway. Three cameras: a side follow, a fixed 45° high angle, and straight down from above.</p>
+        <div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,11em),1fr))">
+          <div><b>32×1.7</b><span><span lang="zh-CN">梯台长 × 宽，抬高 0.5（角色身高 = 1）</span><span lang="en">runway length × width, raised 0.5 (model = 1)</span></span></div>
+          <div><b>40 s</b><span><span lang="zh-CN">一次单程 = 一条光变曲线</span><span lang="en">one walk = one light curve</span></span></div>
+          <div><b>14 s</b><span><span lang="zh-CN">出场间隔，最多 4 位同台</span><span lang="en">between entrances, up to 4 on stage</span></span></div>
+        </div>
+      </div>
+      <div class="night">
+        <canvas class="rw" id="rw" width="1200" height="420" role="img" aria-label="梯台示意：模特按 14 秒间隔走过，亮度跟着各自的光变曲线变化" data-label-en="Runway schematic: models walk out 14 s apart, their brightness following their light curves"></canvas>
+        <div class="rw-ctl"><span id="rwT"></span><div class="seg" id="rwS" role="group" aria-label="速度" data-label-en="Speed"><button type="button" data-v="1" aria-pressed="false">×1</button><button type="button" data-v="4" aria-pressed="true">×4</button><button type="button" data-v="0" aria-pressed="false">❚❚</button></div></div>
+        <p class="mute" style="margin:8px 0 0;font-size:13px"><span lang="zh-CN">俯视示意，用真实数据：点的大小和亮度来自各自的 V 波段曲线，走到峰值处爆开一圈。</span><span lang="en">Top-down schematic from the real data: each dot's size and brightness follow its V-band curve, and it bursts when it reaches its peak.</span></p>
+      </div>
+    </div>
+    <div class="gal" style="margin-top:22px" data-lb>
+      <figure class="fig s12"><button class="shot" type="button" data-full="../../images/supernova/p/stage-lit.jpg" data-cap="全场亮灯：抬高梯台与黑墙结构" data-cap-en="Fully lit: the raised runway and the black wall"><img src="../../images/supernova/p/stage-lit.jpg" width="1600" height="900" alt="" loading="lazy"></button><figcaption><span lang="zh-CN">全场亮灯（只在搭建时）：抬高梯台与黑墙结构。</span><span lang="en">Fully lit (only while building): the raised runway and the black wall.</span></figcaption></figure>
+      <figure class="fig s6"><button class="shot" type="button" data-full="../../images/supernova/p/cam-45.jpg" data-cap="机位 2 · 斜上 45°，固定" data-cap-en="Camera 2 · 45° high, fixed"><img src="../../images/supernova/p/cam-45.jpg" width="1600" height="900" alt="" loading="lazy"></button><figcaption><span lang="zh-CN">机位 2 · 斜上 45°：固定，不跟随。</span><span lang="en">Camera 2 · 45° high: fixed, not following.</span></figcaption></figure>
+      <figure class="fig s6"><button class="shot" type="button" data-full="../../images/supernova/p/cam-top.jpg" data-cap="机位 3 · 正上方俯拍" data-cap-en="Camera 3 · top-down"><img src="../../images/supernova/p/cam-top.jpg" width="1600" height="900" alt="" loading="lazy"></button><figcaption><span lang="zh-CN">机位 3 · 正上方俯拍：一条光的轨迹。</span><span lang="en">Camera 3 · top-down: a single trail of light.</span></figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 06 particles -->
+  <section class="wrap sec" id="particles">
+    <p class="kick"><i>06</i><span lang="zh-CN">粒子与亮度</span><span lang="en">Particles &amp; brightness</span></p>
+    <h2 class="d"><span lang="zh-CN">卡片写 52%，画面就该是一半亮</span><span lang="en">If the card says 52%, the picture should be half as bright</span></h2>
+    <div class="prose"><p lang="zh-CN">第一版的问题是：数据说还剩 74% 的光，画面却只剩 24%。下面都是网页引擎真实渲染的原型，同一颗超新星（SN 1999by，侧面跟拍机位）、同一时刻，只换了粒子规则。「画面光量」是截图的平均线性亮度，以 100% 那一帧为准。</p><p lang="en">The problem with the first version: the data said 74% of the light was left, yet the picture showed only 24%. Below are real renders from the web engine: the same supernova (SN 1999by, side camera) at the same moment, with only the particle rules changed. “Picture light” is the mean linear brightness of the screenshot, relative to the 100% frame.</p></div>
+    <div class="night">
+      <div class="seg" id="calS" role="group" aria-label="数据亮度" data-label-en="Data brightness"><button type="button" data-k="100" aria-pressed="false">100%</button><button type="button" data-k="74" aria-pressed="true">74%</button><button type="button" data-k="51" aria-pressed="false">51%</button><button type="button" data-k="25" aria-pressed="false">25%</button></div>
+      <div class="cal" id="cal"></div>
+    </div>
+    <ol class="steps" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
+      <li><span lang="zh-CN">衣服上的粒子、身上的光、身后的光晕、闪光粒子的数量，全部从数据亮度算出来，并按人眼校正。</span><span lang="en">The particles on the robe, the light on the body, the halo behind and the number of sparkles all come from the data brightness, corrected for the eye.</span></li>
+      <li><span lang="zh-CN">颜色只表示阶段（变红 = 冷却），不再偷偷把画面压暗：红色阶段按颜色的明度补回来。</span><span lang="en">Colour only shows the phase (redder = cooler) and no longer darkens the picture: red phases are compensated by their luminance.</span></li>
+      <li><span lang="zh-CN">闪光粒子原来只在峰值后 4 天内有，现在整场都有，多少跟着亮度走。</span><span lang="en">Sparkles used to appear only in the 4 days after peak; now they stay the whole walk, their number following the brightness.</span></li>
+    </ol>
+    <h3 class="sub"><span lang="zh-CN">散场：散得更广，亮度慢慢降下来</span><span lang="en">Dispersal: spreading wider, fading slowly</span></h3>
+    <div class="tscroll"><table class="tbl">
+      <thead><tr><th><span lang="zh-CN">散场粒子</span><span lang="en">Shed particles</span></th><th><span lang="zh-CN">原来</span><span lang="en">Before</span></th><th><span lang="zh-CN">改后</span><span lang="en">After</span></th></tr></thead>
+      <tbody>
+        <tr><td><span lang="zh-CN">衣服上的粒子脱落</span><span lang="en">Robe particles shed</span></td><td class="was">75%</td><td><b>100%</b> <span lang="zh-CN">走到最后全部散开</span><span lang="en">all gone by the end</span></td></tr>
+        <tr><td><span lang="zh-CN">飞散速度</span><span lang="en">Speed</span></td><td class="was">0.35–1.15 m/s</td><td><b>0.7–2.3 m/s</b></td></tr>
+        <tr><td><span lang="zh-CN">能飘多远</span><span lang="en">Distance</span></td><td class="was">2–6 m</td><td><b>5–18 m</b> <span lang="zh-CN">铺满会场（阻力 0.20 → 0.13）</span><span lang="en">filling the venue (drag 0.20 → 0.13)</span></td></tr>
+        <tr><td><span lang="zh-CN">停留时间</span><span lang="en">Lifetime</span></td><td class="was">9–16 s</td><td><b>12–22 s</b></td></tr>
+        <tr><td><span lang="zh-CN">亮度</span><span lang="en">Brightness</span></td><td class="was"><span lang="zh-CN">固定的先亮后暗</span><span lang="en">a fixed bright-then-dark</span></td><td><span lang="zh-CN">记住脱落那一刻的亮度，再随时间慢慢变暗、变灰、变大</span><span lang="en">remembers the brightness when it was shed, then slowly dims, greys and grows</span></td></tr>
+      </tbody></table></div>
+    <p class="note"><span lang="zh-CN">改后散出去的粒子比原来亮约 10 倍，而且跟着亮度一起降：画面光量 100 → 52 → 29，数据亮度 100 → 50 → 28（SN 1999aa，峰值后 23、39、58 天）。</span><span lang="en">The shed particles are now about 10× brighter and fade with the data: picture light 100 → 52 → 29 against data brightness 100 → 50 → 28 (SN 1999aa, 23, 39 and 58 days after peak).</span></p>
+  </section>
+
+  <!-- 07 explosion -->
+  <section class="wrap sec" id="explosion">
+    <p class="kick"><i>07</i><span lang="zh-CN">爆炸</span><span lang="en">Explosion</span></p>
+    <h2 class="d"><span lang="zh-CN">光变曲线到达峰值的那一刻</span><span lang="en">The moment the light curve peaks</span></h2>
+    <div class="two rev">
+      <div class="vid"><video muted playsinline loop preload="none" poster="../../images/supernova/explosion.jpg" data-src="../../images/supernova/explosion.mp4"></video></div>
+      <div class="stats" style="margin:0">
+        <div><b>7,000</b><span><span lang="zh-CN">爆炸光斑 × 类型亮度</span><span lang="en">burst bokeh × type brightness</span></span></div>
+        <div><b>110</b><span><span lang="zh-CN">翻转飞出的晶体碎片</span><span lang="en">tumbling crystal shards</span></span></div>
+        <div><b>180</b><span><span lang="zh-CN">放射光线</span><span lang="en">light rays</span></span></div>
+        <div><b>0.7×</b><span><span lang="zh-CN">偏暗 91bg 型的爆炸规模</span><span lang="en">burst size, faint 91bg</span></span></div>
+        <div><b>1.25×</b><span><span lang="zh-CN">极超新星的爆炸规模</span><span lang="en">burst size, hypernova</span></span></div>
+      </div>
+    </div>
+    <div class="stage6" style="margin-top:20px" data-lb>
+      <figure><button class="shot" type="button" data-full="../../images/supernova/p/x1-charge.jpg" data-cap="01 蓄力 · 光斑颤动、眼睛闪烁" data-cap-en="01 Build-up · bokeh tremble, eyes flicker"><img src="../../images/supernova/p/x1-charge.jpg" alt="" loading="lazy"></button><figcaption><b>01</b><span lang="zh-CN">蓄力 · 光斑颤动、眼睛闪烁</span><span lang="en">Build-up · bokeh tremble, eyes flicker</span></figcaption></figure>
+      <figure><button class="shot" type="button" data-full="../../images/supernova/p/x2-flash.jpg" data-cap="02 白热闪光 · 镜头震动" data-cap-en="02 White-hot flash · camera shake"><img src="../../images/supernova/p/x2-flash.jpg" alt="" loading="lazy"></button><figcaption><b>02</b><span lang="zh-CN">白热闪光 · 镜头震动</span><span lang="en">White-hot flash · camera shake</span></figcaption></figure>
+      <figure><button class="shot" type="button" data-full="../../images/supernova/p/x3-shards.jpg" data-cap="03 晶体碎片 · 光斑径向炸开" data-cap-en="03 Crystal shards · radial burst"><img src="../../images/supernova/p/x3-shards.jpg" alt="" loading="lazy"></button><figcaption><b>03</b><span lang="zh-CN">晶体碎片 · 光斑径向炸开</span><span lang="en">Crystal shards · radial burst</span></figcaption></figure>
+      <figure><button class="shot" type="button" data-full="../../images/supernova/p/x4-shock.jpg" data-cap="04 冲击波 · 两层球壳 + 地面光环" data-cap-en="04 Shockwave · two shells + floor ring"><img src="../../images/supernova/p/x4-shock.jpg" alt="" loading="lazy"></button><figcaption><b>04</b><span lang="zh-CN">冲击波 · 两层球壳 + 地面光环</span><span lang="en">Shockwave · two shells + floor ring</span></figcaption></figure>
+      <figure><button class="shot" type="button" data-full="../../images/supernova/p/x5-nebula.jpg" data-cap="05 余波 · 慢慢膨胀的星云" data-cap-en="05 Aftermath · a slowly swelling nebula"><img src="../../images/supernova/p/x5-nebula.jpg" alt="" loading="lazy"></button><figcaption><b>05</b><span lang="zh-CN">余波 · 慢慢膨胀的星云</span><span lang="en">Aftermath · a slowly swelling nebula</span></figcaption></figure>
+      <figure><button class="shot" type="button" data-full="../../images/supernova/p/x6-late.jpg" data-cap="06 后半程 · 剥落扩散，越淡越稀" data-cap-en="06 Late phase · peeling away, fading"><img src="../../images/supernova/p/x6-late.jpg" alt="" loading="lazy"></button><figcaption><b>06</b><span lang="zh-CN">后半程 · 剥落扩散，越淡越稀</span><span lang="en">Late phase · peeling away, fading</span></figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 08 identity -->
+  <section class="wrap sec" id="identity">
+    <p class="kick"><i>08</i><span lang="zh-CN">视觉识别</span><span lang="en">Visual identity</span></p>
+    <h2 class="d"><span lang="zh-CN">标题、品牌、字标和数据卡片</span><span lang="en">Title, brand, logo and the data card</span></h2>
+    <div class="prose"><p lang="zh-CN">视觉提案一共走了四轮。每一轮先用 FLORA 生成方向图，看哪一种气质对，再落到真实的字体和矢量上。</p><p lang="en">The visual proposal went through four rounds. Each round started with direction images generated in FLORA to find the right mood, then moved to real typefaces and vectors.</p></div>
+    <h3 class="sub"><span lang="zh-CN">第一轮 · 标题四个方向</span><span lang="en">Round 1 · four title directions</span></h3>
+    <div class="gal" data-lb>
+      <figure class="fig s6"><button class="shot" type="button" data-full="../../images/supernova/p/title-a.jpg" data-cap="A · Shatter（Syncopate）" data-cap-en="A · Shatter (Syncopate)"><img src="../../images/supernova/p/title-a.jpg" alt="" loading="lazy"></button><figcaption>A · Shatter · Syncopate</figcaption></figure>
+      <figure class="fig s6"><span class="pick"><span lang="zh-CN">选用</span><span lang="en">Chosen</span></span><button class="shot" type="button" data-full="../../images/supernova/p/title-b.jpg" data-cap="B · Shockwave（Unbounded Black），选用" data-cap-en="B · Shockwave (Unbounded Black), chosen"><img src="../../images/supernova/p/title-b.jpg" alt="" loading="lazy"></button><figcaption>B · Shockwave · Unbounded Black</figcaption></figure>
+      <figure class="fig s6"><button class="shot" type="button" data-full="../../images/supernova/p/title-c.jpg" data-cap="C · Couture（Bodoni Moda）" data-cap-en="C · Couture (Bodoni Moda)"><img src="../../images/supernova/p/title-c.jpg" alt="" loading="lazy"></button><figcaption>C · Couture · Bodoni Moda</figcaption></figure>
+      <figure class="fig s6"><button class="shot" type="button" data-full="../../images/supernova/p/title-d.jpg" data-cap="D · Afterglow（Michroma）" data-cap-en="D · Afterglow (Michroma)"><img src="../../images/supernova/p/title-d.jpg" alt="" loading="lazy"></button><figcaption>D · Afterglow · Michroma</figcaption></figure>
+    </div>
+    <h3 class="sub"><span lang="zh-CN">品牌四个方向：BURST · SHOCKWAVE · MANTLE · LIGHT CURVE</span><span lang="en">Four brand directions: BURST · SHOCKWAVE · MANTLE · LIGHT CURVE</span></h3>
+    <div class="gal" data-lb>
+      <figure class="fig s6"><button class="shot" type="button" data-full="../../images/supernova/p/brand-1.jpg" data-cap="方向 1 · BURST 晶体爆裂" data-cap-en="Direction 1 · BURST"><img src="../../images/supernova/p/brand-1.jpg" alt="" loading="lazy"></button><figcaption><span lang="zh-CN">1 · BURST：晶体爆裂的星芒</span><span lang="en">1 · BURST: a crystal starburst</span></figcaption></figure>
+      <figure class="fig s6"><button class="shot" type="button" data-full="../../images/supernova/p/brand-2.jpg" data-cap="方向 2 · SHOCKWAVE 冲击波" data-cap-en="Direction 2 · SHOCKWAVE"><img src="../../images/supernova/p/brand-2.jpg" alt="" loading="lazy"></button><figcaption><span lang="zh-CN">2 · SHOCKWAVE：两层冲击波</span><span lang="en">2 · SHOCKWAVE: two shells</span></figcaption></figure>
+      <figure class="fig s6"><button class="shot" type="button" data-full="../../images/supernova/p/brand-3.jpg" data-cap="方向 3 · MANTLE 角色的头" data-cap-en="Direction 3 · MANTLE"><img src="../../images/supernova/p/brand-3.jpg" alt="" loading="lazy"></button><figcaption><span lang="zh-CN">3 · MANTLE：直接用角色的头</span><span lang="en">3 · MANTLE: the character's head itself</span></figcaption></figure>
+      <figure class="fig s6"><button class="shot" type="button" data-full="../../images/supernova/p/brand-4.jpg" data-cap="方向 4 · LIGHT CURVE 光变曲线" data-cap-en="Direction 4 · LIGHT CURVE"><img src="../../images/supernova/p/brand-4.jpg" alt="" loading="lazy"></button><figcaption><span lang="zh-CN">4 · LIGHT CURVE：一条光变曲线</span><span lang="en">4 · LIGHT CURVE: a single light curve</span></figcaption></figure>
+    </div>
+    <div class="two" style="margin-top:28px">
+      <div class="prose">
+        <h3 class="sub" style="margin-top:0"><span lang="zh-CN">第二轮 · 头 × 超新星</span><span lang="en">Round 2 · head × supernova</span></h3>
+        <p lang="zh-CN">MANTLE 的头最有辨识度，于是第二轮把头和超新星结合成字标：1 光冠、2 星顶、3 冲击波、4 余晖。最后选了余晖：头的一侧碎成像素，正在散开，像角色在走秀中剥落的粒子；网站图标用它的简化像素版，48 / 32 / 16 px 三档。</p>
+        <p lang="en">MANTLE's head was the most recognisable, so round 2 combined head and supernova into a logo: 1 Nova Crown, 2 Star Apex, 3 Shockwave Halo, 4 Afterglow. Afterglow won: one side of the head breaks into drifting pixels, like the particles the model sheds on the runway. The favicon is a simplified pixel version at 48, 32 and 16 px.</p>
+        <div class="typo">
+          <div><b class="sn-title" style="font-size:26px">SUPERNOVA</b><span>Unbounded Black · <span lang="zh-CN">标题</span><span lang="en">title</span></span></div>
+          <div><b class="sg" style="font-weight:500">Light curve</b><span>Space Grotesk · <span lang="zh-CN">正文和卡片</span><span lang="en">text and cards</span></span></div>
+          <div><b class="mono">Ia · 36%</b><span>Space Mono · <span lang="zh-CN">类型和数字</span><span lang="en">types and numbers</span></span></div>
+          <div><b style="font-family:'Noto Sans SC'">超钱德拉</b><span>Noto Sans SC · <span lang="zh-CN">中文</span><span lang="en">Chinese</span></span></div>
+        </div>
+        <p lang="zh-CN" style="margin-top:14px">一个小细节：Space Grotesk 里大写 I 和小写 l 几乎一样，“Ia” 会被读成 “la”。所以卡片上的 Ia / Ic 换成等宽的 Space Mono，大写 I 带衬线，一眼就分得清。</p>
+        <p lang="en" style="margin-top:14px">A small detail: in Space Grotesk a capital I and a lowercase l look almost the same, so “Ia” reads as “la”. On the cards, Ia and Ic are set in the monospaced Space Mono, whose capital I has serifs and cannot be misread.</p>
+        <div class="ia"><span class="sg">Ia</span><span style="color:var(--mute);font-size:20px">→</span><span class="mono">Ia</span></div>
+      </div>
+      <figure class="fig"><span class="pick"><span lang="zh-CN">选用 4 · 余晖</span><span lang="en">Chosen: 4 · Afterglow</span></span><button class="shot" type="button" data-full="../../images/supernova/p/logo-4.jpg" data-cap="第二轮字标：光冠、星顶、冲击波、余晖" data-cap-en="Round 2 logos: Nova Crown, Star Apex, Shockwave Halo, Afterglow"><img src="../../images/supernova/p/logo-4.jpg" alt="" loading="lazy"></button><figcaption><span lang="zh-CN">头 × 超新星：光冠 · 星顶 · 冲击波 · 余晖。</span><span lang="en">Head × supernova: Nova Crown · Star Apex · Shockwave Halo · Afterglow.</span></figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 09 opening + door -->
+  <section class="wrap sec" id="opening">
+    <p class="kick"><i>09</i><span lang="zh-CN">开场与门</span><span lang="en">Opening &amp; door</span></p>
+    <h2 class="d"><span lang="zh-CN">7 秒开场，一扇会流动的门</span><span lang="en">A 7-second opening and a door that flows</span></h2>
+    <div class="night">
+      <div class="vid"><video id="opV" muted playsinline preload="metadata" poster="../../images/supernova/title.jpg" src="../../images/supernova/entrance.mp4"></video></div>
+      <div class="tlbar"><i id="opBar"></i></div>
+      <div class="tl" id="tl"></div>
+      <p class="mute" style="margin:10px 0 0;font-size:13px"><span lang="zh-CN">点一个时间点，视频会跳到那一刻。</span><span lang="en">Pick a moment and the video jumps there.</span></p>
+    </div>
+    <ul class="steps" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));list-style:none">
+      <li><span lang="zh-CN">开场结束时镜头正好停在侧面跟拍的位置，中间没有黑场。</span><span lang="en">The opening ends exactly at the side-follow camera, with no cut to black.</span></li>
+      <li><span lang="zh-CN">走秀在开场时先暂停，所以门是在镜头冲下来的时候打开的。</span><span lang="en">The show is paused during the opening, so the door opens just as the camera dives in.</span></li>
+      <li><span lang="zh-CN">梯台边灯只在开场出现，之后会场仍然全黑，只有粒子和门发光。</span><span lang="en">The runway edge lights appear only in the opening; afterwards only the particles and the door glow.</span></li>
+      <li><span lang="zh-CN">点任意处或按任意键都能跳过；系统开了“减少动态效果”时直接跳过开场。</span><span lang="en">A click or any key skips it; with “reduce motion” turned on, it is skipped automatically.</span></li>
+    </ul>
+    <h3 class="sub"><span lang="zh-CN">门：第一版 → 第二版 A · 汞幕</span><span lang="en">The door: version 1 → version 2A · mercury curtain</span></h3>
+    <div class="two">
+      <div class="prose">
+        <p lang="zh-CN">第一版的门开得太快，模特像是被“弹”出来。第二版放慢开合，门口换成一面竖起来、一直缓缓往下流的液态汞，中间亮四边暗；模特被汞幕挡住，穿出来的那一刻闪一下白热、汞面荡开一圈波纹，然后整面汞冷却成这颗超新星的颜色。</p>
+        <p lang="en">The first door opened too fast; the models seemed to pop out. Version 2 slows the opening and fills the doorway with a standing sheet of liquid mercury that keeps flowing down, bright in the middle and dark at the edges. The model is hidden behind it; the moment it steps through there is a white-hot flash and a ripple, then the whole curtain cools into that supernova's colour.</p>
+        <div class="vs">
+          <div><span lang="zh-CN">第一版</span><span lang="en">Version 1</span><b>0.9 s / 1.6 s</b><span lang="zh-CN">开 / 关</span><span lang="en">open / close</span></div>
+          <span class="arr" aria-hidden="true">→</span>
+          <div><span lang="zh-CN">第二版 A</span><span lang="en">Version 2A</span><b>2.8 s / 3 s</b><span lang="zh-CN">开 / 关，比模特早 2 秒开始滑开</span><span lang="en">open / close, starting 2 s before the model</span></div>
+        </div>
+      </div>
+      <div class="vid" style="max-width:420px;justify-self:center;width:100%"><video muted playsinline loop preload="none" poster="../../images/supernova/door-loop.jpg" data-src="../../images/supernova/door-loop.mp4"></video></div>
+    </div>
+    <div class="night" style="margin-top:20px">
+      <div class="door6" data-lb>
+        <figure><button class="shot" type="button" data-full="../../images/supernova/p/door-k1.jpg" data-cap="提前 2 秒：门开始慢慢滑开，汞在门后流动" data-cap-en="2 s early: the door starts to slide, mercury flowing behind"><img src="../../images/supernova/p/door-k1.jpg" alt="" loading="lazy"></button><figcaption><b><span lang="zh-CN">提前 2 s</span><span lang="en">2 s early</span></b><span lang="zh-CN">门开始滑开</span><span lang="en">the door starts to slide</span></figcaption></figure>
+        <figure><button class="shot" type="button" data-full="../../images/supernova/p/door-k2.jpg" data-cap="模特出发：门快开完，汞面中间最亮" data-cap-en="The model sets off: nearly open, brightest in the middle"><img src="../../images/supernova/p/door-k2.jpg" alt="" loading="lazy"></button><figcaption><b><span lang="zh-CN">出发</span><span lang="en">Sets off</span></b><span lang="zh-CN">中间最亮</span><span lang="en">brightest in the middle</span></figcaption></figure>
+        <figure><button class="shot" type="button" data-full="../../images/supernova/p/door-k3.jpg" data-cap="穿过汞幕：闪一下白热，汞面荡开波纹" data-cap-en="Through the curtain: a white-hot flash and a ripple"><img src="../../images/supernova/p/door-k3.jpg" alt="" loading="lazy"></button><figcaption><b><span lang="zh-CN">穿过</span><span lang="en">Through</span></b><span lang="zh-CN">白热和波纹</span><span lang="en">flash and ripple</span></figcaption></figure>
+        <figure><button class="shot" type="button" data-full="../../images/supernova/p/door-k4.jpg" data-cap="走出来：白光退去，汞面开始带上颜色" data-cap-en="Out: the white fades and the colour comes in"><img src="../../images/supernova/p/door-k4.jpg" alt="" loading="lazy"></button><figcaption><b><span lang="zh-CN">走出来</span><span lang="en">Out</span></b><span lang="zh-CN">开始带上颜色</span><span lang="en">colour comes in</span></figcaption></figure>
+        <figure><button class="shot" type="button" data-full="../../images/supernova/p/door-k5.jpg" data-cap="慢慢关上：整面汞变成这颗超新星的颜色" data-cap-en="Closing slowly: the whole curtain takes the supernova's colour"><img src="../../images/supernova/p/door-k5.jpg" alt="" loading="lazy"></button><figcaption><b><span lang="zh-CN">关上</span><span lang="en">Closing</span></b><span lang="zh-CN">整面变色</span><span lang="en">fully coloured</span></figcaption></figure>
+        <figure><button class="shot" type="button" data-full="../../images/supernova/p/door-k6.jpg" data-cap="关着：缝里还能看到汞在流" data-cap-en="Closed: mercury still flows in the gap"><img src="../../images/supernova/p/door-k6.jpg" alt="" loading="lazy"></button><figcaption><b><span lang="zh-CN">关着</span><span lang="en">Closed</span></b><span lang="zh-CN">缝里还在流</span><span lang="en">still flowing in the gap</span></figcaption></figure>
+      </div>
+      <h3 class="sub" style="color:var(--sn-ink);margin-top:26px"><span lang="zh-CN">每颗超新星一种门的颜色</span><span lang="en">One door colour per supernova</span></h3>
+      <div class="door4" data-lb>
+        <figure><button class="shot" type="button" data-full="../../images/supernova/p/door-c-1997ef.jpg" data-cap="SN 1997ef · 青" data-cap-en="SN 1997ef · cyan"><img src="../../images/supernova/p/door-c-1997ef.jpg" alt="" loading="lazy"></button><figcaption><b>SN 1997ef</b><span lang="zh-CN">青</span><span lang="en">cyan</span></figcaption></figure>
+        <figure><button class="shot" type="button" data-full="../../images/supernova/p/door-c-2006gz.jpg" data-cap="SN 2006gz · 金" data-cap-en="SN 2006gz · gold"><img src="../../images/supernova/p/door-c-2006gz.jpg" alt="" loading="lazy"></button><figcaption><b>SN 2006gz</b><span lang="zh-CN">金</span><span lang="en">gold</span></figcaption></figure>
+        <figure><button class="shot" type="button" data-full="../../images/supernova/p/door-c-1999by.jpg" data-cap="SN 1999by · 橙红" data-cap-en="SN 1999by · red-orange"><img src="../../images/supernova/p/door-c-1999by.jpg" alt="" loading="lazy"></button><figcaption><b>SN 1999by</b><span lang="zh-CN">橙红</span><span lang="en">red-orange</span></figcaption></figure>
+        <figure><button class="shot" type="button" data-full="../../images/supernova/p/door-c-1998bu.jpg" data-cap="SN 1998bu · 紫" data-cap-en="SN 1998bu · violet"><img src="../../images/supernova/p/door-c-1998bu.jpg" alt="" loading="lazy"></button><figcaption><b>SN 1998bu</b><span lang="zh-CN">紫</span><span lang="en">violet</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 show -->
+  <section class="wrap sec" id="show">
+    <p class="kick"><i>10</i><span lang="zh-CN">演出</span><span lang="en">The show</span></p>
+    <h2 class="d"><span lang="zh-CN">26 秒，不剪辑</span><span lang="en">26 seconds, uncut</span></h2>
+    <div class="vid"><video muted playsinline loop preload="none" poster="../../images/supernova/entrance.jpg" data-src="../../images/supernova/show.mp4"></video></div>
+    <p class="cap"><span lang="zh-CN">从打开网页开始的实时渲染录屏：开场 → 第一位模特出门 → 侧面跟拍 → 机位切换 → 在峰值爆炸。</span><span lang="en">A real-time capture from the moment the page opens: opening → the first model steps out → side follow → camera change → the burst at peak.</span></p>
+    <div class="hero-acts"><a class="btn solid" href="https://hyrcjdsb.github.io/supernova/"><span lang="zh-CN">打开作品，看完整的 19 位</span><span lang="en">Open the piece and see all 19</span> ↗</a></div>
+    <a class="next" href="../two-sides-of-vinyl/"><span><small><span lang="zh-CN">下一个作品</span><span lang="en">Next project</span></small><b>Two Sides of Vinyl</b></span><span class="arr" aria-hidden="true">→</span></a>
   </section>
 </main>
 
-<footer class="end"><div class="wrap"><span>© 2026 Yiran Huang</span><a href="../../">回到首页 ↑</a></div></footer>
-<script src="../../assets/site.js"></script>
+<footer class="end"><div class="wrap"><span>© 2026 Yiran Huang</span><a href="#top"><span lang="zh-CN">回到顶部 ↑</span><span lang="en">Back to top ↑</span></a></div></footer>
+
+<script src="../../works.js?v=20261217"></script>
+<script src="../../assets/site.js?v=20261217"></script>
+<script src="sn-data.js?v=20261217"></script>
+<script src="supernova.js?v=20261217"></script>
 </body>
 </html>

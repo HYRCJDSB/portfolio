@@ -1,17 +1,20 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-lang="zh">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Christmas Iconography · Yiran Huang</title>
-<meta name="description" content="从 Parabole Display 的笔画规则出发设计的十个圣诞图标：设计过程拆解">
+<script>try{var l=localStorage.getItem("yh-lang")}catch(e){}document.documentElement.dataset.lang=l||(/^zh/i.test(navigator.language||"")?"zh":"en")</script>
+<title data-en="Christmas Iconography — Yiran Huang">Christmas Iconography — Yiran Huang</title>
+<meta name="description" content="从 Parabole Display 的笔画规则出发设计的十个圣诞图标 / Ten Christmas icons drawn with the stroke rules of Parabole Display">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/site.css?v=20261217">
 <style>
-/* page-specific: the project's own festive inks inside the orange portfolio frame */
+/* the project's own festive inks inside the portfolio frame */
 :root{--xr:#9c1f25;--xg:#194c2b;--xc:#f1e8d7;--xy:#f2c11c;--xgold:#d9b45a}
+.cover{background:var(--xy)}
+.cover img{aspect-ratio:2/1;object-fit:cover}
 .ruleg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
 .gridfig{aspect-ratio:1;background:#fff;border-radius:18px;padding:12px;box-shadow:inset 0 0 0 1px var(--line)}
 .gridfig svg{width:100%;height:100%}
@@ -24,6 +27,9 @@
 .icons.done .ic img{opacity:0}
 .icn{display:flex;justify-content:space-between;gap:6px;font-size:14px;margin-top:6px}
 .icn span{color:var(--mute)}
+.ways{border-radius:var(--r-m);padding:clamp(18px,3vw,36px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,2vw,28px);transition:background .35s}
+.ways svg{width:100%;height:auto;aspect-ratio:1}
+.ways path{transition:fill .35s}
 .maker{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(16px,2.4vw,28px)}
 .pat{border-radius:18px;overflow:hidden;min-height:420px;position:relative;transition:background .3s}
 .pat svg{position:absolute;inset:0;width:100%;height:100%}
@@ -47,196 +53,226 @@
 .app p{margin:0 0 10px;font-size:16px}
 .gal .shot{aspect-ratio:var(--ar,4/3)}
 @media(max-width:900px){.maker,.app{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.icons{grid-template-columns:repeat(2,minmax(0,1fr))}.ruleg{grid-template-columns:minmax(0,1fr)}.pat{min-height:340px}}
-@media(prefers-reduced-motion:reduce){.ic img,.ic svg{transition:none}}
+@media(max-width:600px){.icons{grid-template-columns:repeat(2,minmax(0,1fr))}.ruleg{grid-template-columns:minmax(0,1fr)}.pat{min-height:340px}.ways{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:14px}}
+@media(prefers-reduced-motion:reduce){.ic img,.ic svg,.ways,.ways path{transition:none}}
 </style>
 </head>
 <body>
-<header class="top">
-  <nav class="wrap main" aria-label="主导航">
-    <a class="logo" href="../../"><span class="blob" aria-hidden="true"></span>Yiran</a>
-    <a class="nl on" href="../../#work">Work</a>
-    <a class="nl" href="../../#about">About</a>
-    <a class="hi" href="../../#contact">Say hi</a>
-  </nav>
-</header>
+<header class="top"></header>
 
-<main>
+<main id="top">
   <section class="wrap p-hero">
-    <a class="crumb" href="../../#work">← 全部作品</a>
+    <a class="crumb" href="../../#work">← <span lang="zh-CN">全部作品</span><span lang="en">All work</span></a>
+    <p class="kick"><span lang="zh-CN">图标设计 · 字体扩展</span><span lang="en">Icon design · type extension</span></p>
     <h1 class="d">Christmas Iconography</h1>
-    <p class="lede">先拆解一款字体的笔画规则，再用同一套规则画出十个圣诞图标。图标像字母一样可以直接打进文字里，也能铺成包装纸、印上圣诞球、织进毛衣。</p>
+    <p class="lede" lang="zh-CN">先拆解一款字体的笔画规则，再用同一套规则画出十个圣诞图标。图标像字母一样可以直接打进文字里，也能铺成包装纸、印上圣诞球、织进毛衣。</p>
+    <p class="lede" lang="en">First I took apart the stroke rules of a typeface, then drew ten Christmas icons with the same rules. Like letters, the icons can be typed straight into a line of text, or repeated into wrapping paper, printed on baubles and knitted into a sweater.</p>
+    <div class="p-tags">
+      <a href="#" data-tag="icon"><span lang="zh-CN">图标设计</span><span lang="en">Icon design</span></a>
+      <a href="#" data-tag="type"><span lang="zh-CN">字体设计</span><span lang="en">Type design</span></a>
+      <a href="#" data-tag="pattern"><span lang="zh-CN">图案</span><span lang="en">Pattern</span></a>
+      <a href="#" data-tag="packaging"><span lang="zh-CN">包装与周边</span><span lang="en">Packaging &amp; merch</span></a>
+      <a href="#" data-tag="print"><span lang="zh-CN">印刷品</span><span lang="en">Print</span></a>
+    </div>
     <dl class="facts">
-      <div><dt>课程</dt><dd>Intermediate Typography · 26/FA</dd></div>
-      <div><dt>类型</dt><dd>图标设计 · 字体扩展</dd></div>
-      <div><dt>基础字体</dt><dd>Parabole Display Medium</dd></div>
-      <div><dt>图标</dt><dd>10 个 · 28 × 28 网格</dd></div>
+      <div><dt><span lang="zh-CN">课程</span><span lang="en">Course</span></dt><dd>Intermediate Typography · 26/FA</dd></div>
+      <div><dt><span lang="zh-CN">类型</span><span lang="en">Type</span></dt><dd><span lang="zh-CN">图标设计 · 字体扩展</span><span lang="en">Icon design · type extension</span></dd></div>
+      <div><dt><span lang="zh-CN">基础字体</span><span lang="en">Base typeface</span></dt><dd>Parabole Display Medium</dd></div>
+      <div><dt><span lang="zh-CN">图标</span><span lang="en">Icons</span></dt><dd><span lang="zh-CN">10 个 · 28 × 28 网格</span><span lang="en">10 · on a 28 × 28 grid</span></dd></div>
     </dl>
-    <div class="cover"><img src="../../images/xmas/paper-photo.jpg" alt="用图标图案印成的红色和绿色包装纸，包着几份礼物" width="1416" height="944"></div>
+    <figure class="cover"><img src="../../images/xmas/hero-yellow.jpg" width="2795" height="1385" alt="十个圣诞图标的原稿，黄底白图" data-alt-en="The ten Christmas icons, original artwork, white on yellow"></figure>
+    <p class="cap"><span lang="zh-CN">图标原稿 · 四种配色之一：黄底白图</span><span lang="en">Icon artwork · one of four colourways: white on yellow</span></p>
   </section>
 
-  <nav class="toc" aria-label="本页目录"><div class="wrap">
-    <a href="#font" data-s="font">字体规则</a>
-    <a href="#research" data-s="research">调研</a>
-    <a href="#build" data-s="build">搭建图标</a>
-    <a href="#type" data-s="type">打进文字</a>
-    <a href="#remix" data-s="remix">图案重组</a>
-    <a href="#applications" data-s="applications">应用</a>
+  <nav class="toc" aria-label="本页目录" data-label-en="On this page"><div class="wrap">
+    <a href="#font" data-s="font"><span lang="zh-CN">字体规则</span><span lang="en">The rules</span></a>
+    <a href="#research" data-s="research"><span lang="zh-CN">调研</span><span lang="en">Research</span></a>
+    <a href="#build" data-s="build"><span lang="zh-CN">搭建图标</span><span lang="en">Building</span></a>
+    <a href="#type" data-s="type"><span lang="zh-CN">打进文字</span><span lang="en">In text</span></a>
+    <a href="#remix" data-s="remix"><span lang="zh-CN">图案重组</span><span lang="en">Pattern</span></a>
+    <a href="#applications" data-s="applications"><span lang="zh-CN">应用</span><span lang="en">Applications</span></a>
   </div></nav>
 
   <section class="wrap sec" id="font">
-    <p class="kick">字体规则</p>
-    <h2 class="d">先读懂一款字体，再借它的笔画</h2>
+    <p class="kick"><i>01</i><span lang="zh-CN">字体规则</span><span lang="en">The rules</span></p>
+    <h2 class="d"><span lang="zh-CN">先读懂一款字体，再借它的笔画</span><span lang="en">Read a typeface first, then borrow its strokes</span></h2>
     <div class="two" style="margin-top:20px">
       <div class="prose">
-        <p>出发点是 ECAL 的 Parabole Display。它的字形来自“相交的线”：把正文版字母的字怀和竖笔翻转过来，曲线彼此穿插，看起来像是从里往外翻的。</p>
-        <p>我挑了 O、A、Z、X、B、T 六个结构差别最大的字母，放进 28 × 28 的网格里逐格量，找出这款字的笔画规律：</p>
+        <p lang="zh-CN">出发点是 ECAL 的 Parabole Display。它的字形来自“相交的线”：把正文版字母的字怀和竖笔翻转过来，曲线彼此穿插，看起来像是从里往外翻的。</p>
+        <p lang="en">The starting point is ECAL's Parabole Display. Its forms come from intersecting lines: the counters and stems of the text version are flipped, so the curves cross each other and the letters look turned inside out.</p>
+        <p lang="zh-CN">我挑了 O、A、Z、X、B、T 六个结构差别最大的字母，放进 28 × 28 的网格里逐格量，找出这款字的笔画规律：</p>
+        <p lang="en">I picked the six letters with the most different structures, O, A, Z, X, B and T, and measured them square by square on a 28 × 28 grid to find the typeface's stroke rules:</p>
         <div class="stats">
-          <div><b>28×28</b><span>网格</span></div>
-          <div><b>3 格</b><span>横笔粗细</span></div>
-          <div><b>4 格</b><span>竖笔粗细</span></div>
+          <div><b>28×28</b><span><span lang="zh-CN">网格</span><span lang="en">grid</span></span></div>
+          <div><b>3</b><span><span lang="zh-CN">格 · 横笔粗细</span><span lang="en">squares · horizontals</span></span></div>
+          <div><b>4</b><span><span lang="zh-CN">格 · 竖笔粗细</span><span lang="en">squares · verticals</span></span></div>
         </div>
-        <p style="margin-top:16px">竖笔比横笔重一格，是字体设计里常见的视觉补偿：同样粗细时，横线看起来会比竖线更粗。图标沿用这个比例，放在文字旁边才不会显得突兀。</p>
+        <p style="margin-top:16px" lang="zh-CN">竖笔比横笔重一格，是字体设计里常见的视觉补偿：同样粗细时，横线看起来会比竖线更粗。图标沿用这个比例，放在文字旁边才不会显得突兀。</p>
+        <p style="margin-top:16px" lang="en">Verticals are one square heavier than horizontals, a common optical correction: at the same thickness a horizontal line looks heavier than a vertical one. The icons keep that ratio, so they sit naturally next to the letters.</p>
       </div>
       <div class="stack">
-        <figure class="fig"><button class="shot" type="button" data-full="../../images/xmas/letters-grid.jpg" data-cap="把 Parabole Display 的六个字母放进 28 × 28 网格测量"><img src="../../images/xmas/letters-grid.jpg" alt="黄色的 OAZXBT 六个字母，下面一排放在网格里" width="1800" height="574"></button><figcaption>上排是原字，下排放进网格逐格测量。</figcaption></figure>
+        <figure class="fig"><button class="shot" type="button" data-full="../../images/xmas/letters-grid.jpg" data-cap="把 Parabole Display 的六个字母放进 28 × 28 网格测量" data-cap-en="Six letters of Parabole Display measured on a 28 × 28 grid"><img src="../../images/xmas/letters-grid.jpg" alt="黄色的 OAZXBT 六个字母，下面一排放在网格里" data-alt-en="The yellow letters O A Z X B T, with the lower row on a grid" width="1800" height="574"></button><figcaption><span lang="zh-CN">上排是原字，下排放进网格逐格测量。</span><span lang="en">Top row: the letters. Bottom row: the same letters measured on the grid.</span></figcaption></figure>
         <div class="ruleg">
-          <div class="gridfig" id="ruleFig" aria-label="网格示意：竖笔 4 格，横笔 3 格"></div>
-          <div class="prose"><p class="mute" style="margin:0">示意图：在 28 格的方框里，橙色竖笔占 4 格宽，紫色横笔占 3 格高。十个图标都按这两个数字画。</p></div>
+          <div class="gridfig" id="ruleFig" role="img" aria-label="网格示意：竖笔 4 格，横笔 3 格" data-label-en="Grid diagram: verticals 4 squares, horizontals 3 squares"></div>
+          <div class="prose"><p class="mute" style="margin:0"><span lang="zh-CN">示意图：在 28 格的方框里，橙色竖笔占 4 格宽，紫色横笔占 3 格高。十个图标都按这两个数字画。</span><span lang="en">Diagram: in a box of 28 squares, the orange vertical is 4 squares wide and the lilac horizontal 3 squares tall. All ten icons are drawn with these two numbers.</span></p></div>
         </div>
       </div>
     </div>
-    <p class="note">Parabole Display 由 Dávid Molnár 设计（2019），Chandra Sperle 扩展（2025），属于 ECAL Typefaces，学生可在课程项目中免费使用。</p>
+    <p class="note"><span lang="zh-CN">Parabole Display 由 Dávid Molnár 设计（2019），Chandra Sperle 扩展（2025），属于 ECAL Typefaces，学生可在课程项目中免费使用。</span><span lang="en">Parabole Display was designed by Dávid Molnár (2019) and extended by Chandra Sperle (2025). It belongs to ECAL Typefaces and is free for students to use in course projects.</span></p>
   </section>
 
   <section class="wrap sec two rev" id="research">
-    <figure class="fig"><button class="shot" type="button" data-full="../../images/xmas/research.jpg" data-cap="图标调研：常见的圣诞图标"><img src="../../images/xmas/research.jpg" alt="一组常见的黑色实心圣诞图标：星星、圣诞树、蜡烛、圣诞球、驯鹿、铃铛、礼物、雪花、袜子、拐杖糖" width="1800" height="909" loading="lazy"></button><figcaption>调研时收集的常见圣诞图标。</figcaption></figure>
+    <figure class="fig"><button class="shot" type="button" data-full="../../images/xmas/research.jpg" data-cap="图标调研：常见的圣诞图标" data-cap-en="Icon research: common Christmas icons"><img src="../../images/xmas/research.jpg" alt="一组常见的黑色实心圣诞图标" data-alt-en="A set of common solid black Christmas icons" width="1800" height="909" loading="lazy"></button><figcaption><span lang="zh-CN">调研时收集的常见圣诞图标。</span><span lang="en">Common Christmas icons collected during research.</span></figcaption></figure>
     <div class="prose">
-      <p class="kick">调研</p>
-      <h2 class="d">常见的圣诞图标，都是一块实心剪影</h2>
-      <p>收集来的图标几乎都是同一种画法：一整块黑色的轮廓，细节靠挖洞表现。它们清楚，但和任何一款字体都没有关系，放进一行字里会像贴上去的贴纸。</p>
-      <p>我保留了大家一眼能认出的十个主题：圣诞树、星星、雪花、圣诞球、礼物、袜子、拐杖糖、铃铛、驯鹿和蜡烛，只改它们的“画法”：不画轮廓，而是用 Parabole 那种互相穿插、粗细交替的笔画把它们“写”出来。</p>
+      <p class="kick"><i>02</i><span lang="zh-CN">调研</span><span lang="en">Research</span></p>
+      <h2 class="d"><span lang="zh-CN">常见的圣诞图标，都是一块实心剪影</span><span lang="en">Common Christmas icons are all solid silhouettes</span></h2>
+      <p lang="zh-CN">收集来的图标几乎都是同一种画法：一整块黑色的轮廓，细节靠挖洞表现。它们清楚，但和任何一款字体都没有关系，放进一行字里会像贴上去的贴纸。</p>
+      <p lang="en">Nearly every icon I collected is drawn the same way: one solid black shape with details cut out as holes. They are clear, but they have nothing to do with any typeface; in a line of text they look like stickers.</p>
+      <p lang="zh-CN">我保留了大家一眼能认出的十个主题：圣诞树、星星、雪花、圣诞球、礼物、袜子、拐杖糖、铃铛、驯鹿和蜡烛，只改它们的“画法”：不画轮廓，而是用 Parabole 那种互相穿插、粗细交替的笔画把它们“写”出来。</p>
+      <p lang="en">I kept ten subjects everyone recognises at a glance: tree, star, snowflake, bauble, gift, stocking, candy cane, bell, reindeer and candle, and changed only how they are drawn: no outlines, but written with Parabole's crossing strokes that alternate thick and thin.</p>
     </div>
   </section>
 
   <section class="wrap sec" id="build">
-    <p class="kick">搭建图标</p>
-    <h2 class="d">十个图标，每一笔都落在网格上</h2>
+    <p class="kick"><i>03</i><span lang="zh-CN">搭建图标</span><span lang="en">Building the icons</span></p>
+    <h2 class="d"><span lang="zh-CN">十个图标，每一笔都落在网格上</span><span lang="en">Ten icons, every stroke on the grid</span></h2>
     <div class="two" style="margin-bottom:20px">
-      <div class="prose"><p>切换“网格稿”和“成品”，对比每个图标在网格上的样子和最后的形状。点网格稿可以放大看。</p></div>
-      <div class="seg" role="group" aria-label="显示方式" id="bMode" style="justify-self:start">
-        <button type="button" data-m="grid" aria-pressed="true">网格稿</button>
-        <button type="button" data-m="done" aria-pressed="false">成品</button>
+      <div class="prose"><p lang="zh-CN">切换“网格稿”和“成品”，对比每个图标在网格上的样子和最后的形状。点网格稿可以放大看。</p><p lang="en">Switch between “On the grid” and “Finished” to compare each icon on its grid with its final shape. Click a grid drawing to enlarge it.</p></div>
+      <div class="seg" role="group" aria-label="显示方式" data-label-en="Display" id="bMode" style="justify-self:start">
+        <button type="button" data-m="grid" aria-pressed="true"><span lang="zh-CN">网格稿</span><span lang="en">On the grid</span></button>
+        <button type="button" data-m="done" aria-pressed="false"><span lang="zh-CN">成品</span><span lang="en">Finished</span></button>
       </div>
     </div>
-    <div class="icons" id="icons"></div>
+    <div class="icons" id="icons" data-lb></div>
     <div class="two" style="margin-top:clamp(28px,4vw,48px)">
       <div class="prose">
-        <p><b>曲线穿插。</b>星星的四个角、圣诞球的圆身、驯鹿的脸，都是两条弧线交叉后留下的形状，和 Parabole 的字母一样，正负空间互相咬合。</p>
-        <p><b>粗细交替。</b>袜子和拐杖糖的线条一段粗一段细，竖向的部分最粗，转弯处收成尖角，和字母的笔画走法一样。</p>
+        <p lang="zh-CN"><b>曲线穿插。</b>星星的四个角、圣诞球的圆身、驯鹿的脸，都是两条弧线交叉后留下的形状，和 Parabole 的字母一样，正负空间互相咬合。</p>
+        <p lang="en"><b>Crossing curves.</b> The star's four points, the bauble's round body and the reindeer's face are all shapes left where two arcs cross; as in Parabole's letters, positive and negative space interlock.</p>
+        <p lang="zh-CN"><b>粗细交替。</b>袜子和拐杖糖的线条一段粗一段细，竖向的部分最粗，转弯处收成尖角，和字母的笔画走法一样。</p>
+        <p lang="en"><b>Thick and thin.</b> The stocking and the candy cane alternate thick and thin; vertical parts are heaviest and the turns taper to points, the way the letters' strokes move.</p>
       </div>
       <div class="prose">
-        <p><b>看得见字母的影子。</b>蜡烛的底座像 T 的横笔，圣诞树像几个 Z 一层层叠起来，铃铛的底边也和 Z 的斜笔一样中间收细。</p>
-        <p><b>统一的框。</b>十个图标都撑满同一个方框，放在一起时大小和重量一致，可以像一套字一样混排。</p>
+        <p lang="zh-CN"><b>看得见字母的影子。</b>蜡烛的底座像 T 的横笔，圣诞树像几个 Z 一层层叠起来，铃铛的底边也和 Z 的斜笔一样中间收细。</p>
+        <p lang="en"><b>Letters in the shapes.</b> The candle's base is a T's crossbar, the tree is a stack of Zs, and the bell's rim narrows in the middle like the diagonal of a Z.</p>
+        <p lang="zh-CN"><b>统一的框。</b>十个图标都撑满同一个方框，放在一起时大小和重量一致，可以像一套字一样混排。</p>
+        <p lang="en"><b>One frame.</b> All ten icons fill the same square, so together they match in size and weight and can be set like a font.</p>
       </div>
     </div>
   </section>
 
   <section class="wrap sec" id="type">
-    <p class="kick">打进文字</p>
-    <h2 class="d">图标被做进字体，和字母并排出现</h2>
+    <p class="kick"><i>04</i><span lang="zh-CN">打进文字</span><span lang="en">In text</span></p>
+    <h2 class="d"><span lang="zh-CN">图标被做进字体，和字母并排出现</span><span lang="en">The icons live in the font, next to the letters</span></h2>
     <div class="two" style="margin-top:20px">
       <div class="prose">
-        <p>图标的高度和字母的大写高度对齐，粗细也一致，所以它们可以作为字符直接打进一行字里，不需要另外摆位置。</p>
-        <p>旁边的图里，每个图标和它的名字排在一起，黄色和黑色两种颜色都成立。</p>
-        <p>同一套图标换上不同的颜色，都还能读：白底黑字、黑底白字、黄底白字、白底黄字。</p>
+        <p lang="zh-CN">图标的高度和字母的大写高度对齐，粗细也一致，所以它们可以作为字符直接打进一行字里，不需要另外摆位置。</p>
+        <p lang="en">The icons share the cap height and the stroke weight of the letters, so they can be typed as characters straight into a line of text, with no separate placement.</p>
+        <p lang="zh-CN">同一套图标换上不同的颜色，都还能读：白底黑、黄底白、黑底白、白底黄。点下面的四种配色试试。</p>
+        <p lang="en">The same icons stay readable in every colourway: black on white, white on yellow, white on black, yellow on white. Try the four below.</p>
+        <div class="seg" role="group" id="wSel" aria-label="配色" data-label-en="Colourway" style="margin-top:6px">
+          <button type="button" data-w="0" aria-pressed="false"><span lang="zh-CN">白底黑</span><span lang="en">Black on white</span></button>
+          <button type="button" data-w="1" aria-pressed="true"><span lang="zh-CN">黄底白</span><span lang="en">White on yellow</span></button>
+          <button type="button" data-w="2" aria-pressed="false"><span lang="zh-CN">黑底白</span><span lang="en">White on black</span></button>
+          <button type="button" data-w="3" aria-pressed="false"><span lang="zh-CN">白底黄</span><span lang="en">Yellow on white</span></button>
+        </div>
       </div>
-      <div class="stack">
-        <figure class="fig"><button class="shot" type="button" data-full="../../images/xmas/icon-names.jpg" data-cap="图标和名字排在同一行"><img src="../../images/xmas/icon-names.jpg" alt="每个图标后面跟着英文名字，黄色和黑色两列" width="1800" height="823" loading="lazy"></button></figure>
-        <figure class="fig"><button class="shot" type="button" data-full="../../images/xmas/merry.jpg" data-cap="星星图标接在 Merry Christmas 前面"><img src="../../images/xmas/merry.jpg" alt="黄色的星星图标和 Merry Christmas 字样" width="1800" height="221" loading="lazy"></button></figure>
-        <figure class="fig"><button class="shot" type="button" data-full="../../images/xmas/icon-sets.jpg" data-cap="四种配色下的整套图标"><img src="../../images/xmas/icon-sets.jpg" alt="同一套十个图标，分别是白底黑、黄底白、黑底白、白底黄" width="1800" height="914" loading="lazy"></button><figcaption>四种配色下的整套图标。</figcaption></figure>
+      <div class="stack" data-lb>
+        <div class="ways" id="ways" role="img" aria-label="十个图标的配色预览" data-label-en="Colourway preview of the ten icons"></div>
+        <figure class="fig"><button class="shot" type="button" data-full="../../images/xmas/icon-names.jpg" data-cap="图标和名字排在同一行" data-cap-en="Each icon set in a line with its name"><img src="../../images/xmas/icon-names.jpg" alt="每个图标后面跟着英文名字，黄色和黑色两列" data-alt-en="Each icon followed by its English name, in yellow and black columns" width="1800" height="823" loading="lazy"></button><figcaption><span lang="zh-CN">每个图标和它的名字排在一起，黄色和黑色两种颜色都成立。</span><span lang="en">Each icon set with its name; it works in yellow and in black.</span></figcaption></figure>
+        <figure class="fig"><button class="shot" type="button" data-full="../../images/xmas/merry.jpg" data-cap="星星图标接在 Merry Christmas 前面" data-cap-en="The star icon leading Merry Christmas"><img src="../../images/xmas/merry.jpg" alt="黄色的星星图标和 Merry Christmas 字样" data-alt-en="The yellow star icon and the words Merry Christmas" width="1800" height="221" loading="lazy"></button></figure>
       </div>
     </div>
   </section>
 
   <section class="wrap sec" id="remix">
-    <p class="kick">图案重组</p>
-    <h2 class="d">把十个图标重新排成图案</h2>
-    <p class="mute" style="margin:0 0 20px;max-width:40em">包装纸、毛衣和明信片上的花纹都来自同一个动作：挑几个图标，选一组颜色，按网格铺开。这里可以自己试：改配色、挑图标、调密度和排法。</p>
+    <p class="kick"><i>05</i><span lang="zh-CN">图案重组</span><span lang="en">Pattern</span></p>
+    <h2 class="d"><span lang="zh-CN">把十个图标重新排成图案</span><span lang="en">Ten icons, rearranged into patterns</span></h2>
+    <p class="mute" style="margin:0 0 20px;max-width:40em"><span lang="zh-CN">包装纸、毛衣和明信片上的花纹都来自同一个动作：挑几个图标，选一组颜色，按网格铺开。这里可以自己试：改配色、挑图标、调密度和排法。</span><span lang="en">The wrapping paper, sweater and postcard patterns all come from one move: pick some icons, pick a colour set, lay them out on a grid. Try it here: change the colours, the icons, the density and the arrangement.</span></p>
     <div class="panel maker">
       <div class="ctlcol">
-        <div><h3>配色</h3><div class="swatches" id="pSw"></div></div>
-        <div><h3>图标</h3><div class="chips" id="pIc"></div></div>
-        <label class="ctl"><span>密度 <output id="pDO"></output></span><input type="range" id="pD" min="4" max="12" value="7"></label>
-        <div><h3>排法</h3><div class="seg" role="group" aria-label="排法" id="pAr">
-          <button type="button" data-a="grid" aria-pressed="false">整齐</button>
-          <button type="button" data-a="offset" aria-pressed="true">错位</button>
-          <button type="button" data-a="scatter" aria-pressed="false">随机</button>
+        <div><h3><span lang="zh-CN">配色</span><span lang="en">Colours</span></h3><div class="swatches" id="pSw"></div></div>
+        <div><h3><span lang="zh-CN">图标</span><span lang="en">Icons</span></h3><div class="chips" id="pIc"></div></div>
+        <label class="ctl"><span><span lang="zh-CN">密度</span><span lang="en">Density</span><output id="pDO"></output></span><input type="range" id="pD" min="4" max="12" value="7"></label>
+        <div><h3><span lang="zh-CN">排法</span><span lang="en">Arrangement</span></h3><div class="seg" role="group" aria-label="排法" data-label-en="Arrangement" id="pAr">
+          <button type="button" data-a="grid" aria-pressed="false"><span lang="zh-CN">整齐</span><span lang="en">Grid</span></button>
+          <button type="button" data-a="offset" aria-pressed="true"><span lang="zh-CN">错位</span><span lang="en">Offset</span></button>
+          <button type="button" data-a="scatter" aria-pressed="false"><span lang="zh-CN">随机</span><span lang="en">Scatter</span></button>
         </div></div>
-        <button class="btn" type="button" id="pShuf">换一种排列</button>
+        <button class="btn" type="button" id="pShuf"><span lang="zh-CN">换一种排列</span><span lang="en">Shuffle</span></button>
       </div>
-      <div class="pat" id="pat" aria-label="由图标组成的图案预览"></div>
+      <div class="pat" id="pat" role="img" aria-label="由图标组成的图案预览" data-label-en="Preview of a pattern made of the icons"></div>
     </div>
     <div class="palette" id="palette"></div>
   </section>
 
   <section class="wrap sec" id="applications">
-    <p class="kick">应用</p>
-    <h2 class="d">一套图标，四种节日物件</h2>
+    <p class="kick"><i>06</i><span lang="zh-CN">应用</span><span lang="en">Applications</span></p>
+    <h2 class="d"><span lang="zh-CN">一套图标，四种节日物件</span><span lang="en">One icon set, four festive objects</span></h2>
     <div id="apps" style="margin-top:20px"></div>
-
-    <a class="next" href="../supernova/">
-      <div><small>下一个作品</small><b>SUPERNOVA · 毁灭之美</b></div>
-      <span class="arr" aria-hidden="true">→</span>
-    </a>
+    <a class="next" href="../supernova/"><span><small><span lang="zh-CN">下一个作品</span><span lang="en">Next project</span></small><b>SUPERNOVA</b></span><span class="arr" aria-hidden="true">→</span></a>
   </section>
 </main>
 
-<footer class="end"><div class="wrap"><span>© 2026 Yiran Huang</span><a href="../../">回到首页 ↑</a></div></footer>
+<footer class="end"><div class="wrap"><span>© 2026 Yiran Huang</span><a href="#top"><span lang="zh-CN">回到顶部 ↑</span><span lang="en">Back to top ↑</span></a></div></footer>
 
-<script src="../../assets/xmas-icons.js"></script>
+<script src="../../works.js?v=20261217"></script>
+<script src="../../assets/site.js?v=20261217"></script>
+<script src="../../assets/xmas-icons.js?v=20261217"></script>
 <script>
 {
+const {lang,esc}=window.YHI18N,t=(zh,en)=>lang()==="en"?en:zh;
 const I=window.XICONS,IMG="../../images/xmas/";
-const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const NAMES={tree:["圣诞树","Christmas Tree"],star:["星星","Star"],snowflake:["雪花","Snowflake"],ornament:["圣诞球","Ornament"],gift:["礼物","Wrapped Gift"],stocking:["袜子","Stocking"],cane:["拐杖糖","Candy Cane"],bell:["铃铛","Bell"],reindeer:["驯鹿","Reindeer"],candle:["蜡烛","Candle"]};
 const ORDER=["cane","candle","snowflake","bell","tree","star","gift","reindeer","ornament","stocking"];
+const nm=k=>t(NAMES[k][0],NAMES[k][1]);
 const icon=(k,fill)=>`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${I[k]}" fill="${fill}" fill-rule="evenodd"/></svg>`;
 
-/* 网格示意：28 格，竖笔 4 格，横笔 3 格 */
-(function(){
+/* grid diagram: 28 squares, verticals 4, horizontals 3 */
+function ruleFig(){
   const N=28,u=10,W=N*u;let g="";
   for(let i=0;i<=N;i++)g+=`<line x1="${i*u}" y1="0" x2="${i*u}" y2="${W}" stroke="#d9d4dc" stroke-width="${i%7?0.6:1.2}"/><line x1="0" y1="${i*u}" x2="${W}" y2="${i*u}" stroke="#d9d4dc" stroke-width="${i%7?0.6:1.2}"/>`;
   const v=`<rect x="${12*u}" y="${3*u}" width="${4*u}" height="${22*u}" fill="#ff5b14"/>`;
   const h=`<rect x="${4*u}" y="${3*u}" width="${20*u}" height="${3*u}" fill="#c7b6ff"/>`;
-  const lab=`<text x="${16.4*u}" y="${17*u}" fill="#17151a">竖笔 4 格</text><text x="${4*u}" y="${8.4*u}" fill="#17151a">横笔 3 格</text>`;
-  document.getElementById("ruleFig").innerHTML=`<svg viewBox="-4 -4 ${W+8} ${W+8}">${g}${h}${v}${lab}</svg>`;
-})();
+  const lab=`<text x="${16.4*u}" y="${17*u}" fill="#17151a">${esc(t("竖笔 4 格","vertical 4"))}</text><text x="${4*u}" y="${8.4*u}" fill="#17151a">${esc(t("横笔 3 格","horizontal 3"))}</text>`;
+  document.getElementById("ruleFig").innerHTML=`<svg viewBox="-4 -4 ${W+8} ${W+8}" aria-hidden="true">${g}${h}${v}${lab}</svg>`;
+}
 
-/* 十个图标：网格稿 / 成品 */
+/* ten icons: grid drawing / finished */
 const icons=document.getElementById("icons");
-icons.innerHTML=ORDER.map(k=>`<figure style="margin:0"><button class="shot ic" type="button" data-full="${IMG}grid-${k}.jpg" data-cap="${esc(NAMES[k][0])} · 网格稿"><img src="${IMG}grid-${k}.jpg" alt="${esc(NAMES[k][0])}的网格稿" width="600" height="600" loading="lazy">${icon(k,"#9c1f25")}</button><figcaption class="icn"><b>${esc(NAMES[k][0])}</b><span>${esc(NAMES[k][1])}</span></figcaption></figure>`).join("");
+function drawIcons(){
+  icons.innerHTML=ORDER.map(k=>`<figure style="margin:0"><button class="shot ic" type="button" data-full="${IMG}grid-${k}.jpg" data-cap="${esc(NAMES[k][0])} · 网格稿" data-cap-en="${esc(NAMES[k][1])} · on the grid"><img src="${IMG}grid-${k}.jpg" alt="${esc(t(NAMES[k][0]+"的网格稿",NAMES[k][1]+" on the grid"))}" width="600" height="600" loading="lazy">${icon(k,"#9c1f25")}</button><figcaption class="icn"><b>${esc(nm(k))}</b><span>${esc(lang()==="en"?NAMES[k][0]:NAMES[k][1])}</span></figcaption></figure>`).join("");
+}
 document.getElementById("bMode").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;icons.classList.toggle("done",b.dataset.m==="done");[...e.currentTarget.children].forEach(x=>x.setAttribute("aria-pressed",x===b))});
 
-/* 图案重组 */
+/* the four colourways of the icon artwork */
+const WAYS4=[["#ffffff","#17151a"],["#f2c11c","#ffffff"],["#17151a","#ffffff"],["#ffffff","#f2c11c"]];let w4=1;
+const ways=document.getElementById("ways");
+ways.innerHTML=ORDER.map(k=>`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${I[k]}" fill-rule="evenodd"/></svg>`).join("");
+function paintWays(){const [bg,fg]=WAYS4[w4];ways.style.background=bg;ways.style.boxShadow=bg==="#ffffff"?"inset 0 0 0 1px var(--line)":"none";ways.querySelectorAll("path").forEach(p=>p.style.fill=fg)}
+document.getElementById("wSel").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;w4=+b.dataset.w;[...e.currentTarget.children].forEach(x=>x.setAttribute("aria-pressed",x===b));paintWays()});
+paintWays();
+
+/* pattern maker */
 const WAYS=[
-  {id:"red",name:"红底",bg:"#9c1f25",ink:["#f1e8d7","#d9b45a"]},
-  {id:"green",name:"绿底",bg:"#194c2b",ink:["#d9b45a","#f1e8d7"]},
-  {id:"cream",name:"奶白",bg:"#f1e8d7",ink:["#9c1f25","#194c2b"]},
-  {id:"yellow",name:"黄底",bg:"#f2c11c",ink:["#ffffff","#17151a"]}
+  {id:"red",zh:"红底",en:"Red",bg:"#9c1f25",ink:["#f1e8d7","#d9b45a"]},
+  {id:"green",zh:"绿底",en:"Green",bg:"#194c2b",ink:["#d9b45a","#f1e8d7"]},
+  {id:"cream",zh:"奶白",en:"Cream",bg:"#f1e8d7",ink:["#9c1f25","#194c2b"]},
+  {id:"yellow",zh:"黄底",en:"Yellow",bg:"#f2c11c",ink:["#ffffff","#17151a"]}
 ];
 let way=WAYS[0],on=new Set(ORDER),arr="offset",seed=7;
 const pat=document.getElementById("pat"),pD=document.getElementById("pD");
-document.getElementById("pSw").innerHTML=WAYS.map((w,i)=>`<button type="button" data-w="${w.id}" aria-pressed="${!i}"><i style="background:${w.bg}"></i>${w.name}</button>`).join("");
-document.getElementById("pIc").innerHTML=ORDER.map(k=>`<button type="button" data-k="${k}" aria-pressed="true" aria-label="${esc(NAMES[k][0])}" title="${esc(NAMES[k][0])}">${icon(k,"currentColor")}</button>`).join("");
-document.getElementById("palette").innerHTML=[["#9c1f25","圣诞红","#fff8f2"],["#194c2b","松针绿","#fff8f2"],["#f1e8d7","奶白","#17151a"],["#d9b45a","金","#17151a"],["#f2c11c","主黄","#17151a"]].map(([c,n,t])=>`<div style="background:${c};color:${t}">${n}<small>${c.toUpperCase()}</small></div>`).join("");
+function controls(){
+  document.getElementById("pSw").innerHTML=WAYS.map(w=>`<button type="button" data-w="${w.id}" aria-pressed="${w===way}"><i style="background:${w.bg}"></i>${esc(t(w.zh,w.en))}</button>`).join("");
+  document.getElementById("pIc").innerHTML=ORDER.map(k=>`<button type="button" data-k="${k}" aria-pressed="${on.has(k)}" aria-label="${esc(nm(k))}" title="${esc(nm(k))}">${icon(k,"currentColor")}</button>`).join("");
+  document.getElementById("palette").innerHTML=[["#9c1f25","圣诞红","Christmas red","#fff8f2"],["#194c2b","松针绿","Pine green","#fff8f2"],["#f1e8d7","奶白","Cream","#17151a"],["#d9b45a","金","Gold","#17151a"],["#f2c11c","主黄","Lead yellow","#17151a"]].map(([c,zh,en,tc])=>`<div style="background:${c};color:${tc}">${esc(t(zh,en))}<small>${c.toUpperCase()}</small></div>`).join("");
+}
 function rnd(s){return()=>(s=s*16807%2147483647)/2147483647}
 function drawP(){
   const W=pat.clientWidth||600,H=pat.clientHeight||420,cols=+pD.value;
-  document.getElementById("pDO").textContent=cols+" 列";
+  document.getElementById("pDO").textContent=t(cols+" 列",cols+" columns");
   pat.style.background=way.bg;
   const ks=ORDER.filter(k=>on.has(k));
-  if(!ks.length){pat.innerHTML=`<p style="position:absolute;inset:0;display:grid;place-items:center;margin:0;color:${way.ink[0]};font-weight:600">至少选一个图标</p>`;return}
+  if(!ks.length){pat.innerHTML=`<p style="position:absolute;inset:0;display:grid;place-items:center;margin:0;color:${way.ink[0]};font-weight:600">${esc(t("至少选一个图标","Pick at least one icon"))}</p>`;return}
   const cell=W/cols,size=cell*.56,rows=Math.ceil(H/cell)+1,r=rnd(seed);
   let out="",n=0;
   for(let y=0;y<rows;y++)for(let x=0;x<cols+1;x++){
@@ -254,18 +290,26 @@ document.getElementById("pIc").addEventListener("click",e=>{const b=e.target.clo
 document.getElementById("pAr").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;arr=b.dataset.a;[...e.currentTarget.children].forEach(x=>x.setAttribute("aria-pressed",x===b));drawP()});
 document.getElementById("pShuf").addEventListener("click",()=>{seed=Math.floor(Math.random()*1e6)+1;drawP()});
 pD.addEventListener("input",drawP);
-const patRO=new ResizeObserver(drawP);patRO.observe(pat);
+new ResizeObserver(drawP).observe(pat);
 
-/* 应用 */
-const apps=[
-  ["包装纸","红色那张把十个图标全部用上，奶白色单色、错位排列，远看是一片细碎的花纹；绿色那张只用星星和雪花两个，金色和奶白交替，更安静。两张放在一起包礼物，一张热闹一张克制。",[["paper-red","红色包装纸平面稿","s3","718/1120"],["paper-green","绿色包装纸平面稿","s3","728/1120"],["paper-photo","包装好的礼物","s6","1416/944"]]],
-  ["圣诞球","每个球只放一个主角：放大的星星、驯鹿、雪花、圣诞树，或者一圈图标组成的腰带。红、金、奶白、绿四种球挂在一起，刚好是整套配色。",[["ornament-flat","圣诞球平面稿","s5","1550/720"],["ornament-photo","挂在树上的圣诞球","s7","1406/1056"]]],
-  ["圣诞毛衣","驯鹿的脸放大成胸前的主图，五个图标排成一条针织腰带，其余位置撒满小雪花。图标本来就是落在网格上的，换成毛衣的针脚几乎不用改。",[["sweater-flat","毛衣平面稿","s7","1360/606"],["sweater-photo","毛衣成衣效果","s5","1144/1524"]]],
-  ["明信片","四张一组：放大的圣诞树配 Merry Christmas，星星和雪花铺满整张，背面用礼物和袜子当邮票位，最后一张用一圈小图标做花边。",[["postcard-flat","明信片平面稿","s5","1320/856"],["postcard-photo","明信片实物效果","s7","1608/1068"]]]
+/* applications */
+const APPS=[
+  [{zh:"包装纸",en:"Wrapping paper"},{zh:"红色那张把十个图标全部用上，奶白色单色、错位排列，远看是一片细碎的花纹；绿色那张只用星星和雪花两个，金色和奶白交替，更安静。两张放在一起包礼物，一张热闹一张克制。",en:"The red sheet uses all ten icons in a single cream colour on an offset grid, a fine busy pattern from afar; the green one uses only the star and the snowflake, alternating gold and cream, and is calmer. Together on a pile of gifts, one is lively and one restrained."},
+    [["paper-red",{zh:"红色包装纸平面稿",en:"Red wrapping paper, artwork"},"s3","718/1120"],["paper-green",{zh:"绿色包装纸平面稿",en:"Green wrapping paper, artwork"},"s3","728/1120"],["paper-photo",{zh:"包装好的礼物",en:"Wrapped gifts"},"s6","1416/944"]]],
+  [{zh:"圣诞球",en:"Baubles"},{zh:"每个球只放一个主角：放大的星星、驯鹿、雪花、圣诞树，或者一圈图标组成的腰带。红、金、奶白、绿四种球挂在一起，刚好是整套配色。",en:"Each bauble has one lead: an enlarged star, reindeer, snowflake or tree, or a belt of small icons. Red, gold, cream and green baubles hung together make the whole palette."},
+    [["ornament-flat",{zh:"圣诞球平面稿",en:"Baubles, artwork"},"s5","1550/720"],["ornament-photo",{zh:"挂在树上的圣诞球",en:"Baubles on the tree"},"s7","1406/1056"]]],
+  [{zh:"圣诞毛衣",en:"Christmas sweater"},{zh:"驯鹿的脸放大成胸前的主图，五个图标排成一条针织腰带，其余位置撒满小雪花。图标本来就是落在网格上的，换成毛衣的针脚几乎不用改。",en:"The reindeer's face becomes the chest motif, five icons form a knitted band, and small snowflakes fill the rest. The icons already sit on a grid, so they turned into knit stitches with almost no changes."},
+    [["sweater-flat",{zh:"毛衣平面稿",en:"Sweater, artwork"},"s7","1360/606"],["sweater-photo",{zh:"毛衣成衣效果",en:"The finished sweater"},"s5","1144/1524"]]],
+  [{zh:"明信片",en:"Postcards"},{zh:"四张一组：放大的圣诞树配 Merry Christmas，星星和雪花铺满整张，背面用礼物和袜子当邮票位，最后一张用一圈小图标做花边。",en:"A set of four: an enlarged tree with Merry Christmas, a sheet covered in stars and snowflakes, a back with the gift and stocking as stamps, and a last card framed by a ring of small icons."},
+    [["postcard-flat",{zh:"明信片平面稿",en:"Postcards, artwork"},"s5","1320/856"],["postcard-photo",{zh:"明信片实物效果",en:"The printed postcards"},"s7","1608/1068"]]]
 ];
-document.getElementById("apps").innerHTML=apps.map(([t,d,imgs])=>`<div class="app"><div><h3 class="d">${esc(t)}</h3><p>${esc(d)}</p></div><div class="gal">${imgs.map(([f,c,s,ar])=>`<figure class="fig ${s}" style="margin:0"><button class="shot" type="button" style="--ar:${ar}" data-full="${IMG+f}.jpg" data-cap="${esc(c)}"><img src="${IMG+f}.jpg" alt="${esc(c)}" loading="lazy"></button><figcaption>${esc(c)}</figcaption></figure>`).join("")}</div></div>`).join("");
+function drawApps(){
+  document.getElementById("apps").innerHTML=APPS.map(([h,d,imgs])=>`<div class="app"><div><h3 class="d">${esc(t(h.zh,h.en))}</h3><p>${esc(t(d.zh,d.en))}</p></div><div class="gal" data-lb>${imgs.map(([f,c,s,ar])=>`<figure class="fig ${s}" style="margin:0"><button class="shot" type="button" style="--ar:${ar}" data-full="${IMG+f}.jpg" data-cap="${esc(c.zh)}" data-cap-en="${esc(c.en)}"><img src="${IMG+f}.jpg" alt="${esc(t(c.zh,c.en))}" loading="lazy"></button><figcaption>${esc(t(c.zh,c.en))}</figcaption></figure>`).join("")}</div></div>`).join("");
+}
+function all(){ruleFig();drawIcons();controls();drawP();drawApps()}
+all();
+document.addEventListener("langchange",()=>{const done=icons.classList.contains("done");all();icons.classList.toggle("done",done)});
 }
 </script>
-<script src="../../assets/site.js"></script>
 </body>
 </html>
