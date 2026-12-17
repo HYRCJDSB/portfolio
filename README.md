@@ -23,6 +23,8 @@ work/fontform26/                   FontForm26 过程页（ff-data.js：标志和
 work/r-book/                       R Book：可翻阅的书 + R 的构造、变形实验
 work/wilhelm-tell/                 Wilhelm Tell：草图 → 照片 → 海报
 work/graphic-design-fall-2025/     Graphic Design Fall 2025 合集书：可翻阅的 44 页 + 六个项目
+work/yiran-hirono-font/            YiranHironoFont 字体页：打字试用、字符轮廓（hfont-data.js：从字体文件导出的轮廓和点）
+fonts/                             网页用的字体文件（YiranHironoFont-Medium.woff2）
 images/<作品>/                     作品图片和视频（书页在 images/rbook/、images/gdcat/：p01.webp… 是整页，t01.webp… 是缩略图）
 ```
 

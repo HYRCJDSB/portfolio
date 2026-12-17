@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var l=localStorage.getItem("yh-lang")}catch(e){}document.documentElement.dataset.lang=l||(/^zh/i.test(navigator.language||"")?"zh":"en")</script>
+<title data-en="YiranHironoFont — Yiran Huang">YiranHironoFont — Yiran Huang</title>
+<meta name="description" content="Typeface Design 课上做的一款字体：可以直接打字试用，看每个字符的轮廓和度量 / A typeface from Typeface Design: type with it, and look inside every glyph">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="preload" href="../../fonts/YiranHironoFont-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=20261217d">
+<style>
+@font-face{font-family:"YiranHirono";src:url("../../fonts/YiranHironoFont-Medium.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+:root{--hk:#2b211b;--hp:#f4ead8;--hv:#e4572e;--hm:#f2c14e;--hg:#3f6b5a;--hf:"YiranHirono","Noto Sans SC",sans-serif}
+.hf{font-family:var(--hf);font-synthesis:none;letter-spacing:0}
+.p-hero h1,.sec h2.d{font-family:"YiranHirono",var(--display);letter-spacing:0}
+.p-hero h1{max-width:none}
+/* hero specimen */
+.spec{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(16px,3vw,40px);align-items:center;background:var(--hk);color:var(--hp);padding:clamp(18px,3.4vw,48px);font-family:var(--hf);font-synthesis:none}
+.spec .big{font-size:clamp(110px,21vw,300px);line-height:.95;white-space:nowrap}
+.spec .big span{color:var(--hv)}
+.spec .side p{margin:0 0 .5em;font-size:clamp(17px,2.1vw,30px);line-height:1.25;overflow-wrap:anywhere}
+.spec .side p.sm{font-size:clamp(14px,1.5vw,20px);color:var(--hm);margin:0}
+/* tester */
+.tester{border:var(--frame);border-radius:var(--r-l);overflow:hidden;margin-top:20px;background:var(--card)}
+.tbar{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:end;padding:16px 18px;border-bottom:1.5px solid var(--line)}
+.tbar .ctl{min-width:160px;flex:1 1 160px;margin:0}
+.tbar .grp{display:flex;flex-direction:column;gap:6px}
+.tbar .grp>small{font-size:12px;font-weight:700;letter-spacing:.05em;color:var(--mute);text-transform:uppercase}
+.tt{font-family:var(--hf);font-synthesis:none;font-size:var(--ts,72px);line-height:var(--tl,1.12);letter-spacing:var(--tk,0em);text-align:var(--ta,left);padding:clamp(18px,3vw,36px);min-height:4.6em;outline:none;overflow-wrap:break-word;white-space:pre-wrap;transition:background .3s,color .3s}
+.tt[data-th=light]{background:var(--hp);color:var(--hk)}
+.tt[data-th=dark]{background:var(--hk);color:var(--hp)}
+.tt[data-th=red]{background:var(--hv);color:#fff4e8}
+.tt:focus-visible{box-shadow:inset 0 0 0 3px var(--orange)}
+.tt .bx{box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 40%,transparent);background:color-mix(in srgb,currentColor 6%,transparent)}
+.tnote{font-size:13px;color:var(--mute);margin:0;padding:10px 18px;border-top:1.5px solid var(--line)}
+/* glyphs */
+.gl{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(16px,2.6vw,36px);align-items:start;margin-top:20px}
+.ggrp h3{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:16px 0 8px;font-family:var(--text);font-weight:700}
+.ggrp:first-child h3{margin-top:0}
+.gcells{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}
+.gcells button{aspect-ratio:1;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:var(--hf);font-synthesis:none;font-size:28px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;transition:background .15s,transform .15s}
+.gcells button:hover{border-color:var(--ink);transform:translateY(-2px)}
+.gcells button[aria-selected=true]{background:var(--hk);color:var(--hp);border-color:var(--hk)}
+.insp{position:sticky;top:130px;border:var(--frame);border-radius:var(--r-l);overflow:hidden;background:var(--card)}
+.insp .fig{background:var(--hp);color:var(--hk);margin:0;position:relative}
+.insp svg{display:block;width:100%;height:auto}
+.insp .meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-top:1.5px solid var(--line)}
+.insp .meta div{background:var(--card);padding:10px 12px}
+.insp .meta small{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.insp .meta b{font-size:18px;font-variant-numeric:tabular-nums}
+.insp .ctls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;border-top:1.5px solid var(--line)}
+.insp .nm{position:absolute;left:10px;top:10px;font:700 13px var(--text);letter-spacing:.04em;color:var(--hk);background:var(--hp);padding:2px 6px;border-radius:6px}
+/* metrics */
+.mfig{background:var(--hk);border-radius:var(--r-m);overflow:hidden;margin-top:18px}
+.mfig svg{display:block;width:100%;height:auto}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vw,20px);margin-top:18px}
+.three figure{margin:0;background:var(--hp);border-radius:var(--r-m);overflow:hidden}
+.three svg{display:block;width:100%;height:auto}
+.three figcaption{font-size:13px;color:var(--mute);padding:8px 12px 12px;background:var(--card)}
+/* details */
+.det{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vw,20px);margin-top:20px}
+.det figure{margin:0;border-radius:var(--r-m);overflow:hidden;background:var(--card);border:1.5px solid var(--line)}
+.det .gv{background:var(--hp);aspect-ratio:1;display:grid;place-items:center}
+.det svg{width:88%;height:88%}
+.det figcaption{padding:12px 14px 14px;font-size:15px}
+.det figcaption b{display:block;font-size:13px;letter-spacing:.04em;color:var(--hv);margin-bottom:3px}
+/* widths */
+.wbar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 0;margin-top:16px;font-family:var(--hf);font-synthesis:none}
+.wbar span{display:inline-flex;flex-direction:column;align-items:center;font-size:clamp(42px,5.2vw,64px);line-height:1.1;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 30%,transparent);background:var(--card);transition:background .2s}
+.wbar span:hover{background:var(--hm)}
+.wbar small{font:600 10px/1 var(--text);color:var(--mute);padding:5px 0 6px;height:28px;font-variant-numeric:tabular-nums;writing-mode:vertical-rl;transform:rotate(180deg)}
+/* in use */
+.wf{margin-top:16px;border-top:1.5px solid var(--line)}
+.wf div{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:baseline;padding:12px 0;border-bottom:1.5px solid var(--line)}
+.wf small{font:600 12px var(--text);color:var(--mute);font-variant-numeric:tabular-nums}
+.wf p{margin:0;font-family:var(--hf);font-synthesis:none;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cards{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(10px,1.6vw,20px);margin-top:22px}
+.cards>div{border-radius:var(--r-l);padding:clamp(20px,3vw,40px);font-family:var(--hf);font-synthesis:none}
+.c1{background:var(--hv);color:#fff4e8;display:flex;flex-direction:column;justify-content:space-between;min-height:360px}
+.c1 b{font-weight:400;font-size:clamp(48px,6.4vw,104px);line-height:.92}
+.c1 small{font-size:18px}
+.c2{background:var(--hp);color:var(--hk);font-size:clamp(17px,1.7vw,21px);line-height:1.55}
+.c2 h3{font-weight:400;font-size:clamp(30px,3.4vw,46px);line-height:1.05;margin:0 0 14px;font-family:var(--hf)}
+.c3{grid-column:1/-1;background:var(--hk);color:var(--hp);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px}
+.c3 b{font-weight:400;font-size:clamp(56px,9vw,128px);line-height:.95}
+.c3 span{font-size:clamp(20px,2.4vw,32px);color:var(--hm)}
+@media(max-width:900px){.spec,.gl,.cards{grid-template-columns:minmax(0,1fr)}.insp{position:relative;top:0}.det,.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.det,.three{grid-template-columns:minmax(0,1fr)}.tt{--ts:44px}}
+</style>
+</head>
+<body>
+<header class="top"></header>
+
+<main id="top">
+  <section class="wrap p-hero">
+    <a class="crumb" href="../../#work">← <span lang="zh-CN">全部作品</span><span lang="en">All work</span></a>
+    <p class="kick"><span lang="zh-CN">字体设计 · 课程作品</span><span lang="en">Type design · course project</span></p>
+    <h1 class="d">YiranHironoFont</h1>
+    <p class="lede" lang="zh-CN">这学期在 Typeface Design 课上做的一款字体：很粗、很圆润的衬线体，衬线收成软软的楔形，很多笔画的末端收成小圆球。26 个大写、26 个小写、10 个数字和常用标点，一共 109 个字符。这一页用的就是这款字体本身——可以直接打字试用，也可以点开每个字符看它的轮廓。</p>
+    <p class="lede" lang="en">A typeface made this semester in Typeface Design: a heavy, soft serif whose serifs end in rounded wedges and whose strokes often finish in small balls. Capitals, lowercase, ten figures and common punctuation make 109 characters. This page runs on the font itself: type with it, or open any character to see its outline.</p>
+    <div class="p-tags">
+      <a href="#" data-tag="typeface"><span lang="zh-CN">字库</span><span lang="en">Typeface</span></a>
+      <a href="#" data-tag="type"><span lang="zh-CN">字体设计</span><span lang="en">Type design</span></a>
+    </div>
+    <dl class="facts">
+      <div><dt><span lang="zh-CN">课程</span><span lang="en">Course</span></dt><dd>Typeface Design · <span lang="zh-CN">2026 秋</span><span lang="en">Fall 2026</span></dd></div>
+      <div><dt><span lang="zh-CN">字重</span><span lang="en">Style</span></dt><dd>Medium</dd></div>
+      <div><dt><span lang="zh-CN">字符</span><span lang="en">Characters</span></dt><dd><span lang="zh-CN">109 个 · 基本拉丁</span><span lang="en">109 · basic Latin</span></dd></div>
+      <div><dt><span lang="zh-CN">格式</span><span lang="en">Format</span></dt><dd>OpenType CFF · 1000 UPM</dd></div>
+    </dl>
+    <figure class="cover spec" aria-label="字体样张：大大的 Aa 和 &amp;，旁边是全部字母和数字" data-label-en="Specimen: a large Aa and ampersand beside the full alphabet and figures">
+      <div class="big" aria-hidden="true">Aa<span>&amp;</span></div>
+      <div class="side" aria-hidden="true">
+        <p>ABCDEFGHIJKLM<br>NOPQRSTUVWXYZ</p>
+        <p>abcdefghijklm<br>nopqrstuvwxyz</p>
+        <p>0123456789 !?&amp;@#%$¥</p>
+        <p class="sm">YiranHironoFont Medium</p>
+      </div>
+    </figure>
+    <p class="cap"><span lang="zh-CN">上面这块不是图片，是用字体文件直接排出来的文字。</span><span lang="en">The block above is not a picture: it is live text set in the font file.</span></p>
+  </section>
+
+  <nav class="toc" aria-label="本页目录" data-label-en="On this page"><div class="wrap">
+    <a href="#try" data-s="try"><span lang="zh-CN">试用</span><span lang="en">Try it</span></a>
+    <a href="#glyphs" data-s="glyphs"><span lang="zh-CN">字符</span><span lang="en">Glyphs</span></a>
+    <a href="#metrics" data-s="metrics"><span lang="zh-CN">度量</span><span lang="en">Metrics</span></a>
+    <a href="#details" data-s="details"><span lang="zh-CN">细节</span><span lang="en">Details</span></a>
+    <a href="#widths" data-s="widths"><span lang="zh-CN">字宽</span><span lang="en">Widths</span></a>
+    <a href="#use" data-s="use"><span lang="zh-CN">排版</span><span lang="en">In use</span></a>
+  </div></nav>
+
+  <section class="wrap sec" id="try">
+    <p class="kick"><i>01</i><span lang="zh-CN">试用</span><span lang="en">Try it</span></p>
+    <h2 class="d"><span lang="zh-CN">直接打字试试</span><span lang="en">Type something</span></h2>
+    <div class="prose"><p lang="zh-CN">下面这块可以直接编辑：点进去，输入任何英文。可以换大小、行距、字距和颜色，也可以打开“字宽框”，看每个字母实际占多宽、字母之间怎么排。</p><p lang="en">The box below is editable: click in and type anything in English. Change size, line spacing, tracking and colour, or switch on the width boxes to see how much room each letter takes and how they sit together.</p></div>
+    <div class="tester">
+      <div class="tbar">
+        <div class="grp"><small><span lang="zh-CN">示例</span><span lang="en">Samples</span></small><div class="seg" id="tPre"></div></div>
+        <label class="ctl"><span><span><span lang="zh-CN">大小</span><span lang="en">Size</span></span><output id="tSo"></output></span><input type="range" id="tS" min="14" max="220" step="1" value="72"></label>
+        <label class="ctl"><span><span><span lang="zh-CN">行距</span><span lang="en">Leading</span></span><output id="tLo"></output></span><input type="range" id="tL" min="0.8" max="1.8" step="0.02" value="1.12"></label>
+        <label class="ctl"><span><span><span lang="zh-CN">字距</span><span lang="en">Tracking</span></span><output id="tKo"></output></span><input type="range" id="tK" min="-0.08" max="0.3" step="0.005" value="0"></label>
+        <div class="grp"><small><span lang="zh-CN">对齐</span><span lang="en">Align</span></small><div class="seg" id="tA"><button type="button" data-a="left" aria-pressed="true"><span lang="zh-CN">左</span><span lang="en">Left</span></button><button type="button" data-a="center" aria-pressed="false"><span lang="zh-CN">居中</span><span lang="en">Centre</span></button></div></div>
+        <div class="grp"><small><span lang="zh-CN">颜色</span><span lang="en">Colour</span></small><div class="seg" id="tC"><button type="button" data-c="light" aria-pressed="true"><span lang="zh-CN">奶白</span><span lang="en">Cream</span></button><button type="button" data-c="dark" aria-pressed="false"><span lang="zh-CN">深棕</span><span lang="en">Brown</span></button><button type="button" data-c="red" aria-pressed="false"><span lang="zh-CN">朱红</span><span lang="en">Vermilion</span></button></div></div>
+        <div class="grp"><small><span lang="zh-CN">显示</span><span lang="en">Show</span></small><button class="btn" type="button" id="tB" aria-pressed="false" style="min-height:40px"><span lang="zh-CN">字宽框</span><span lang="en">Width boxes</span></button></div>
+      </div>
+      <div class="tt" id="tt" contenteditable="true" spellcheck="false" data-th="light" role="textbox" aria-multiline="true" aria-label="试用文字，可以编辑" data-label-en="Sample text, editable">The quick brown fox jumps over the lazy dog.</div>
+      <p class="tnote"><span lang="zh-CN">字体里只有基本拉丁字母、数字和常用标点；中文和其他字符会用系统字体代替。字宽框打开时不能编辑，关掉就可以继续打字。</span><span lang="en">The font covers basic Latin letters, figures and common punctuation; Chinese and other characters fall back to a system font. Editing pauses while the width boxes are on.</span></p>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="glyphs">
+    <p class="kick"><i>02</i><span lang="zh-CN">字符</span><span lang="en">Glyphs</span></p>
+    <h2 class="d"><span lang="zh-CN">109 个字符，每个都可以打开看</span><span lang="en">109 characters, each one open to inspect</span></h2>
+    <div class="prose"><p lang="zh-CN">点左边任意一个字符，右边会画出它的轮廓：实心方块是轮廓上的点，空心圆是控制曲线的手柄，竖虚线是字宽，底下标着左右留白。方向键可以挨个看过去。</p><p lang="en">Click any character on the left and its outline is drawn on the right: solid squares are points on the outline, hollow circles are the handles that shape the curves, the dashed verticals mark the width, and the side spaces are labelled below. Arrow keys step through them.</p></div>
+    <div class="gl">
+      <div id="gGrid"></div>
+      <div class="insp" id="gInsp">
+        <figure class="fig"><span class="nm" id="gName"></span><div id="gSvg"></div></figure>
+        <div class="meta" id="gMeta"></div>
+        <div class="ctls"><div class="seg" id="gShow"><button type="button" data-k="fill" aria-pressed="true"><span lang="zh-CN">填充</span><span lang="en">Fill</span></button><button type="button" data-k="pts" aria-pressed="true"><span lang="zh-CN">点和手柄</span><span lang="en">Points &amp; handles</span></button><button type="button" data-k="lines" aria-pressed="true"><span lang="zh-CN">度量线</span><span lang="en">Metric lines</span></button></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="metrics">
+    <p class="kick"><i>03</i><span lang="zh-CN">度量</span><span lang="en">Metrics</span></p>
+    <h2 class="d"><span lang="zh-CN">量出来的比例</span><span lang="en">Proportions, measured</span></h2>
+    <div class="prose"><p lang="zh-CN">下面的数字都是从字体文件的轮廓里直接量的，单位是字体单位（一个字身 = 1000）。</p><p lang="en">Every number below is measured straight from the outlines in the font file, in font units (one em = 1000).</p></div>
+    <div class="mfig" id="mFig"></div>
+    <div class="stats">
+      <div><b>138</b><span><span lang="zh-CN">大写和小写的竖笔一样粗</span><span lang="en">capital and lowercase stems are the same</span></span></div>
+      <div><b>2/3</b><span><span lang="zh-CN">x 字高 500，大写高 750</span><span lang="en">x-height 500 of a 750 cap height</span></span></div>
+      <div><b>≈1.5:1</b><span><span lang="zh-CN">竖笔比横笔，对比很低</span><span lang="en">stems to bars: low contrast</span></span></div>
+      <div><b>683</b><span><span lang="zh-CN">小写升部比大写矮</span><span lang="en">ascenders sit below the caps</span></span></div>
+    </div>
+    <h3 class="sub"><span lang="zh-CN">笔画量一量</span><span lang="en">Strokes, measured</span></h3>
+    <div class="three" id="mStrokes"></div>
+  </section>
+
+  <section class="wrap sec" id="details">
+    <p class="kick"><i>04</i><span lang="zh-CN">细节</span><span lang="en">Details</span></p>
+    <h2 class="d"><span lang="zh-CN">圆球、耳朵和会拐弯的尾巴</span><span lang="en">Balls, ears and tails that turn</span></h2>
+    <div class="det" id="dets"></div>
+  </section>
+
+  <section class="wrap sec" id="widths">
+    <p class="kick"><i>05</i><span lang="zh-CN">字宽</span><span lang="en">Widths</span></p>
+    <h2 class="d"><span lang="zh-CN">每个字母占多宽</span><span lang="en">How wide each letter sits</span></h2>
+    <div class="prose"><p id="wTxt"></p></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
+      <div class="seg" id="wSet"><button type="button" data-s="lc" aria-pressed="true"><span lang="zh-CN">小写</span><span lang="en">Lowercase</span></button><button type="button" data-s="uc" aria-pressed="false"><span lang="zh-CN">大写</span><span lang="en">Capitals</span></button><button type="button" data-s="fig" aria-pressed="false"><span lang="zh-CN">数字</span><span lang="en">Figures</span></button></div>
+      <div class="seg" id="wSort"><button type="button" data-o="abc" aria-pressed="true"><span lang="zh-CN">按字母</span><span lang="en">A to Z</span></button><button type="button" data-o="w" aria-pressed="false"><span lang="zh-CN">按宽度</span><span lang="en">By width</span></button></div>
+    </div>
+    <div class="wbar" id="wBar"></div>
+  </section>
+
+  <section class="wrap sec" id="use">
+    <p class="kick"><i>06</i><span lang="zh-CN">排版</span><span lang="en">In use</span></p>
+    <h2 class="d"><span lang="zh-CN">从小字到大标题</span><span lang="en">From small text to big headlines</span></h2>
+    <div class="wf" id="wf"></div>
+    <div class="cards">
+      <div class="c1"><b>Hello,<br>Hirono!</b><small>Typeface Design • Fall 2026</small></div>
+      <div class="c2"><h3>Sphinx of black quartz, judge my vow.</h3><p style="margin:0">Pack my box with five dozen liquor jugs. How vexingly quick daft zebras jump! The five boxing wizards jump quickly. Jackdaws love my big sphinx of quartz, and the quick brown fox still jumps over the lazy dog.</p></div>
+      <div class="c3"><b>0123456789</b><span>$12.50 • ¥88 • 99% • No.7 • (2026)</span></div>
+    </div>
+    <p class="note"><span lang="zh-CN">这些都是网页上实时排出来的文字，不是图片。</span><span lang="en">All of this is live text set on the page, not pictures.</span></p>
+    <a class="next" href="../supernova/"><span><small><span lang="zh-CN">下一个作品</span><span lang="en">Next project</span></small><b>SUPERNOVA</b></span><span class="arr" aria-hidden="true">→</span></a>
+  </section>
+</main>
+
+<footer class="end"><div class="wrap"><span>© 2026 Yiran Huang</span><a href="#top"><span lang="zh-CN">回到顶部 ↑</span><span lang="en">Back to top ↑</span></a></div></footer>
+
+<script src="../../works.js?v=20261217d"></script>
+<script src="../../assets/site.js?v=20261217d"></script>
+<script src="hfont-data.js?v=20261217d"></script>
+<script>
+{
+const {lang,esc}=window.YHI18N,t=(zh,en)=>lang()==="en"?en:zh,D=document,F=window.HFONT;
+// glyph record: [name, unicode, advance, bbox, path, on-curve points (flat), handles (flat, 8 per curve), contours]
+const G=F.g,BY={};G.forEach(g=>BY[g[1]]=g);
+const ch=g=>g[1]===32?"␣":String.fromCodePoint(g[1]);
+const hex=u=>"U+"+u.toString(16).toUpperCase().padStart(4,"0");
+
+/* ---------- 01 tester ---------- */
+const tt=D.getElementById("tt");
+const PRE=[
+  {zh:"名字",en:"Name",s:"YiranHironoFont"},
+  {zh:"句子",en:"Pangram",s:"The quick brown fox jumps over the lazy dog."},
+  {zh:"字母表",en:"Alphabet",s:"ABCDEFGHIJKLMNOPQRSTUVWXYZ\nabcdefghijklmnopqrstuvwxyz"},
+  {zh:"数字与符号",en:"Figures & symbols",s:"0123456789 & @ # % $ ¥\n! ? ¡ ¿ ( ) [ ] { } « » ‹ › “ ” ‘ ’ … • ° + − ÷ ± ="},
+  {zh:"段落",en:"Paragraph",s:"Sphinx of black quartz, judge my vow. Pack my box with five dozen liquor jugs. How vexingly quick daft zebras jump! The five boxing wizards jump quickly.",size:30,lead:1.4}
+];
+let boxes=false,plain=tt.textContent;
+function drawPre(){D.getElementById("tPre").innerHTML=PRE.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${esc(t(p.zh,p.en))}</button>`).join("")}
+function setSize(v){tt.style.setProperty("--ts",v+"px");D.getElementById("tS").value=v;D.getElementById("tSo").textContent=v+" px"}
+function setLead(v){tt.style.setProperty("--tl",v);D.getElementById("tL").value=v;D.getElementById("tLo").textContent=(+v).toFixed(2)}
+function setTrack(v){tt.style.setProperty("--tk",v+"em");D.getElementById("tK").value=v;D.getElementById("tKo").textContent=(v>0?"+":"")+Math.round(v*1000)}
+function setText(s){if(boxes)toggleBoxes(false);tt.textContent=s;plain=s}
+function toggleBoxes(on){
+  boxes=on;D.getElementById("tB").setAttribute("aria-pressed",on);D.getElementById("tB").classList.toggle("solid",on);
+  if(on){plain=tt.innerText.replace(/\n$/,"");tt.contentEditable="false";tt.innerHTML=[...plain].map(c=>c==="\n"?"\n":`<span class="bx">${esc(c)}</span>`).join("")}
+  else{tt.contentEditable="true";tt.textContent=plain}
+}
+D.getElementById("tPre").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const p=PRE[+b.dataset.i];setText(p.s);const narrow=matchMedia("(max-width:600px)").matches;setSize(Math.min(narrow?(p.s.length>30?30:44):999,p.size||(p.s.length>30?54:96)));setLead(p.lead||1.12);[...e.currentTarget.children].forEach(x=>x.setAttribute("aria-pressed",x===b))});
+D.getElementById("tS").addEventListener("input",e=>setSize(+e.target.value));
+D.getElementById("tL").addEventListener("input",e=>setLead(+e.target.value));
+D.getElementById("tK").addEventListener("input",e=>setTrack(+e.target.value));
+D.getElementById("tA").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tt.style.setProperty("--ta",b.dataset.a);[...e.currentTarget.children].forEach(x=>x.setAttribute("aria-pressed",x===b))});
+D.getElementById("tC").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tt.dataset.th=b.dataset.c;[...e.currentTarget.children].forEach(x=>x.setAttribute("aria-pressed",x===b))});
+D.getElementById("tB").addEventListener("click",()=>toggleBoxes(!boxes));
+tt.addEventListener("paste",e=>{e.preventDefault();const s=(e.clipboardData||window.clipboardData).getData("text/plain");D.execCommand("insertText",false,s)});
+tt.addEventListener("input",()=>{plain=tt.innerText});
+setSize(matchMedia("(max-width:600px)").matches?44:72);setLead(1.12);setTrack(0);
+
+/* ---------- 02 glyph inspector ---------- */
+const GROUPS=[
+  {zh:"大写",en:"Capitals",f:u=>u>=65&&u<=90},
+  {zh:"小写",en:"Lowercase",f:u=>u>=97&&u<=122},
+  {zh:"数字",en:"Figures",f:u=>u>=48&&u<=57},
+  {zh:"标点和符号",en:"Punctuation & symbols",f:u=>!(u>=65&&u<=90)&&!(u>=97&&u<=122)&&!(u>=48&&u<=57)}
+];
+const ORDER=GROUPS.flatMap(gr=>G.filter(g=>gr.f(g[1])));
+let sel=ORDER.findIndex(g=>g[1]===82);   // start on R
+const show={fill:true,pts:true,lines:true};
+function drawGrid(){
+  D.getElementById("gGrid").innerHTML=GROUPS.map(gr=>`<div class="ggrp"><h3>${esc(t(gr.zh,gr.en))}</h3><div class="gcells" role="listbox" aria-label="${esc(t(gr.zh,gr.en))}">${G.filter(g=>gr.f(g[1])).map(g=>`<button type="button" role="option" data-u="${g[1]}" aria-selected="false" aria-label="${esc(g[0])} ${hex(g[1])}">${g[1]===32?"<small style='font:600 11px var(--text)'>space</small>":esc(ch(g))}</button>`).join("")}</div></div>`).join("");
+  mark();
+}
+function mark(){D.querySelectorAll("#gGrid button").forEach(b=>b.setAttribute("aria-selected",+b.dataset.u===ORDER[sel][1]))}
+function lines(adv,x0,x1){
+  const L=[[F.cap,t("大写高 750","cap 750"),"#e4572e"],[F.asc,t("升部 683","ascender 683"),"#3f6b5a"],[F.xh,t("x 字高 500","x-height 500"),"#3f6b5a"],[0,t("基线 0","baseline 0"),"#2b211b"],[F.desc,t("降部 −250","descender −250"),"#8a7a6a"]];
+  return L.map(([y,l,c])=>`<line x1="${x0}" x2="${x1}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="3" opacity=".55"/><text x="${x0+14}" y="${-y-12}" transform="scale(1,-1)" font-family="Inter,sans-serif" font-size="30" font-weight="600" fill="${c}">${esc(l)}</text>`).join("");
+}
+function drawInsp(){
+  const g=ORDER[sel],[name,u,adv,bb,d,on,hd,nc]=g;
+  const W=1400,cx=adv/2,x0=cx-W/2,x1=cx+W/2;
+  let s=`<svg viewBox="${x0} -960 ${W} 1330" role="img" aria-label="${esc(t("字符 ","Glyph ")+name)}"><g transform="scale(1,-1)">`;
+  if(show.lines)s+=lines(adv,x0,x1)+`<rect x="0" y="${F.desc}" width="${adv}" height="${F.cap-F.desc}" fill="none" stroke="#2b211b" stroke-width="3" stroke-dasharray="14 10" opacity=".45"/>`;
+  if(d)s+=`<path d="${d}" fill="${show.fill?"#2b211b":"none"}" fill-opacity="${show.pts&&show.fill?.82:1}" stroke="${show.fill?"none":"#2b211b"}" stroke-width="4"/>`;
+  if(show.pts&&d){
+    if(show.fill)s+=`<path d="${d}" fill="none" stroke="#f4ead8" stroke-width="3"/>`;
+    let h="";for(let i=0;i<hd.length;i+=8){h+=`M${hd[i]} ${hd[i+1]}L${hd[i+2]} ${hd[i+3]}M${hd[i+4]} ${hd[i+5]}L${hd[i+6]} ${hd[i+7]}`}
+    s+=`<path d="${h}" stroke="#e4572e" stroke-width="3" fill="none"/>`;
+    for(let i=0;i<hd.length;i+=8)s+=`<circle cx="${hd[i+2]}" cy="${hd[i+3]}" r="9" fill="#f4ead8" stroke="#e4572e" stroke-width="4"/><circle cx="${hd[i+4]}" cy="${hd[i+5]}" r="9" fill="#f4ead8" stroke="#e4572e" stroke-width="4"/>`;
+    for(let i=0;i<on.length;i+=2)s+=`<rect x="${on[i]-10}" y="${on[i+1]-10}" width="20" height="20" fill="#f2c14e" stroke="#2b211b" stroke-width="3"/>`;
+  }
+  if(show.lines&&bb){
+    const lsb=bb[0],rsb=adv-bb[2],y=-300;
+    s+=`<g font-family="Inter,sans-serif" font-size="30" font-weight="700" fill="#2b211b">`+
+      (Math.abs(lsb)>2?`<line x1="0" x2="${lsb}" y1="${y}" y2="${y}" stroke="#2b211b" stroke-width="4"/><text x="${lsb/2}" y="${-y+40}" transform="scale(1,-1)" text-anchor="middle">${lsb}</text>`:"")+
+      (Math.abs(rsb)>2?`<line x1="${bb[2]}" x2="${adv}" y1="${y}" y2="${y}" stroke="#2b211b" stroke-width="4"/><text x="${bb[2]+rsb/2}" y="${-y+40}" transform="scale(1,-1)" text-anchor="middle">${rsb}</text>`:"")+`</g>`;
+  }
+  s+=`</g></svg>`;
+  D.getElementById("gSvg").innerHTML=s;
+  D.getElementById("gName").textContent=`${name} · ${hex(u)}`;
+  const offs=hd.length/4;
+  const cells=[[t("字宽","Width"),adv],[t("左留白","Left space"),bb?bb[0]:"—"],[t("右留白","Right space"),bb?adv-bb[2]:"—"],[t("轮廓","Contours"),nc],[t("轮廓点","On-curve"),on.length/2],[t("手柄","Handles"),offs]];
+  D.getElementById("gMeta").innerHTML=cells.map(([k,v])=>`<div><small>${esc(k)}</small><b>${v}</b></div>`).join("");
+  mark();
+}
+D.getElementById("gGrid").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;sel=ORDER.findIndex(g=>g[1]===+b.dataset.u);drawInsp()});
+D.getElementById("gGrid").addEventListener("keydown",e=>{
+  const k={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!k)return;e.preventDefault();
+  sel=(sel+k+ORDER.length)%ORDER.length;drawInsp();const b=D.querySelector(`#gGrid button[data-u="${ORDER[sel][1]}"]`);b&&b.focus();
+});
+D.getElementById("gShow").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;show[b.dataset.k]=!show[b.dataset.k];b.setAttribute("aria-pressed",show[b.dataset.k]);drawInsp()});
+
+/* ---------- 03 metrics ---------- */
+function word(str,x0){ // set a word from the outlines; returns [svg, width]
+  let x=x0,s="";for(const c of str){const g=BY[c.codePointAt(0)];if(!g)continue;if(g[4])s+=`<path transform="translate(${x} 0)" d="${g[4]}"/>`;x+=g[2]}return[s,x-x0];
+}
+const mqN=matchMedia("(max-width:600px)");
+function fitMetrics(){ // trim the right edge to the longest label once its real width is known
+  const sv=D.querySelector("#mFig svg");if(!sv)return;let r=0;
+  sv.querySelectorAll("text").forEach(x=>{try{r=Math.max(r,+x.getAttribute("x")+x.getComputedTextLength())}catch(e){}});
+  if(!r)return;const m=+sv.dataset.m||70,vb=sv.viewBox.baseVal;vb.width=r+m-vb.x;sv.querySelectorAll("line").forEach(l=>l.setAttribute("x2",r+m));
+}
+D.fonts&&D.fonts.ready.then(fitMetrics);
+function drawMetrics(){
+  // phones get a short word so the glyphs and labels stay readable; "Glyph" still touches all five lines
+  const nar=mqN.matches,wd=nar?"Glyph":"Typography",[w,ww]=word(wd,0),pad=60,fs=nar?150:90;
+  // cap-height label sits above its line; ascender and x-height labels sit below theirs (cap and ascender are only 67 units apart)
+  const up=22,dn=-(Math.round(fs*.73)+22);
+  const L=[[F.cap,t("大写高","Cap height"),750,"#e4572e",up],[F.asc,t("升部","Ascender"),683,"#f2c14e",dn],[F.xh,t("x 字高","x-height"),500,"#9fd3b4",dn],[0,t("基线","Baseline"),0,"#f4ead8",up],[F.desc,t("降部","Descender"),-250,"#b9a58f",up]];
+  const top=Math.round(750+up+fs*.73+80);
+  let s=`<svg viewBox="${-pad} ${-top} ${ww+pad+90+fs*8.2} ${top+340}" data-m="${Math.round(Math.max(70,fs*.8))}" role="img" aria-label="${esc(t(wd+" 这个词和它的五条度量线","The word "+wd+" and its five metric lines"))}"><g transform="scale(1,-1)">`;
+  L.forEach(([y,l,v,c,dy])=>{s+=`<line x1="${-pad}" x2="${ww+90+fs*8.2}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="${nar?6:4}"/><text x="${ww+90}" y="${-(y+dy)}" transform="scale(1,-1)" font-family="Inter,sans-serif" font-size="${fs}" font-weight="700" fill="${c}">${esc(l)} <tspan font-weight="500" opacity=".8">${v}</tspan></text>`});
+  s+=`<g fill="#f4ead8" opacity=".95">${w}</g></g></svg>`;
+  D.getElementById("mFig").innerHTML=s;
+  fitMetrics();
+  // strokes measured on H, o and n
+  const M=[
+    {c:"H",ms:[["h",94,232,375,"138"],["v",335,419,391,"84"]],cap:{zh:"H：竖笔 138，横笔 84",en:"H: stem 138, bar 84"}},
+    {c:"o",ms:[["h",20,169,255,"149"],["v",407,511,298,"104"],["v",-10,83,298,"93"]],cap:{zh:"o：两侧 149，顶 104，底 93",en:"o: sides 149, top 104, bottom 93"}},
+    {c:"n",ms:[["h",104,242,250,"138"],["v",403,497,330,"94"]],cap:{zh:"n：竖笔 138，肩部 94",en:"n: stem 138, shoulder 94"}}
+  ];
+  D.getElementById("mStrokes").innerHTML=M.map(m=>{
+    const g=BY[m.c.codePointAt(0)],adv=g[2];
+    const S=Math.max(adv+300,1000),cx=adv/2;
+    let s=`<svg viewBox="${cx-S/2} ${-375-S/2} ${S} ${S}" role="img" aria-label="${esc(t(m.cap.zh,m.cap.en))}"><g transform="scale(1,-1)"><path d="${g[4]}" fill="#2b211b" opacity=".9"/>`;
+    m.ms.forEach(([k,a,b,at,lab])=>{
+      if(k==="h")s+=`<line x1="${a}" x2="${b}" y1="${at}" y2="${at}" stroke="#e4572e" stroke-width="10"/><line x1="${a}" x2="${a}" y1="${at-26}" y2="${at+26}" stroke="#e4572e" stroke-width="6"/><line x1="${b}" x2="${b}" y1="${at-26}" y2="${at+26}" stroke="#e4572e" stroke-width="6"/><text x="${(a+b)/2}" y="${-at-40}" transform="scale(1,-1)" text-anchor="middle" font-family="Inter,sans-serif" font-size="64" font-weight="800" fill="#e4572e" stroke="#f4ead8" stroke-width="12" paint-order="stroke">${lab}</text>`;
+      else s+=`<line x1="${at}" x2="${at}" y1="${a}" y2="${b}" stroke="#e4572e" stroke-width="10"/><line x1="${at-26}" x2="${at+26}" y1="${a}" y2="${a}" stroke="#e4572e" stroke-width="6"/><line x1="${at-26}" x2="${at+26}" y1="${b}" y2="${b}" stroke="#e4572e" stroke-width="6"/><text x="${at+46}" y="${-(a+b)/2+22}" transform="scale(1,-1)" font-family="Inter,sans-serif" font-size="64" font-weight="800" fill="#e4572e" stroke="#f4ead8" stroke-width="12" paint-order="stroke">${lab}</text>`;
+    });
+    return s+`</g></svg>`;
+  }).map((svg,i)=>`<figure>${svg}<figcaption>${esc(t(M[i].cap.zh,M[i].cap.en))}</figcaption></figure>`).join("");
+}
+
+/* ---------- 04 details ---------- */
+const DET=[
+  {c:"a",x:85,y:380,r:105,h:{zh:"球形收笔",en:"Ball terminal"},d:{zh:"a 的顶端收成一个小圆球；c、f、j、r、y 也用同样的球形收笔。",en:"The top of the a finishes in a small ball; c, f, j, r and y end the same way."}},
+  {c:"g",x:536,y:442,r:88,h:{zh:"耳朵",en:"Ear"},d:{zh:"双层的 g，右上角伸出一只小耳朵，末端也是圆的。",en:"A two-storey g with a small ear at the top right, rounded at its end."}},
+  {c:"Q",x:560,y:70,r:270,h:{zh:"尾巴",en:"Tail"},d:{zh:"Q 的尾巴从字怀里面开始，弯一下再甩到右下角。",en:"The Q's tail starts inside the counter, bends once and swings out to the bottom right."}},
+  {c:"W",x:637,y:684,r:135,h:{zh:"中间的尖顶",en:"Middle apex"},d:{zh:"W 中间两笔一直顶到大写高度，三个尖顶上都有衬线。",en:"The middle strokes of the W rise all the way to cap height; all three apexes carry serifs."}},
+  {c:"b",x:93,y:696,r:122,h:{zh:"斜切的衬线",en:"Slanted head serif"},d:{zh:"b 头上的衬线斜着切，比其他升部高出一截（733 对 683）。",en:"The head serif of the b is cut on a slant and rises above the other ascenders (733 against 683)."}},
+  {c:"y",x:88,y:-189,r:112,h:{zh:"弯回来的尾巴",en:"Curling tail"},d:{zh:"y 的尾巴向左弯回来，收成一个圆球。",en:"The tail of the y curls back to the left and ends in a ball."}}
+];
+function drawDet(){
+  D.getElementById("dets").innerHTML=DET.map(o=>{
+    const g=BY[o.c.codePointAt(0)],adv=g[2],S=Math.max(adv,1000)+160,cx=adv/2;
+    return `<figure><div class="gv"><svg viewBox="${cx-S/2} -880 ${S} ${S}" role="img" aria-label="${esc(o.c)}"><g transform="scale(1,-1)"><path d="${g[4]}" fill="#2b211b"/><circle cx="${o.x}" cy="${o.y}" r="${o.r}" fill="none" stroke="#e4572e" stroke-width="14"/></g></svg></div><figcaption><b>${esc(t(o.h.zh,o.h.en))}</b>${esc(t(o.d.zh,o.d.en))}</figcaption></figure>`;
+  }).join("");
+}
+
+/* ---------- 05 widths ---------- */
+const SETS={lc:"abcdefghijklmnopqrstuvwxyz",uc:"ABCDEFGHIJKLMNOPQRSTUVWXYZ",fig:"0123456789"};
+let wset="lc",word2="abc";
+function drawW(){
+  let cs=[...SETS[wset]];if(word2==="w")cs.sort((a,b)=>BY[b.codePointAt(0)][2]-BY[a.codePointAt(0)][2]);
+  D.getElementById("wBar").innerHTML=cs.map(c=>`<span title="${esc(c)} · ${BY[c.codePointAt(0)][2]}">${esc(c)}<small>${BY[c.codePointAt(0)][2]}</small></span>`).join("");
+  D.getElementById("wTxt").textContent=t("每个框就是这个字母在排版时实际占的宽度（包括左右留白）。最窄的小写是 j（270），最宽的是 w（1002）；大写里 I 最窄（314），W 最宽（1253）。数字是按各自形状定宽的：1 只有 378，0 有 601。","Each box is the width a letter really takes when set, side spaces included. The narrowest lowercase is j (270), the widest w (1002); among capitals I is narrowest (314) and W widest (1253). The figures are proportional: 1 is only 378 wide, 0 is 601.");
+}
+D.getElementById("wSet").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;wset=b.dataset.s;[...e.currentTarget.children].forEach(x=>x.setAttribute("aria-pressed",x===b));drawW()});
+D.getElementById("wSort").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;word2=b.dataset.o;[...e.currentTarget.children].forEach(x=>x.setAttribute("aria-pressed",x===b));drawW()});
+
+/* ---------- 06 waterfall ---------- */
+// each size gets the longest line that fits; widths come straight from the font's advances (it has no kerning, so they are exact)
+const WFS=["Sphinx of black quartz, judge my vow — 0123456789","Sphinx of black quartz, judge my vow","Sphinx of black quartz","Black quartz","Quartz"];
+const em=s=>[...s].reduce((a,c)=>a+(BY[c.codePointAt(0)]||[0,0,600])[2],0)/1000;
+function drawWF(){
+  const box=D.getElementById("wf"),room=(box.clientWidth||600)-72;
+  box.innerHTML=[14,18,24,32,48,72,110].map(px=>{const s=WFS.find(x=>em(x)*px<=room);return s?`<div><small>${px} px</small><p style="font-size:${px}px">${esc(s)}</p></div>`:""}).join("");
+}
+let wfT;addEventListener("resize",()=>{clearTimeout(wfT);wfT=setTimeout(drawWF,150)});
+
+function all(){drawPre();drawGrid();drawInsp();drawMetrics();drawDet();drawW();drawWF();setSize(+D.getElementById("tS").value)}
+all();
+D.addEventListener("langchange",all);
+mqN.addEventListener("change",drawMetrics);
+(D.fonts&&D.fonts.ready||Promise.resolve()).then(()=>{if(boxes)toggleBoxes(true)});
+}
+</script>
+</body>
+</html>

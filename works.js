@@ -38,7 +38,8 @@ window.TAGS = {
   research:     { zh: "研究",       en: "Research" },
   book:         { zh: "书籍设计",   en: "Book design" },
   photo:        { zh: "摄影",       en: "Photography" },
-  app:          { zh: "App 设计",   en: "App design" }
+  app:          { zh: "App 设计",   en: "App design" },
+  typeface:     { zh: "字库",       en: "Typeface" }
 };
 
 window.WORKS = [
@@ -83,6 +84,19 @@ window.WORKS = [
       { n: "93", zh: "块碎片", en: "fragments" },
       { n: "13", zh: "种物料", en: "formats" }
     ]
+  },
+  {
+    id: "yiran-hirono-font",
+    year: "2026",
+    title: { zh: "YiranHironoFont", en: "YiranHironoFont" },
+    tags: ["typeface", "type"],
+    blurb: {
+      zh: "这学期在 Typeface Design 课上做的一款字体：很粗、很圆润的衬线体，笔画末端常收成小圆球。109 个字符，可以直接在网页上打字试用。",
+      en: "A typeface made this semester in Typeface Design: a heavy, soft serif whose strokes often end in small balls. 109 characters, ready to type with right on the page."
+    },
+    course: { zh: "Typeface Design · 2026 秋", en: "Typeface Design · Fall 2026" },
+    theme: { bg: "#2b211b", ink: "#f4ead8", a: "#e4572e", b: "#f2c14e" },
+    cover: "images/hirono/cover.jpg"
   },
   {
     id: "two-sides-of-vinyl",
@@ -172,6 +186,8 @@ window.REEL = [
     alt: { zh: "开场：标题悬在全黑会场上空，镜头俯冲到门口，第一位模特从液态汞里走出来", en: "Opening: the title over the dark venue, the camera swoops to the door and the first model steps out of the liquid mercury" } },
   { work: "moma-deconstruction", src: "images/moma/hero-banner.jpg", fit: "contain", bg: "#000",
     alt: { zh: "中庭横幅原稿：JOHN / GALLIANO / FASHION 与 THE ART OF DECONSTRUCTION", en: "Atrium banner artwork: JOHN / GALLIANO / FASHION and THE ART OF DECONSTRUCTION" } },
+  { work: "yiran-hirono-font", src: "images/hirono/reel.jpg", fit: "contain", bg: "#f4ead8", kind: { zh: "字体样张", en: "Type specimen" },
+    alt: { zh: "YiranHironoFont 字体样张：字体名、例句、全部字母和数字", en: "YiranHironoFont specimen: the name, a pangram, the full alphabet and figures" } },
   { work: "two-sides-of-vinyl", video: "images/vinyl/flip.mp4", poster: "images/vinyl/flip.jpg",
     alt: { zh: "唱针落下，A 面开始转动，再翻到金色的 B 面", en: "The needle drops, side A spins, then the record flips to the gold side B" } },
   { work: "r-book", video: "images/rbook/flip.mp4", poster: "images/rbook/flip.jpg", kind: { zh: "网页上翻书的录屏", en: "Page-turning on the site" },
