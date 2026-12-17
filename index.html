@@ -1,64 +1,112 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-lang="zh">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yiran Huang 作品集</title>
-<meta name="description" content="Yiran Huang — 字体、图标与品牌视觉设计作品集">
+<script>try{var l=localStorage.getItem("yh-lang")}catch(e){}document.documentElement.dataset.lang=l||(/^zh/i.test(navigator.language||"")?"zh":"en")</script>
+<title data-en="Yiran Huang — Portfolio">Yiran Huang 作品集</title>
+<meta name="description" content="Yiran Huang — 字体、图标、展览视觉与交互网页设计作品集 / type, icons, exhibition graphics and interactive web">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <style>
-/* home only */
+/* ---------- home only ---------- */
 .intro{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:16px 40px;align-items:end;padding-top:clamp(20px,4vw,48px);padding-bottom:clamp(18px,2.5vw,28px)}
 .intro h1{font-size:clamp(52px,10vw,136px);line-height:.9}
 .intro h1 i{font-style:normal;color:var(--orange)}
-.intro p{margin:0 0 .4em;font-size:clamp(17px,1.6vw,20px);max-width:28em}
+.intro p{margin:0 0 .4em;font-size:clamp(17px,1.6vw,20px);max-width:30em}
 .intro p b{font-weight:600;background:linear-gradient(transparent 62%,var(--lime) 62%)}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tags a{text-decoration:none;border:1.5px solid transparent;transition:transform .3s var(--spring)}
+.tags a:hover{transform:rotate(-4deg) scale(1.06);border-color:var(--inkc)}
+
+/* reel: videos and original artwork first */
 .player{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.stage{position:relative;border-radius:28px;overflow:hidden;background:var(--inkc)}
+.stage{position:relative;border-radius:var(--r-l);overflow:hidden;background:var(--inkc);border:var(--frame)}
 .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:clamp(380px,66vh,700px)}
 .track::-webkit-scrollbar{display:none}
-.slide{flex:0 0 100%;scroll-snap-align:start;position:relative;text-decoration:none;color:var(--inkc)}
-.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide{flex:0 0 100%;scroll-snap-align:start;position:relative;text-decoration:none;color:var(--inkc);background:var(--sbg,#000)}
+.slide img,.slide video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide.contain img{object-fit:contain;padding:clamp(18px,4vw,56px) clamp(18px,4vw,56px) clamp(70px,8vw,110px)}
+.slide .kind{position:absolute;top:48px;left:16px;display:inline-flex;align-items:center;gap:7px;padding:5px 11px 5px 9px;border-radius:999px;background:rgba(23,21,26,.72);color:#fff8f2;font-size:13px;font-weight:600;backdrop-filter:blur(6px)}
+.slide .kind i{width:8px;height:8px;border-radius:50%;background:var(--orange)}
+.slide.v .kind i{background:#ff4f6a;animation:rec 1.4s infinite}
+@keyframes rec{50%{opacity:.25}}
 .slide .cp{position:absolute;left:clamp(14px,2.4vw,28px);bottom:clamp(14px,2.4vw,28px);right:clamp(14px,2.4vw,28px);display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px}
 .slide .t{background:var(--paperc);border-radius:18px;padding:12px 18px;max-width:100%}
-.slide .t b{display:block;font-family:var(--display);font-size:clamp(19px,2.3vw,28px);line-height:1.1;letter-spacing:-.02em}
+.slide .t b{display:block;font-family:var(--display);font-size:clamp(18px,2.2vw,27px);line-height:1.1;letter-spacing:-.02em}
 .slide .t small{font-size:14px;color:#6b6370}
 .slide .go{background:var(--orange);color:var(--inkc);border-radius:999px;padding:10px 18px;font-weight:600;font-size:15px;white-space:nowrap}
 .bars{position:absolute;top:16px;left:16px;right:16px;display:flex;gap:6px;z-index:2}
 .bars button{flex:1;height:22px;border:0;padding:9px 0;background:none;cursor:pointer}
 .bars button i{display:block;height:4px;border-radius:4px;background:rgba(255,248,242,.35);overflow:hidden}
-.bars button i::after{content:"";display:block;height:100%;width:0;background:var(--paperc);border-radius:4px}
-.bars button.done i::after{width:100%}
-.bars button.now i::after{animation:fill var(--dur) linear forwards}
-.paused .bars button.now i::after{animation-play-state:paused}
-@keyframes fill{to{width:100%}}
+.bars button i b{display:block;height:100%;width:0;background:var(--paperc);border-radius:4px}
 .ctl{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px}
 .ctl .cnt{font-variant-numeric:tabular-nums;color:var(--mute);font-weight:600}
 .ctl div{display:flex;gap:8px}
 .rb{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);background:none;color:var(--ink);font-size:18px;cursor:pointer;display:grid;place-items:center}
 .rb:hover{background:var(--ink);color:var(--bg)}
+
+/* work: two big cards in each project's own colours, the rest as rows that show a picture on hover */
 .works{padding-block:clamp(48px,7vw,96px) 8px}
-.works>h2{font-size:clamp(32px,4vw,52px);margin-bottom:24px}
-.wcard{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3.4vw,48px);align-items:center;border-radius:28px;padding:clamp(16px,2.6vw,36px);text-decoration:none;margin-bottom:clamp(16px,2vw,24px)}
-.wcard.flip{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
-.wcard.flip .pic{order:2}
-.wcard .pic{border-radius:18px;overflow:hidden;aspect-ratio:4/3}
-.wcard .pic img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.wcard:hover .pic img{transform:scale(1.03)}
-.wcard h3{font-size:clamp(30px,4vw,52px);margin:10px 0 14px}
-.wcard p{margin:0 0 18px;font-size:17px;max-width:28em}
-.wcard .meta{font-size:14px;opacity:.75;margin:0 0 20px}
-.wcard .go{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:999px;font-weight:600}
-.c-ink{background:var(--inkc);color:var(--paperc)}
-.c-ink .go{background:var(--orange);color:var(--inkc)}
-.c-lime{background:var(--lime);color:var(--inkc)}
-.c-lime .go,.c-orange .go,.c-lilac .go{background:var(--inkc);color:var(--paperc)}
-.c-orange{background:var(--orange);color:var(--inkc)}
-.c-lilac{background:var(--lilac);color:var(--inkc)}
+.wh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 20px;margin-bottom:24px}
+.wh h2{font-size:clamp(32px,4vw,52px)}
+.wh p{margin:6px 0 0;color:var(--mute)}
+.wcard{--bg:#000;--ink:#fff;--a:var(--orange);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3.4vw,48px);align-items:stretch;border-radius:var(--r-l);border:var(--frame);padding:clamp(16px,2.6vw,36px);text-decoration:none;margin-bottom:clamp(16px,2vw,24px);background:var(--bg);color:var(--ink);position:relative;overflow:hidden;isolation:isolate}
+.wcard .tx{display:flex;flex-direction:column;gap:14px;position:relative;z-index:1}
+.wcard .top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;font-weight:600}
+.wcard .no{font-variant-numeric:tabular-nums;opacity:.6;margin-right:4px}
+.wcard .tg{padding:3px 11px;border-radius:999px;border:1px solid color-mix(in srgb,var(--a) 70%,transparent);color:var(--ink)}
+.wcard h3{margin:4px 0 0}
+.wcard .sub{margin:0;font-size:13px;letter-spacing:.22em;text-transform:uppercase;opacity:.75}
+.wcard p.bl{margin:0;font-size:17px;max-width:30em;opacity:.9}
+.wcard .fx{display:flex;flex-wrap:wrap;gap:8px 20px;margin:4px 0 0;padding:14px 0 0;border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+.wcard .fx div{display:grid}
+.wcard .fx b{font-family:var(--display);font-size:clamp(22px,2.4vw,30px);line-height:1;letter-spacing:-.02em;color:var(--a)}
+.wcard .fx span{font-size:13px;opacity:.7}
+.wcard .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px}
+.wcard .go{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:999px;font-weight:600;background:var(--a);color:var(--bg);text-decoration:none;transition:transform .3s var(--spring)}
+.wcard .go.o{background:none;color:var(--ink);border:1.5px solid color-mix(in srgb,var(--ink) 50%,transparent)}
+.wcard .go:hover{transform:translateY(-2px)}
+.wcard .media{position:relative;border-radius:var(--r-m);overflow:hidden;min-height:300px;background:#000}
+.wcard .media img,.wcard .media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.wcard:hover .media img{transform:scale(1.03)}
+/* SUPERNOVA: night black, purple and magenta glow */
+.w-supernova{background:radial-gradient(70% 90% at 78% 40%,rgba(200,90,255,.28),transparent 70%),radial-gradient(45% 60% at 92% 85%,rgba(255,79,216,.22),transparent 70%),var(--bg)}
+.w-supernova h3{font-family:"Unbounded",var(--display);font-weight:900;font-size:clamp(40px,6.2vw,84px);letter-spacing:-.03em;line-height:.92;text-shadow:0 0 28px rgba(200,90,255,.75),0 0 2px #fff}
+.w-supernova .vid{position:absolute;inset:0;border-radius:0}
+.w-supernova .vid video{height:100%;object-fit:cover}
+/* MoMA: black, white and the grey hairlines of the posters */
+.w-moma-deconstruction::before,.w-moma-deconstruction::after{content:"";position:absolute;left:clamp(16px,2.6vw,36px);right:clamp(16px,2.6vw,36px);height:1px;background:#9a9a9a;opacity:.55;z-index:0}
+.w-moma-deconstruction::before{top:12px}.w-moma-deconstruction::after{bottom:12px}
+.w-moma-deconstruction h3 svg{width:100%;height:auto;overflow:visible}
+.w-moma-deconstruction h3 path{transition:transform .6s var(--spring)}
+.w-moma-deconstruction:hover h3 path{transform:translate(var(--dx,0),var(--dy,0))}
+.w-moma-deconstruction .media{background:#1a191d}
+.w-moma-deconstruction .media img{object-fit:contain}
+
+.more{margin:clamp(36px,5vw,64px) 0 14px;display:flex;align-items:baseline;gap:12px;font-size:20px;font-family:var(--display);font-weight:700;letter-spacing:-.01em}
+.more small{font:600 14px var(--text);color:var(--mute)}
+.rows{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.row{--bg:#000;--ink-h:#fff;--a:var(--orange);position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:18px;align-items:center;padding:clamp(16px,2.2vw,26px) clamp(16px,2.6vw,36px);border-radius:var(--r-l);border:var(--frame);text-decoration:none;color:var(--ink);background:linear-gradient(var(--bg),var(--bg)) no-repeat left/0% 100%;transition:background-size .55s var(--ease),color .3s}
+.rows li{position:relative}
+.row .no{font-variant-numeric:tabular-nums;font-weight:600;color:var(--mute);transition:color .3s}
+.row .dots{display:inline-flex;gap:4px;margin-right:4px;vertical-align:2px}
+.row .dots i{width:12px;height:12px;border-radius:50%;border:1px solid color-mix(in srgb,currentColor 30%,transparent)}
+.row h3{margin:0;font-size:clamp(24px,3.2vw,40px)}
+.row .meta{margin:4px 0 0;font-size:14px;color:var(--mute);transition:color .3s}
+.row .tgs{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;max-width:300px}
+.row .tgs span{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--line);transition:border-color .3s}
+.row .arr{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:1.5px solid currentColor;font-size:20px;transition:background .3s,color .3s,transform .4s var(--spring)}
+.row .pv{position:absolute;right:clamp(90px,26%,360px);top:50%;width:min(340px,30vw);aspect-ratio:4/3;border-radius:var(--r-m);overflow:hidden;pointer-events:none;z-index:3;opacity:0;transform:translate(var(--mx,0px),calc(-50% + var(--my,0px))) rotate(-5deg) scale(.6);transition:opacity .3s,transform .5s var(--spring);box-shadow:0 24px 60px rgba(0,0,0,.35);border:1.5px solid var(--inkc)}
+.row .pv img,.row .pv video{width:100%;height:100%;object-fit:cover}
+.row:hover,.row:focus-visible{background-size:100% 100%;color:var(--ink-h)}
+.row:hover .no,.row:hover .meta,.row:focus-visible .no,.row:focus-visible .meta{color:color-mix(in srgb,var(--ink-h) 75%,transparent)}
+.row:hover .tgs span,.row:focus-visible .tgs span{border-color:color-mix(in srgb,var(--ink-h) 40%,transparent)}
+.row:hover .arr,.row:focus-visible .arr{background:var(--a);color:var(--bg);border-color:var(--a);transform:rotate(-45deg)}
+.row:hover .pv,.row:focus-visible .pv{opacity:1;transform:translate(var(--mx,0px),calc(-50% + var(--my,0px))) rotate(-3deg) scale(1)}
+
 #about{padding-block:clamp(56px,8vw,120px)}
 .ab{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px)}
 .ab h2{font-size:clamp(32px,4vw,52px);margin-bottom:24px}
@@ -67,66 +115,81 @@
 .ab p{margin:0 0 14px;max-width:34em;color:var(--mute);font-size:17px}
 .side h3{font-size:15px;margin:0 0 12px}
 .side ul{list-style:none;margin:0 0 28px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.side li{padding:8px 14px;border-radius:12px;background:var(--soft);font-size:15px;font-weight:500}
-.side li:nth-child(3n+1){background:var(--orange);color:var(--inkc)}
-.side li:nth-child(4n+2){background:var(--lilac);color:var(--inkc)}
-@media(max-width:900px){.wcard,.wcard.flip{grid-template-columns:minmax(0,1fr)}.wcard.flip .pic{order:0}.ab{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:720px){.intro{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.track{height:auto;aspect-ratio:4/5}.stage,.wcard{border-radius:20px}.slide .go{display:none}}
-@media(prefers-reduced-motion:reduce){.wcard .pic img{transition:none}}
+.side li a{display:block;padding:8px 14px;border-radius:12px;background:var(--soft);font-size:15px;font-weight:500;text-decoration:none}
+.side li:nth-child(3n+1) a{background:var(--orange);color:var(--inkc)}
+.side li:nth-child(4n+2) a{background:var(--lilac);color:var(--inkc)}
+.side li a:hover{background:var(--ink);color:var(--bg)}
+@media(max-width:900px){.wcard{grid-template-columns:minmax(0,1fr)}.wcard .media{min-height:0;aspect-ratio:4/3}.ab{grid-template-columns:minmax(0,1fr)}.row .tgs{display:none}}
+@media(max-width:720px){.intro{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) auto}.row .no{display:none}}
+@media(hover:none){.row .pv{display:none}}
+@media(max-width:600px){.track{height:auto;aspect-ratio:4/5}.slide .go{display:none}.slide .kind{top:44px}}
+@media(prefers-reduced-motion:reduce){.wcard .media img,.row,.row .pv,.row .arr,.w-moma-deconstruction h3 path{transition:none}.slide.v .kind i{animation:none}}
 </style>
 </head>
-<body>
-<header class="top">
-  <nav class="wrap main" aria-label="主导航">
-    <a class="logo" href="#top"><span class="blob" aria-hidden="true"></span>Yiran</a>
-    <a class="nl" href="#work" data-s="work">Work</a>
-    <a class="nl" href="#about" data-s="about">About</a>
-    <a class="hi" href="#contact">Say hi</a>
-  </nav>
-</header>
+<body data-page="home">
+<header class="top"></header>
 
 <main id="top">
-  <section class="wrap intro" aria-label="简介">
+  <section class="wrap intro" aria-label="简介" data-label-en="Introduction">
     <h1 class="d">Yiran<br>Huang<i>.</i></h1>
     <div>
-      <p>做<b>字体、图标和品牌视觉</b>的设计师。喜欢干净的结构，也喜欢一点出其不意。</p>
-      <div class="tags"><span class="pill" style="background:var(--orange)">字体设计</span><span class="pill" style="background:var(--lilac)">图标</span><span class="pill" style="background:var(--lime)">品牌视觉</span></div>
+      <p><span lang="zh-CN">做<b>字体、图标、展览视觉和交互网页</b>的设计师。喜欢干净的结构，也喜欢一点出其不意。</span><span lang="en">A designer of <b>type, icons, exhibition graphics and interactive web</b>. I like clean structure, with a little surprise.</span></p>
+      <div class="tags">
+        <a class="pill" style="background:var(--orange)" href="#work" data-tag="type"><span lang="zh-CN">字体设计</span><span lang="en">Type design</span></a>
+        <a class="pill" style="background:var(--lilac)" href="#work" data-tag="web"><span lang="zh-CN">交互网页</span><span lang="en">Interactive web</span></a>
+        <a class="pill" style="background:var(--lime)" href="#work" data-tag="icon"><span lang="zh-CN">图标</span><span lang="en">Icons</span></a>
+        <a class="pill" style="background:var(--paperc);border-color:var(--inkc)" href="#work" data-tag="exhibition"><span lang="zh-CN">展览视觉</span><span lang="en">Exhibitions</span></a>
+      </div>
     </div>
   </section>
 
-  <section id="work" aria-label="作品">
+  <section id="work" aria-label="作品" data-label-en="Work">
     <div class="player">
       <div class="stage" id="stage">
-        <div class="bars" id="bars" role="tablist" aria-label="选择图片"></div>
-        <div class="track" id="track" tabindex="0" aria-roledescription="轮播" aria-label="作品轮播"></div>
+        <div class="bars" id="bars" role="tablist" aria-label="选择片段" data-label-en="Choose a clip"></div>
+        <div class="track" id="track" tabindex="0" aria-roledescription="carousel" aria-label="作品轮播" data-label-en="Work reel"></div>
       </div>
       <div class="ctl">
         <span class="cnt" id="cnt" aria-live="polite"></span>
         <div>
-          <button class="rb" id="prev" type="button" aria-label="上一张">←</button>
-          <button class="rb" id="play" type="button" aria-label="暂停">❚❚</button>
-          <button class="rb" id="next" type="button" aria-label="下一张">→</button>
+          <button class="rb" id="prev" type="button" aria-label="上一个" data-label-en="Previous">←</button>
+          <button class="rb" id="play" type="button">❚❚</button>
+          <button class="rb" id="next" type="button" aria-label="下一个" data-label-en="Next">→</button>
         </div>
       </div>
     </div>
 
     <div class="wrap works">
-      <h2 class="d">Work</h2>
-      <div id="cards"></div>
+      <div class="wh">
+        <div>
+          <h2 class="d">Work</h2>
+          <p id="wcount"></p>
+        </div>
+        <button class="btn" type="button" id="openSearch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span lang="zh-CN">按标签搜索作品</span><span lang="en">Search work by tag</span></button>
+      </div>
+      <div id="feat"></div>
+      <h3 class="more"><span lang="zh-CN">更多作品</span><span lang="en">More work</span> <small><span lang="zh-CN">悬停看图</span><span lang="en">hover for a preview</span></small></h3>
+      <ul class="rows" id="rows"></ul>
     </div>
   </section>
 
   <section id="about" class="wrap ab" aria-labelledby="about-h">
     <div>
       <h2 id="about-h" class="d">About</h2>
-      <p class="big">我相信好设计先把事情<em>说清楚</em>，再让人<em>记住</em>。</p>
-      <p>我是 Yiran Huang。我最着迷的是字母本身：它的笔画怎么切开、怎么拼回去，同一套规则能不能长成一个图标、一张海报、一整个展览。</p>
-      <p>这里会持续更新我的新作品，每个作品都有单独的一页，记录它是怎么一步步搭起来的。</p>
+      <p class="big"><span lang="zh-CN">我相信好设计先把事情<em>说清楚</em>，再让人<em>记住</em>。</span><span lang="en">Good design makes things <em>clear</em> first, then makes them <em>unforgettable</em>.</span></p>
+      <p><span lang="zh-CN">我是 Yiran Huang。我最着迷的是规则怎么长成作品：一个笔画怎么切开、怎么拼回去，一组天文数据怎么变成一个角色、一场秀。</span><span lang="en">I'm Yiran Huang. What fascinates me is how a rule grows into a piece of work: how a stroke is cut and put back together, how a set of astronomical data becomes a character and a whole show.</span></p>
+      <p><span lang="zh-CN">这里会持续更新我的新作品，每个作品都有单独的一页，记录它是怎么一步步搭起来的。</span><span lang="en">New work keeps arriving here. Every project has its own page that shows, step by step, how it was built.</span></p>
     </div>
     <div class="side">
-      <h3>我做的事</h3>
-      <ul><li>字体设计</li><li>图标系统</li><li>展览视觉</li><li>品牌视觉识别</li><li>版式设计</li></ul>
+      <h3><span lang="zh-CN">我做的事</span><span lang="en">What I do</span></h3>
+      <ul>
+        <li><a href="#work" data-tag="type"><span lang="zh-CN">字体设计</span><span lang="en">Type design</span></a></li>
+        <li><a href="#work" data-tag="icon"><span lang="zh-CN">图标系统</span><span lang="en">Icon systems</span></a></li>
+        <li><a href="#work" data-tag="exhibition"><span lang="zh-CN">展览视觉</span><span lang="en">Exhibition graphics</span></a></li>
+        <li><a href="#work" data-tag="web"><span lang="zh-CN">交互网页</span><span lang="en">Interactive web</span></a></li>
+        <li><a href="#work" data-tag="3d"><span lang="zh-CN">3D 与动效</span><span lang="en">3D & motion</span></a></li>
+        <li><a href="#work" data-tag="dataviz"><span lang="zh-CN">数据可视化</span><span lang="en">Data visualisation</span></a></li>
+      </ul>
     </div>
   </section>
 
@@ -143,55 +206,141 @@
   </section>
 </main>
 
-<footer class="end"><div class="wrap"><span>© 2026 Yiran Huang</span><a href="#top">回到顶部 ↑</a></div></footer>
+<footer class="end"><div class="wrap"><span>© 2026 Yiran Huang</span><a href="#top"><span lang="zh-CN">回到顶部 ↑</span><span lang="en">Back to top ↑</span></a></div></footer>
 
 <script src="works.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/glyphs.js"></script>
 <script>
 {
-const W=window.WORKS||[];
-const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const {L,esc,lang}=window.YHI18N;
+const W=window.WORKS||[],T=window.TAGS||{},R=window.REEL||[];
+const byId=Object.fromEntries(W.map(w=>[w.id,w]));
 const url=w=>`work/${encodeURIComponent(w.id)}/`;
-
-/* 播放器：所有作品的图片依次轮播 */
-const S=W.flatMap(w=>(w.slides||[]).map(s=>({...s,w})));
-const track=document.getElementById("track"),bars=document.getElementById("bars"),stage=document.getElementById("stage"),cnt=document.getElementById("cnt"),playB=document.getElementById("play");
-const DUR=4500;stage.style.setProperty("--dur",DUR+"ms");
-track.innerHTML=S.map((s,i)=>`<a class="slide" href="${url(s.w)}" aria-label="${esc(s.w.title)}：${esc(s.alt)}"><img src="${esc(s.src)}" alt="${esc(s.alt)}" ${i?'loading="lazy"':''}><div class="cp"><div class="t"><b>${esc(s.w.title)}</b><small>${esc((s.w.tags||[]).join(" · "))} · ${esc(s.w.year)}</small></div><span class="go">看设计过程 →</span></div></a>`).join("");
-bars.innerHTML=S.map(s=>`<button type="button" role="tab" aria-label="${esc(s.alt)}"><i></i></button>`).join("");
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
-let cur=0,timer=null,playing=!RM,hover=false;
-function mark(){
-  [...bars.children].forEach((b,i)=>{b.className=i<cur?"done":"";b.setAttribute("aria-selected",i===cur)});
-  const b=bars.children[cur];if(b){void b.offsetWidth;b.className="now"}
-  cnt.textContent=S[cur]?`${cur+1} / ${S.length}  ${S[cur].w.title}`:"";
+const t=(zh,en)=>lang()==="en"?en:zh;
+
+/* ---------- reel ---------- */
+const track=document.getElementById("track"),bars=document.getElementById("bars"),stage=document.getElementById("stage"),cnt=document.getElementById("cnt"),playB=document.getElementById("play");
+const IMG_MS=5200;
+const S=R.filter(s=>byId[s.work]);
+track.innerHTML=S.map((s,i)=>{
+  const w=byId[s.work],v=!!s.video;
+  const media=v?`<video muted playsinline preload="${i?"none":"auto"}" poster="${esc(s.poster)}" data-src="${esc(s.video)}"></video>`
+    :`<img src="${esc(s.src)}" alt="" ${i?'loading="lazy"':""}>`;
+  return `<a class="slide${v?" v":""}${s.fit==="contain"?" contain":""}" style="--sbg:${esc(s.bg||"#000")}" href="${url(w)}">${media}
+  <span class="kind"><i></i><span class="kl"></span></span>
+  <div class="cp"><div class="t"><b class="st"></b><small class="sm"></small></div><span class="go sg"></span></div></a>`;
+}).join("");
+bars.innerHTML=S.map(()=>`<button type="button" role="tab"><i><b></b></i></button>`).join("");
+const slides=[...track.children],fills=[...bars.querySelectorAll("b")];
+function labels(){
+  slides.forEach((el,i)=>{
+    const s=S[i],w=byId[s.work];
+    el.setAttribute("aria-label",`${L(w.title)}: ${L(s.alt)}`);
+    el.querySelector(".kl").textContent=s.video?t("实时渲染录屏","Real-time capture"):t("原稿","Original artwork");
+    el.querySelector(".st").textContent=L(w.title);
+    el.querySelector(".sm").textContent=`${L(s.alt)}`;
+    el.querySelector(".sg").textContent=t("看设计过程 →","See the process →");
+    bars.children[i].setAttribute("aria-label",L(s.alt));
+  });
+  playB.setAttribute("aria-label",playing?t("暂停","Pause"):t("播放","Play"));
+  cnt.textContent=S[cur]?`${cur+1} / ${S.length}  ${L(byId[S[cur].work].title)}`:"";
 }
-function go(i){if(!S.length)return;cur=(i+S.length)%S.length;track.scrollTo({left:cur*track.clientWidth,behavior:RM?"auto":"smooth"});mark();sched()}
-function sched(){clearTimeout(timer);const run=playing&&!hover&&!document.hidden;stage.classList.toggle("paused",!run);if(run)timer=setTimeout(()=>go(cur+1),DUR)}
-function setPlay(p){playing=p;playB.textContent=p?"❚❚":"▶";playB.setAttribute("aria-label",p?"暂停":"播放");mark();sched()}
+let cur=0,playing=!RM,hover=false,t0=0,acc=0,raf=0;
+const vidOf=i=>slides[i]&&slides[i].querySelector("video");
+function run(){return playing&&!document.hidden}
+function tick(now){
+  raf=requestAnimationFrame(tick);
+  const v=vidOf(cur);let p;
+  if(v){p=v.duration?v.currentTime/v.duration:0;if(v.ended&&!hover&&run())return go(cur+1)}
+  else{if(run()&&!hover){acc+=now-t0}t0=now;p=acc/IMG_MS;if(p>=1)return go(cur+1)}
+  t0=now;
+  fills.forEach((f,i)=>f.style.width=(i<cur?100:i===cur?Math.min(100,p*100):0)+"%");
+}
+function activate(){
+  slides.forEach((el,i)=>{const v=el.querySelector("video");if(!v)return;
+    if(i===cur){if(!v.src)v.src=v.dataset.src;v.currentTime=0;if(run())v.play().catch(()=>{});else v.pause()}
+    else if(!v.paused)v.pause();
+  });
+  /* warm up the next video */
+  const nv=vidOf((cur+1)%S.length);if(nv&&!nv.src){nv.preload="auto";nv.src=nv.dataset.src}
+  bars.querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-selected",i===cur));
+  labels();
+}
+function go(i,smooth=true){if(!S.length)return;cur=(i+S.length)%S.length;acc=0;track.scrollTo({left:cur*track.clientWidth,behavior:RM||!smooth?"auto":"smooth"});activate()}
+function setPlay(p){playing=p;playB.textContent=p?"❚❚":"▶";const v=vidOf(cur);if(v){if(p){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}labels()}
 document.getElementById("prev").addEventListener("click",()=>go(cur-1));
 document.getElementById("next").addEventListener("click",()=>go(cur+1));
 playB.addEventListener("click",()=>setPlay(!playing));
 bars.addEventListener("click",e=>{const b=e.target.closest("button");if(b)go([...bars.children].indexOf(b))});
 track.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();go(cur+1)}if(e.key==="ArrowLeft"){e.preventDefault();go(cur-1)}});
-stage.addEventListener("mouseenter",()=>{hover=true;sched()});
-stage.addEventListener("mouseleave",()=>{hover=false;sched()});
-document.addEventListener("visibilitychange",sched);
-let st;track.addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(()=>{const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==cur){cur=i;mark();sched()}},120)},{passive:true});
-const trackRO=new ResizeObserver(()=>track.scrollTo({left:cur*track.clientWidth}));trackRO.observe(track);
-setPlay(playing);
+stage.addEventListener("mouseenter",()=>hover=true);
+stage.addEventListener("mouseleave",()=>hover=false);
+document.addEventListener("visibilitychange",()=>{const v=vidOf(cur);if(v){document.hidden?v.pause():(playing&&v.play().catch(()=>{}))}});
+let st;track.addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(()=>{const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==cur){cur=i;acc=0;activate()}},120)},{passive:true});
+new ResizeObserver(()=>track.scrollTo({left:cur*track.clientWidth})).observe(track);
+activate();setPlay(playing);t0=performance.now();raf=requestAnimationFrame(tick);
 
-/* 作品卡片：点进去是单独的过程页 */
-document.getElementById("cards").innerHTML=W.map((w,i)=>`<a class="wcard c-${esc(w.color||"orange")}${i%2?" flip":""}" href="${url(w)}">
-  <div class="pic"><img src="${esc(w.cover)}" alt="${esc(w.title)}" loading="lazy"></div>
-  <div>
-    <div>${(w.tags||[]).map(t=>`<span class="pill" style="background:var(--paperc)">${esc(t)}</span>`).join(" ")}</div>
-    <h3 class="d">${esc(w.title)}</h3>
-    <p>${esc(w.blurb)}</p>
-    <p class="meta">${esc(w.course)} · ${esc(w.year)}</p>
-    <span class="go">看设计过程 →</span>
+/* ---------- work: featured cards + rows ---------- */
+const feat=W.filter(w=>w.featured),rest=W.filter(w=>!w.featured);
+const theme=(w,card)=>{const th=w.theme||{};return `--bg:${th.bg||"#17151a"};${card?`--ink:${th.ink||"#fff8f2"};`:""}--ink-h:${th.ink||"#fff8f2"};--a:${th.a||"#ff5b14"};--b:${th.b||th.a||"#ff5b14"}`};
+const tagsHTML=(w,n)=>(w.tags||[]).slice(0,n).map(k=>`<span class="tg">${esc(L(T[k])||k)}</span>`).join("");
+function titleOf(w,i){
+  if(w.id==="moma-deconstruction"&&window.YH){
+    const a=YH.layout("THE ART OF").w,b=YH.layout("DECONSTRUCTION").w;
+    const svg=YH.type("THE ART OF",{cls:"yh"}).replace('<svg ',`<svg style="width:${(a/b*100).toFixed(2)}%;margin-bottom:.9%" `)+YH.type("DECONSTRUCTION",{cls:"yh"});
+    return `<h3 aria-label="${esc(L(w.title))}">${svg}</h3>`;
+  }
+  if(w.id==="supernova")return `<h3>${esc(w.short)}</h3><p class="sub">${t("毁灭之美","The Beauty of Destruction")}</p>`;
+  return `<h3 class="d">${esc(L(w.title))}</h3>`;
+}
+function media(w){
+  if(w.id==="supernova")return `<div class="media"><div class="vid"><video muted playsinline loop preload="none" poster="images/supernova/explosion.jpg" data-src="${esc(w.clip)}"></video></div></div>`;
+  if(w.id==="moma-deconstruction")return `<div class="media"><img src="images/moma/card-moma.jpg" alt="" loading="lazy"></div>`;
+  return `<div class="media"><img src="${esc(w.cover)}" alt="" loading="lazy"></div>`;
+}
+function renderWork(){
+  document.getElementById("wcount").textContent=t(`${W.length} 个作品 · 持续更新`,`${W.length} projects · always growing`);
+  document.getElementById("feat").innerHTML=feat.map((w,i)=>`<article class="wcard w-${esc(w.id)}" style="${theme(w,true)}">
+  <div class="tx">
+    <div class="top"><span class="no">0${i+1}</span>${tagsHTML(w,4)}<span class="no" style="margin-left:auto">${esc(w.year)}</span></div>
+    ${titleOf(w,i)}
+    <p class="bl">${esc(L(w.blurb))}</p>
+    ${w.facts?`<div class="fx">${w.facts.map(f=>`<div><b>${esc(f.n)}</b><span>${esc(t(f.zh,f.en))}</span></div>`).join("")}</div>`:""}
+    <div class="acts"><a class="go" href="${url(w)}">${t("看设计过程","See the process")} →</a>${w.link?`<a class="go o" href="${esc(w.link)}">${t("在线体验","Try it live")} ↗</a>`:""}</div>
   </div>
-</a>`).join("");
+  ${media(w)}
+</article>`).join("");
+  document.getElementById("rows").innerHTML=rest.map((w,i)=>`<li><a class="row" href="${url(w)}" style="${theme(w)}">
+  <span class="no">0${feat.length+i+1}</span>
+  <span><h3 class="d">${esc(L(w.title))}</h3><p class="meta"><span class="dots" aria-hidden="true"><i style="background:${esc(w.theme.bg)}"></i><i style="background:${esc(w.theme.a)}"></i></span>${esc(L(w.course))} · ${esc(w.year)}</p></span>
+  <span class="tgs">${(w.tags||[]).slice(0,3).map(k=>`<span>${esc(L(T[k])||k)}</span>`).join("")}</span>
+  <span class="arr" aria-hidden="true">→</span>
+  <span class="pv" aria-hidden="true"><img src="${esc(w.cover)}" alt="" loading="lazy"></span>
+</a></li>`).join("");
+  /* the deconstructed title comes apart a little on hover: each fragment moves away from its letter's centre */
+  document.querySelectorAll(".w-moma-deconstruction h3 svg").forEach(svg=>{
+    svg.querySelectorAll("g").forEach(g=>{
+      const ps=[...g.querySelectorAll("path")];let bb;try{bb=ps.map(p=>p.getBBox())}catch(e){return}
+      const x0=Math.min(...bb.map(b=>b.x)),x1=Math.max(...bb.map(b=>b.x+b.width)),y0=Math.min(...bb.map(b=>b.y)),y1=Math.max(...bb.map(b=>b.y+b.height));
+      ps.forEach((p,i)=>{const b=bb[i],dx=b.x+b.width/2-(x0+x1)/2,dy=b.y+b.height/2-(y0+y1)/2,l=Math.hypot(dx,dy)||1;p.style.setProperty("--dx",(dx/l*7).toFixed(1)+"px");p.style.setProperty("--dy",(dy/l*7).toFixed(1)+"px")});
+    });
+  });
+  /* the preview picture leans towards the pointer */
+  document.querySelectorAll(".row").forEach(r=>{
+    r.addEventListener("pointermove",e=>{const b=r.getBoundingClientRect();r.style.setProperty("--mx",((e.clientX-b.left)/b.width-.5)*60+"px");r.style.setProperty("--my",((e.clientY-b.top)/b.height-.5)*40+"px")});
+    r.addEventListener("pointerleave",()=>{r.style.removeProperty("--mx");r.style.removeProperty("--my")});
+  });
+  /* SUPERNOVA card clip: play while visible */
+  const v=document.querySelector(".w-supernova video");
+  if(v&&"IntersectionObserver" in window){
+    new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){if(!v.src)v.src=v.dataset.src;if(!RM)v.play().catch(()=>{})}else v.pause()}),{threshold:.3}).observe(v);
+  }
+}
+renderWork();
+document.getElementById("openSearch").addEventListener("click",()=>window.YHSearch.open(""));
+document.addEventListener("langchange",()=>{labels();renderWork()});
 }
 </script>
 </body>
