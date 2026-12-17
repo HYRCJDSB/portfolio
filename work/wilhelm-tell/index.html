@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var l=localStorage.getItem("yh-lang")}catch(e){}document.documentElement.dataset.lang=l||(/^zh/i.test(navigator.language||"")?"zh":"en")</script>
+<title data-en="Wilhelm Tell — Yiran Huang">Wilhelm Tell — Yiran Huang</title>
+<meta name="description" content="一个苹果，六张海报：草图、摄影、黑白与彩色 / One apple, six posters: sketches, photography, black-and-white and colour">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css?v=20261217b">
+<style>
+:root{--tr:#e8202a;--tk:#1c1c1e;--tm:#a8dcd9}
+.cover.wall{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1.3vw,16px);padding:clamp(14px,2.4vw,30px);background:var(--tk)}
+.cover.wall .shot{border-radius:4px}
+.cover.wall img{aspect-ratio:2/3;object-fit:cover}
+.cover.wall .lab{font:600 12px var(--text);letter-spacing:.06em;text-transform:uppercase;color:#a9a7ad;margin:-4px 0 0}
+.cover.wall .lab.b{grid-area:1/1/2/4}.cover.wall .lab.c{grid-area:1/4/2/7}
+.info{font-family:var(--display);font-weight:500;font-size:clamp(17px,2vw,24px);line-height:1.35;letter-spacing:.01em;padding:18px 20px;border-radius:var(--r-m);background:var(--tk);color:#f2efe9;margin:18px 0 0;max-width:30em}
+.info small{display:block;font:600 12px var(--text);letter-spacing:.06em;color:#a9a7ad;margin-bottom:6px;text-transform:uppercase}
+/* sketch → poster */
+.skp{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(16px,2.4vw,32px);margin-top:22px;align-items:start}
+.sktabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sktabs button{padding:0;border:2px solid transparent;border-radius:12px;overflow:hidden;background:#fff;cursor:pointer;position:relative}
+.sktabs button img{width:100%;aspect-ratio:600/738;object-fit:cover}
+.sktabs button b{position:absolute;left:6px;top:6px;min-width:24px;height:24px;border-radius:999px;background:var(--ink);color:var(--bg);font:700 12px var(--text);display:grid;place-items:center}
+.sktabs button[aria-selected=true]{border-color:var(--orange)}
+.sktabs button[aria-selected=true] b{background:var(--orange);color:var(--inkc)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(10px,1.6vw,20px);align-items:center}
+.pair figure{margin:0}
+.pair .sk{background:#fff;border-radius:var(--r-m);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.pair .sk img{aspect-ratio:600/738;object-fit:cover}
+.pair .po img{aspect-ratio:2/3;object-fit:cover;border-radius:6px;box-shadow:0 14px 36px rgba(23,21,26,.25)}
+.pair .ar{font-size:28px;color:var(--orange);font-weight:700}
+.pair figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.notes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:16px}
+.notes div{background:var(--soft);border-radius:var(--r-m);padding:14px 16px}
+.notes b{display:block;font-size:13px;letter-spacing:.04em;color:var(--orange);margin-bottom:4px}
+.notes p{margin:0;font-size:15px}
+/* photos */
+.ph{columns:3 220px;column-gap:clamp(10px,1.4vw,18px)}
+.ph figure{break-inside:avoid;margin:0 0 clamp(10px,1.4vw,18px)}
+.ph figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+/* compare */
+.cmpw{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,3vw,44px);align-items:start;margin-top:22px}
+.cmp{position:relative;aspect-ratio:2/3;max-height:82vh;border-radius:var(--r-m);overflow:hidden;background:#111;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;margin-inline:auto;width:100%}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cmp .raw{clip-path:inset(0 calc(100% - var(--v,50%)) 0 0)}
+.cmp .hd{position:absolute;top:0;bottom:0;left:var(--v,50%);width:0;pointer-events:none}
+.cmp .hd::before{content:"";position:absolute;top:0;bottom:0;left:-1.5px;width:3px;background:#fff;box-shadow:0 0 10px rgba(0,0,0,.4)}
+.cmp .hd::after{content:"⟷";position:absolute;top:50%;left:-22px;width:44px;height:44px;margin-top:-22px;border-radius:50%;background:#fff;color:#17151a;display:grid;place-items:center;font-size:20px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.cmp .tg{position:absolute;top:12px;font:700 12px var(--text);letter-spacing:.05em;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;pointer-events:none}
+.cmp .tg.l{left:12px}.cmp .tg.r{right:12px}
+.ctabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.ctabs button{width:54px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;background:none}
+.ctabs button img{aspect-ratio:2/3;object-fit:cover}
+.ctabs button[aria-selected=true]{border-color:var(--orange)}
+/* posters */
+.pst{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,3vw,44px);align-items:center;padding-block:clamp(24px,3vw,40px);border-top:1px solid var(--line)}
+.pst:first-of-type{border-top:0}
+.pst.rev{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.pst.rev>figure{order:2}
+.pst figure{margin:0;max-width:460px;width:100%;justify-self:center}
+.pst img{aspect-ratio:2/3;object-fit:cover;border-radius:6px;box-shadow:0 18px 44px rgba(23,21,26,.28)}
+.pst h3{font-size:clamp(22px,2.4vw,30px);margin:0 0 10px}
+.pst p{margin:0 0 12px;font-size:16px;max-width:34em}
+.ver{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;max-width:420px;margin-top:14px}
+.ver figure{margin:0}
+.ver img{aspect-ratio:2/3;object-fit:cover;border-radius:6px}
+.ver figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+@media(max-width:900px){.skp,.cmpw,.pst,.pst.rev{grid-template-columns:minmax(0,1fr)}.pst.rev>figure{order:0}.sktabs{grid-template-columns:repeat(6,minmax(0,1fr))}.cmp{max-width:520px}}
+@media(max-width:700px){.cover.wall{grid-template-columns:repeat(3,minmax(0,1fr))}.cover.wall .lab.b,.cover.wall .lab.c{grid-area:auto;grid-column:1/-1}}
+@media(max-width:600px){.sktabs{grid-template-columns:repeat(3,minmax(0,1fr))}.notes{grid-template-columns:minmax(0,1fr)}.pair .ar{font-size:20px}}
+</style>
+</head>
+<body>
+<header class="top"></header>
+
+<main id="top">
+  <section class="wrap p-hero">
+    <a class="crumb" href="../../#work">← <span lang="zh-CN">全部作品</span><span lang="en">All work</span></a>
+    <p class="kick"><span lang="zh-CN">海报设计 · 摄影与字体</span><span lang="en">Poster design · photography and type</span></p>
+    <h1 class="d">Wilhelm Tell</h1>
+    <p class="lede" lang="zh-CN">一个苹果，六张海报。威廉·退尔用一支箭射落了儿子头顶的苹果——我先画了六张小草图，再自己拍苹果，最后让字去回应苹果的形状：三张黑白，三张彩色。</p>
+    <p class="lede" lang="en">One apple, six posters. William Tell shot an apple off his son's head with a single arrow. I drew six thumbnail sketches, photographed apples myself, then let the type answer the apple's shape: three posters in black and white, three in colour.</p>
+    <div class="p-tags">
+      <a href="#" data-tag="poster"><span lang="zh-CN">海报</span><span lang="en">Posters</span></a>
+      <a href="#" data-tag="photo"><span lang="zh-CN">摄影</span><span lang="en">Photography</span></a>
+      <a href="#" data-tag="type"><span lang="zh-CN">字体设计</span><span lang="en">Type design</span></a>
+      <a href="#" data-tag="print"><span lang="zh-CN">印刷品</span><span lang="en">Print</span></a>
+    </div>
+    <dl class="facts">
+      <div><dt><span lang="zh-CN">课程</span><span lang="en">Course</span></dt><dd>Graphic Design · <span lang="zh-CN">2025 秋</span><span lang="en">Fall 2025</span></dd></div>
+      <div><dt><span lang="zh-CN">海报</span><span lang="en">Posters</span></dt><dd><span lang="zh-CN">6 张 · 3 黑白 + 3 彩色</span><span lang="en">6 · 3 black-and-white + 3 colour</span></dd></div>
+      <div><dt><span lang="zh-CN">比例</span><span lang="en">Format</span></dt><dd><span lang="zh-CN">2:3 竖幅</span><span lang="en">2:3 portrait</span></dd></div>
+      <div><dt><span lang="zh-CN">照片</span><span lang="en">Photos</span></dt><dd><span lang="zh-CN">全部自己拍摄</span><span lang="en">All my own</span></dd></div>
+    </dl>
+    <figure class="cover wall" data-lb>
+      <p class="lab b"><span lang="zh-CN">黑白</span><span lang="en">Black and white</span></p>
+      <button class="shot" type="button" data-full="../../images/tell/bw-1.jpg" data-cap="黑白 1：WILHELM TELL 与苹果剪影" data-cap-en="Black and white 1: WILHELM TELL and the apple's silhouette"><img src="../../images/tell/bw-1.jpg" width="1200" height="1800" alt="黑白海报：上方粗体 WILHELM TELL，下面一颗几乎全黑的苹果和长长的影子" data-alt-en="Black-and-white poster: heavy WILHELM TELL above a near-black apple and its long shadow"></button>
+      <button class="shot" type="button" data-full="../../images/tell/bw-2.jpg" data-cap="黑白 2：红色的 W 和水里的苹果片" data-cap-en="Black and white 2: the red W and apple slices in water"><img src="../../images/tell/bw-2.jpg" width="1200" height="1800" alt="黑白海报：水花中的苹果片，红色大 W 和白色字母拼成拐角" data-alt-en="Black-and-white poster: apple slices in splashing water, a big red W and white letters built into a corner"></button>
+      <button class="shot" type="button" data-full="../../images/tell/bw-3.jpg" data-cap="黑白 3：鱼眼一样的 Wilhelm，散开的 TELL" data-cap-en="Black and white 3: a fish-eye Wilhelm and a fanned-out TELL"><img src="../../images/tell/bw-3.jpg" width="1200" height="1800" alt="黑白海报：苹果顶部的特写，弯曲变形的 Wilhelm 和散开的 TELL" data-alt-en="Black-and-white poster: the top of an apple up close, a warped Wilhelm and a fanned-out TELL"></button>
+      <p class="lab c"><span lang="zh-CN">彩色</span><span lang="en">Colour</span></p>
+      <button class="shot" type="button" data-full="../../images/tell/co-1.jpg" data-cap="彩色 1：叠在一起的 TELL 和 Wilhelm" data-cap-en="Colour 1: TELL and Wilhelm overlapping"><img src="../../images/tell/co-1.jpg" width="1200" height="1800" alt="彩色海报：深色背景上奶白的 TELL 和红色的 Wilhelm 斜着叠在一起，下方是切开的苹果" data-alt-en="Colour poster: a cream TELL and a red Wilhelm overlapping at a slant on dark, a halved apple below"></button>
+      <button class="shot" type="button" data-full="../../images/tell/co-2.jpg" data-cap="彩色 2：薄荷底上的红苹果" data-cap-en="Colour 2: a red apple on mint"><img src="../../images/tell/co-2.jpg" width="915" height="1373" alt="彩色海报：薄荷色背景，左边一颗红苹果，上方深红色的 TELL" data-alt-en="Colour poster: a mint background, a red apple on the left and a dark red TELL above"></button>
+      <button class="shot" type="button" data-full="../../images/tell/co-3.jpg" data-cap="彩色 3：苹果片上的 Wilhelm 和红色 TELL" data-cap-en="Colour 3: Wilhelm and a red TELL over apple slices"><img src="../../images/tell/co-3.jpg" width="1200" height="1800" alt="彩色海报：苹果片的特写，奶白的 Wilhelm 和红色倾斜的 TELL" data-alt-en="Colour poster: apple slices up close, a cream Wilhelm and a slanted red TELL"></button>
+    </figure>
+    <p class="cap"><span lang="zh-CN">六张海报原稿。点开可以放大。</span><span lang="en">The six poster artworks. Click to enlarge.</span></p>
+  </section>
+
+  <nav class="toc" aria-label="本页目录" data-label-en="On this page"><div class="wrap">
+    <a href="#brief" data-s="brief"><span lang="zh-CN">任务</span><span lang="en">Brief</span></a>
+    <a href="#sketch" data-s="sketch"><span lang="zh-CN">草图</span><span lang="en">Sketches</span></a>
+    <a href="#photo" data-s="photo"><span lang="zh-CN">拍苹果</span><span lang="en">Photographs</span></a>
+    <a href="#compare" data-s="compare"><span lang="zh-CN">照片 → 海报</span><span lang="en">Photo → poster</span></a>
+    <a href="#bw" data-s="bw"><span lang="zh-CN">黑白</span><span lang="en">Black and white</span></a>
+    <a href="#colour" data-s="colour"><span lang="zh-CN">彩色</span><span lang="en">Colour</span></a>
+  </div></nav>
+
+  <section class="wrap sec two" id="brief">
+    <div class="prose">
+      <p class="kick"><i>01</i><span lang="zh-CN">任务</span><span lang="en">Brief</span></p>
+      <h2 class="d"><span lang="zh-CN">射落苹果的故事，放进一张海报</span><span lang="en">A story about shooting an apple, on a poster</span></h2>
+      <p lang="zh-CN">威廉·退尔是瑞士传说里的神射手，被迫一箭射落儿子头顶的苹果。海报要宣传 1963 年巴塞尔露天剧场的《威廉·退尔》演出，六张用的是同一段信息。</p>
+      <p lang="en">William Tell is the marksman of Swiss legend, forced to shoot an apple off his son's head with one arrow. The posters promote a 1963 open-air performance of Wilhelm Tell in Basel, and all six carry the same information.</p>
+      <p class="info"><small><span lang="zh-CN">海报上的信息</span><span lang="en">On every poster</span></small>Wilhelm Tell<br>Basler Freilichtspiele beim Letziturm im St. Albantal<br>15.–31. VIII 1963</p>
+    </div>
+    <div>
+      <p class="mute" style="margin:0 0 4px"><span lang="zh-CN">书里把过程分成四步，每一步一页：</span><span lang="en">The book splits the work into four steps, a page each:</span></p>
+      <ol class="steps">
+        <li><div><b><span lang="zh-CN">草图</span><span lang="en">Sketches</span></b><span lang="zh-CN">六个很快的小构图，先定苹果怎么拍、字放在哪里。</span><span lang="en">Six quick thumbnails deciding how the apple is shot and where the type goes.</span></div></li>
+        <li><div><b><span lang="zh-CN">拍苹果</span><span lang="en">Photograph the apple</span></b><span lang="zh-CN">书里的要求是 “Use simple photographic tools and techniques to create iconic images of an apple.”</span><span lang="en">In the book's words: “Use simple photographic tools and techniques to create iconic images of an apple.”</span></div></li>
+        <li><div><b><span lang="zh-CN">黑白海报</span><span lang="en">Black-and-white posters</span></b><span lang="zh-CN">一张有代表性的照片，加上有表现力的字。</span><span lang="en">An iconic photograph with expressive typography.</span></div></li>
+        <li><div><b><span lang="zh-CN">彩色海报</span><span lang="en">Colour posters</span></b><span lang="zh-CN">同样的组合，换成彩色。</span><span lang="en">The same pairing, in colour.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="sketch">
+    <p class="kick"><i>02</i><span lang="zh-CN">草图</span><span lang="en">Sketches</span></p>
+    <h2 class="d"><span lang="zh-CN">六个小草图，变成六张海报</span><span lang="en">Six thumbnails became six posters</span></h2>
+    <div class="prose"><p lang="zh-CN">每个草图都对应一张最后的海报。点左边的草图，看它变成了什么、哪些留下来了、哪些改了。</p><p lang="en">Each thumbnail turned into one of the final posters. Pick a sketch on the left to see what it became: what stayed and what changed.</p></div>
+    <div class="skp">
+      <div class="sktabs" role="tablist" id="skTabs" aria-label="草图" data-label-en="Sketches"></div>
+      <div>
+        <div class="pair" id="skPair"></div>
+        <div class="notes" id="skNotes"></div>
+      </div>
+    </div>
+    <figure class="fig" style="margin-top:28px"><button class="shot" type="button" data-full="../../images/tell/sketches.jpg" data-cap="六张草图原稿" data-cap-en="The six sketches, original sheet"><img src="../../images/tell/sketches.jpg" width="2000" height="1499" alt="一页黑白手绘草图，六个海报构图" data-alt-en="A sheet of black-and-white hand drawings: six poster compositions" loading="lazy"></button><figcaption><span lang="zh-CN">草图原稿，一整页。</span><span lang="en">The sketch sheet, whole.</span></figcaption></figure>
+  </section>
+
+  <section class="wrap sec" id="photo">
+    <p class="kick"><i>03</i><span lang="zh-CN">拍苹果</span><span lang="en">Photographs</span></p>
+    <h2 class="d"><span lang="zh-CN">整颗、对半、切片、泡水、正上方</span><span lang="en">Whole, halved, sliced, under water, from above</span></h2>
+    <div class="prose">
+      <p lang="zh-CN">用的东西很简单：桌面、光、一碗水，再把苹果切开。同样是苹果，拍出来完全不一样——强光下的剪影和长影子，切面的颗粒，水里的气泡和水花，从正上方看下去的样子。下面是收进书里的原片。</p>
+      <p lang="en">With very little: a table top, light, a bowl of water, and a cut apple. The same fruit looks completely different each time: a silhouette and long shadow under hard light, the grain of a cut face, bubbles and splashes in water, the view from straight above. Below are the originals as kept in the book.</p>
+    </div>
+    <div class="ph" data-lb id="phs"></div>
+  </section>
+
+  <section class="wrap sec" id="compare">
+    <p class="kick"><i>04</i><span lang="zh-CN">照片 → 海报</span><span lang="en">Photo → poster</span></p>
+    <h2 class="d"><span lang="zh-CN">同一个画面，拖动对比</span><span lang="en">The same frame, side by side</span></h2>
+    <div class="cmpw">
+      <div class="prose">
+        <p lang="zh-CN">我把每张原片和海报对齐：照片在海报里怎么裁、转了多少、放在哪里，都按原片还原。左右拖动中间的把手，看照片是怎么变成海报的。</p>
+        <p lang="en">I aligned each original photo with its poster, restoring how it was cropped, turned and placed. Drag the handle to watch the photo become the poster.</p>
+        <div class="ctabs" role="tablist" id="cTabs" aria-label="选择海报" data-label-en="Choose a poster"></div>
+        <h3 class="d" style="font-size:22px;margin:4px 0 8px" id="cTitle"></h3>
+        <p id="cNote"></p>
+        <p class="note"><span lang="zh-CN">原片只有书里收录的那一部分；超出原片的地方用暗色的海报代替。</span><span lang="en">Only the part of each photo kept in the book exists; beyond it, the poster is shown darkened.</span></p>
+      </div>
+      <div class="cmp" id="cmp" style="--v:50%"><img class="po" alt=""><img class="raw" alt=""><span class="tg l"><span lang="zh-CN">原片</span><span lang="en">Photo</span></span><span class="tg r"><span lang="zh-CN">海报</span><span lang="en">Poster</span></span><span class="hd"></span>
+        <input class="vh" type="range" id="cRange" min="0" max="100" value="50" aria-label="对比位置" data-label-en="Comparison position">
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="bw">
+    <p class="kick"><i>05</i><span lang="zh-CN">黑白</span><span lang="en">Black and white</span></p>
+    <h2 class="d"><span lang="zh-CN">三张黑白：字跟着苹果走</span><span lang="en">Three in black and white: the type follows the apple</span></h2>
+    <div id="bwList" data-lb></div>
+  </section>
+
+  <section class="wrap sec" id="colour">
+    <p class="kick"><i>06</i><span lang="zh-CN">彩色</span><span lang="en">Colour</span></p>
+    <h2 class="d"><span lang="zh-CN">三张彩色：苹果自己的红</span><span lang="en">Three in colour: the apple's own red</span></h2>
+    <div id="coList" data-lb></div>
+    <a class="next" href="../graphic-design-fall-2025/"><span><small><span lang="zh-CN">下一个作品</span><span lang="en">Next project</span></small><b>Graphic Design Fall 2025</b></span><span class="arr" aria-hidden="true">→</span></a>
+  </section>
+</main>
+
+<footer class="end"><div class="wrap"><span>© 2026 Yiran Huang</span><a href="#top"><span lang="zh-CN">回到顶部 ↑</span><span lang="en">Back to top ↑</span></a></div></footer>
+
+<script src="../../works.js?v=20261217b"></script>
+<script src="../../assets/site.js?v=20261217b"></script>
+<script>
+{
+const {lang,esc}=window.YHI18N,t=(zh,en)=>lang()==="en"?en:zh,L=v=>t(v.zh,v.en);
+const IMG="../../images/tell/",D=document;
+const P=[
+  {f:"bw-1",n:{zh:"黑白 1",en:"Black and white 1"},
+    kept:{zh:"整颗苹果放在正中，WILHELM / TELL 两行字压在上方，演出信息沿着苹果的弧线排。",en:"The whole apple in the middle, WILHELM / TELL in two lines above it, the event line following the apple's curve."},
+    chg:{zh:"手写的字换成很粗的宽体大写；苹果压成几乎全黑的剪影，桌面纹理和长长的影子成了主角。",en:"The handwriting became very heavy wide capitals; the apple turned into a near-black silhouette, and the wood grain and long shadow took over."},
+    cmp:{zh:"桌上的杂物换成一片由白到灰的渐变，只留下苹果、桌面和影子；整张图压成偏冷的灰绿色。",en:"The clutter on the desk is replaced by a white-to-grey gradient, leaving only the apple, the table top and the shadow; the whole image is pulled into a cool grey-green."},
+    type:{zh:"WILHELM / TELL 用很粗的宽体大写，两行向右对齐地叠起来；演出信息顺着苹果顶部的弧线绕过去，日期倒过来贴着影子的边缘。",en:"WILHELM / TELL in very heavy wide capitals, two lines stacked to the right; the event line bends around the top of the apple, and the date runs upside down along the edge of the shadow."}},
+  {f:"bw-2",n:{zh:"黑白 2",en:"Black and white 2"},
+    kept:{zh:"切开的苹果片占满画面，演出信息放在左下角一块。",en:"Cut apple pieces fill the frame; the event text sits in a block at the bottom left."},
+    chg:{zh:"草图里横排的 Wih.TELL 拆成了字母：一个红色的大 W，加上一列白色字母；照片换成泡在水里的苹果片。",en:"The sketch's horizontal Wih.TELL was broken into letters: one big red W and a column of white ones; the photo became apple slices in water."},
+    cmp:{zh:"照片转了大约 9°，让苹果片斜着往下滑；黑白反差保持原样，水花本来就是一道道白线。",en:"The photo is turned about 9° so the slices slide down at an angle; the black-and-white contrast stays as shot, the splashes already read as white lines."},
+    type:{zh:"名字拆成字母搭成一个拐角：红色的大 W 横着连上 I、L，白色的 T、E 沿着右边往上叠。整组黑白里只有这一处颜色。",en:"The name is broken into letters and built into a corner: a big red W runs into I and L along the bottom while a white T and E stack up the right. It is the only colour in the black-and-white set."}},
+  {f:"bw-3",n:{zh:"黑白 3",en:"Black and white 3"},
+    kept:{zh:"从正上方拍苹果，中间一道横线把画面分成上下两半，名字一上一下沿着弧线排开。",en:"The apple shot from straight above, a horizontal line splitting the frame, the name arranged above and below on arcs."},
+    chg:{zh:"Wilhelm 被拉弯，好像贴着苹果鼓了起来；TELL 的四个字母各自倾斜着散开。",en:"Wilhelm is bent as if bulging over the apple; the four letters of TELL fan out, each at its own angle."},
+    cmp:{zh:"几乎原样使用：正上方的俯拍本来就把那道横线放在了画面中间，字围着它排。",en:"Used almost as shot: the top-down view already puts the line across the middle of the frame, and the type is arranged around it."},
+    type:{zh:"Wilhelm 像被鱼眼镜头拉过，中间低、两头高，正好压在那道横线上；TELL 的四个字母散开，跟着苹果表面的放射纹排列。演出信息很小，贴着底边。",en:"Wilhelm looks pulled through a fish-eye lens, low in the middle and high at the ends, sitting right on the line; the four letters of TELL fan out along the radiating lines on the skin. The event text is small, along the bottom edge."}},
+  {f:"co-1",n:{zh:"彩色 1",en:"Colour 1"},
+    kept:{zh:"上面一大块深色放字，切成两半的苹果在下面，演出信息斜着排。",en:"A large dark area on top for the type, the halved apple below, the event text on a slant."},
+    chg:{zh:"TELL 和 Wilhelm 叠在一起、一起斜过来，一个奶白一个红；苹果打上暖光。",en:"TELL and Wilhelm overlap at a shared slant, one cream and one red; the apple is lit warm."},
+    cmp:{zh:"照片只占下面四分之三，上面接了一块平涂的深灰，留给两行字；苹果的暖光保留下来。",en:"The photo fills only the lower three-quarters; above it a flat dark grey holds the two words. The apple's warm light is kept."},
+    type:{zh:"奶白的 TELL 和红色的 Wilhelm 斜着叠在一起，像两层没对准的模板字；演出信息用小号大写字母沿同一个斜度排在右边。",en:"A cream TELL and a red Wilhelm overlap at a slant, like two stencils laid off-register; the event text in small capitals follows the same slant on the right."}},
+  {f:"co-2",n:{zh:"彩色 2",en:"Colour 2"},
+    kept:{zh:"一颗很大的苹果从左边切进画面，信息靠右。",en:"A huge apple cutting in from the left, the information on the right."},
+    chg:{zh:"背景整个换成浅浅的蓝绿色，苹果抠了出来；TELL 压在苹果上的部分变了颜色。",en:"The whole background became a pale blue-green and the apple was cut out; where TELL crosses the apple, the letters change colour."},
+    cmp:{zh:"苹果从背景里抠出来，颜色压成几块平涂的色面，背景换成浅浅的蓝绿色。",en:"The apple is cut out of its background and its colours flattened into a few patches; the background becomes a pale blue-green."},
+    type:{zh:"深酒红色的粗体 TELL 横在顶上，碰到苹果的地方变成蓝绿色，像透过苹果看到的；演出信息三行，右对齐。",en:"A heavy dark red TELL runs across the top and turns blue-green where it meets the apple, as if seen through it; the event text sits in three right-aligned lines."}},
+  {f:"co-3",n:{zh:"彩色 3",en:"Colour 3"},
+    kept:{zh:"苹果片横着一层层叠起来，两个词分在两处。",en:"Apple slices stacked in horizontal layers, the two words in two places."},
+    chg:{zh:"两个词换了位置：Wilhelm 在上，TELL 在下变成红色的斜体；信息移到右下角。",en:"The words swapped places: Wilhelm on top, TELL below as slanted red letters; the information moved to the bottom right."},
+    cmp:{zh:"转了大约 5°，苹果片的切面变成一层层斜着的横带，正好托住两行字。",en:"Turned about 5°, so the cut faces of the slices become slanted bands that hold the two lines of type."},
+    type:{zh:"Wilhelm 用一款棱角分明、像刻出来的字，奶白色压在中间；红色的 TELL 往右倾，字母上切出缺口。演出信息用细长的字右对齐放在底部。",en:"Wilhelm is set in an angular, carved-looking face in cream across the middle; the red TELL leans right, with notches cut into its letters. The event text sits at the bottom right in a thin, tall face."}}
+];
+const PH=[
+  ["ph-1",{zh:"整颗苹果，桌面上的强光和长影子",en:"The whole apple: hard light and a long shadow on the desk"}],
+  ["ph-0",{zh:"对半切开，黑白",en:"Halved, in black and white"}],
+  ["ph-3",{zh:"正上方俯拍，中间一道横线",en:"From straight above, a line across the middle"}],
+  ["ph-2",{zh:"泡在水里的苹果片，黑白",en:"Slices in water, black and white"}],
+  ["ph-4",{zh:"对半切开，木板上的暖光",en:"Halved on a board, in warm light"}],
+  ["ph-5",{zh:"红苹果，背景虚化",en:"A red apple, background blurred"}],
+  ["ph-6",{zh:"一层层叠起来的苹果片",en:"Slices in layers"}]
+];
+let sk=0,cp=0;
+function drawSk(){
+  D.getElementById("skTabs").innerHTML=P.map((p,i)=>`<button type="button" role="tab" aria-selected="${i===sk}" aria-label="${esc(t("草图 ","Sketch ")+(i+1))}"><img src="${IMG}sk-${i+1}.jpg" alt="" loading="lazy"><b>${i+1}</b></button>`).join("");
+  const p=P[sk];
+  D.getElementById("skPair").innerHTML=`<figure class="sk"><img src="${IMG}sk-${sk+1}.jpg" alt="${esc(t("草图 "+(sk+1),"Sketch "+(sk+1)))}"></figure><span class="ar" aria-hidden="true">→</span><figure class="po"><button class="shot" type="button" data-full="${IMG}${p.f}.jpg" data-cap="${esc(p.n.zh)}" data-cap-en="${esc(p.n.en)}"><img src="${IMG}${p.f}.jpg" alt="${esc(L(p.n))}"></button><figcaption>${esc(L(p.n))}</figcaption></figure>`;
+  D.getElementById("skNotes").innerHTML=`<div><b>${esc(t("留下来的","Kept"))}</b><p>${esc(L(p.kept))}</p></div><div><b>${esc(t("改掉的","Changed"))}</b><p>${esc(L(p.chg))}</p></div>`;
+}
+D.getElementById("skTabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;sk=[...b.parentNode.children].indexOf(b);drawSk()});
+D.getElementById("skTabs").addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;e.preventDefault();sk=(sk+(e.key==="ArrowRight"?1:5))%6;drawSk();D.querySelectorAll("#skTabs button")[sk].focus()});
+
+function drawPh(){
+  D.getElementById("phs").innerHTML=PH.map(([f,c])=>`<figure><button class="shot" type="button" data-full="${IMG}${f}.jpg" data-cap="${esc(c.zh)}" data-cap-en="${esc(c.en)}"><img src="${IMG}${f}.jpg" alt="${esc(L(c))}" loading="lazy"></button><figcaption>${esc(L(c))}</figcaption></figure>`).join("");
+}
+
+const cmp=D.getElementById("cmp"),rng=D.getElementById("cRange");
+function drawCmp(){
+  D.getElementById("cTabs").innerHTML=P.map((p,i)=>`<button type="button" role="tab" aria-selected="${i===cp}" aria-label="${esc(L(p.n))}"><img src="${IMG}${p.f}.jpg" alt="" loading="lazy"></button>`).join("");
+  const p=P[cp];
+  cmp.querySelector(".po").src=IMG+p.f+".jpg";cmp.querySelector(".po").alt=L(p.n);
+  cmp.querySelector(".raw").src=IMG+"raw-"+(cp+1)+".jpg";cmp.querySelector(".raw").alt=t("对齐后的原片","The aligned original photo");
+  D.getElementById("cTitle").textContent=L(p.n);D.getElementById("cNote").textContent=L(p.cmp);
+}
+const setV=v=>{v=Math.max(0,Math.min(100,v));cmp.style.setProperty("--v",v+"%");rng.value=v};
+D.getElementById("cTabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cp=[...b.parentNode.children].indexOf(b);drawCmp()});
+let cd=false;
+cmp.addEventListener("pointerdown",e=>{cd=true;cmp.setPointerCapture(e.pointerId);const r=cmp.getBoundingClientRect();setV((e.clientX-r.left)/r.width*100)});
+cmp.addEventListener("pointermove",e=>{if(!cd)return;const r=cmp.getBoundingClientRect();setV((e.clientX-r.left)/r.width*100)});
+cmp.addEventListener("pointerup",()=>cd=false);cmp.addEventListener("pointercancel",()=>cd=false);
+rng.addEventListener("input",()=>setV(+rng.value));
+
+function drawPosters(){
+  const row=(p,i,rev)=>`<div class="pst${rev?" rev":""}"><figure><button class="shot" type="button" data-full="${IMG}${p.f}.jpg" data-cap="${esc(p.n.zh)}" data-cap-en="${esc(p.n.en)}"><img src="${IMG}${p.f}.jpg" alt="${esc(L(p.n))}" loading="lazy"></button></figure><div><h3 class="d">${esc(L(p.n))}</h3><p>${esc(L(p.type))}</p>${p.f==="bw-2"?`<p class="mute" style="font-size:15px">${esc(t("书里收的是更早的一版：演出信息放在画面中间偏右；定稿把它移到左下角，左对齐、字距拉开，让苹果片和 W 之间空出来。","The book holds an earlier version, with the event text in the middle right; the final moves it to the bottom left, left-aligned and tracked out, clearing the space between the slices and the W."))}</p><div class="ver"><figure><button class="shot" type="button" data-full="${IMG}bw-2-v1.jpg" data-cap="${esc("黑白 2 · 书里的早期版本")}" data-cap-en="Black and white 2 · the earlier version in the book"><img src="${IMG}bw-2-v1.jpg" alt="${esc(t("早期版本","Earlier version"))}" loading="lazy"></button><figcaption>${esc(t("书里的版本","In the book"))}</figcaption></figure><figure><button class="shot" type="button" data-full="${IMG}bw-2.jpg" data-cap="${esc("黑白 2 · 定稿")}" data-cap-en="Black and white 2 · final"><img src="${IMG}bw-2.jpg" alt="${esc(t("定稿","Final"))}" loading="lazy"></button><figcaption>${esc(t("定稿","Final"))}</figcaption></figure></div>`:""}</div></div>`;
+  D.getElementById("bwList").innerHTML=P.slice(0,3).map((p,i)=>row(p,i,i%2)).join("");
+  D.getElementById("coList").innerHTML=P.slice(3).map((p,i)=>row(p,i,i%2)).join("");
+}
+function all(){drawSk();drawPh();drawCmp();drawPosters()}
+all();
+D.addEventListener("langchange",all);
+}
+</script>
+</body>
+</html>

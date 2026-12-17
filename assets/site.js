@@ -213,5 +213,24 @@ if(vids.length){
   vids.forEach(v=>io.observe(v));
 }
 
+/* loupe: <div class="loupe" data-hi="big.webp" data-z="3"><img …></div> — a lens that magnifies under the mouse */
+let lastL=null;
+D.addEventListener("pointermove",e=>{
+  if(e.pointerType!=="mouse")return;
+  const el=e.target.closest&&e.target.closest(".loupe[data-hi]");
+  if(lastL&&lastL!==el){lastL.classList.remove("on");lastL=null}
+  if(!el)return;
+  const img=el.querySelector("img");if(!img)return;
+  let lens=el.querySelector(".lens");
+  if(!lens){lens=D.createElement("span");lens.className="lens";lens.setAttribute("aria-hidden","true");lens.style.backgroundImage=`url("${el.dataset.hi}")`;el.appendChild(lens)}
+  const r=img.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  if(x<0||y<0||x>r.width||y>r.height){el.classList.remove("on");return}
+  const z=+el.dataset.z||3,Ls=lens.offsetWidth||190,inner=Ls-6;
+  lens.style.left=(x-Ls/2+img.offsetLeft)+"px";lens.style.top=(y-Ls/2+img.offsetTop)+"px";
+  lens.style.backgroundSize=`${r.width*z}px ${r.height*z}px`;
+  lens.style.backgroundPosition=`${-(x*z-inner/2)}px ${-(y*z-inner/2)}px`;
+  el.classList.add("on");lastL=el;
+});
+
 setLang(lang(),false);
 })();

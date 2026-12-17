@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var l=localStorage.getItem("yh-lang")}catch(e){}document.documentElement.dataset.lang=l||(/^zh/i.test(navigator.language||"")?"zh":"en")</script>
+<title data-en="R Book — Yiran Huang">R Book — Yiran Huang</title>
+<meta name="description" content="一本只讲一个字母 R 的 16 页方形书：手绘、构造、变形、纹样 / A 16-page square book about one letter, R: sketches, construction, ornament, pattern">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css?v=20261217b">
+<style>
+/* the book's own five inks */
+:root{--rm:#40141c;--rc:#faf7e3;--rt:#b49876;--rk:#231f20}
+.cover{background:var(--rm)}
+.cover img{aspect-ratio:2/1;object-fit:cover}
+#rbTrack{--fbbg:light-dark(#e6dfd2,#1c1719)}
+/* construction */
+.cons{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(18px,3vw,40px);align-items:start;margin-top:22px}
+.consfig{position:relative;background:var(--rc);border-radius:var(--r-m);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(64,20,28,.12)}
+.consfig svg{width:100%;height:auto;display:block}
+.consfig .lg{position:absolute;left:14px;bottom:12px;display:flex;flex-wrap:wrap;gap:6px 14px;font:600 12px var(--text);color:var(--rm)}
+.consfig .lg i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle;background:currentColor}
+.rdraw .rp{transition:stroke-dashoffset 1.1s var(--ease)}
+.ctlcol{display:grid;gap:18px;align-content:start}
+.ctlcol h3{font-size:15px;margin:0 0 8px}
+.ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:2px;font-variant-numeric:tabular-nums}
+.ticks button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:2px 4px;border-radius:6px}
+.ticks button:hover{color:var(--ink);background:var(--soft)}
+/* sketches */
+.skg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(10px,1.4vw,18px)}
+.skg .wide{grid-column:1/-1}
+.skg .shot{background:var(--rm)}
+.skg .cr .shot{background:var(--rc)}
+/* ornament playground */
+.orn{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(18px,3vw,40px);align-items:start;margin-top:22px}
+.orfig{position:relative;border-radius:var(--r-m);overflow:hidden;aspect-ratio:1;transition:background .35s;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.orfig svg{position:absolute;inset:0;width:100%;height:100%}
+.orfig .ref{position:absolute;right:12px;bottom:12px;font:600 12px var(--text);padding:6px 11px;border-radius:999px;border:0;background:rgba(255,255,255,.9);color:#17151a;cursor:pointer}
+.orfig .ref:hover{background:var(--orange)}
+.pals{display:flex;flex-wrap:wrap;gap:8px}
+.pals button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;position:relative;overflow:hidden}
+.pals button i{position:absolute;inset:50% 0 0;}
+.pals button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+.rowc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.hide{display:none!important}
+/* patterns */
+.pgal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
+.pgal figure{margin:0}
+.pgal .w12{grid-column:1/-1}.pgal .w6{grid-column:span 6}.pgal .w4{grid-column:span 4}.pgal .w3{grid-column:span 3}
+.pgal .loupe{border-radius:var(--r-m);overflow:hidden;background:var(--rc)}
+.pgal .loupe img{width:100%;height:auto;display:block}
+.pgal .loupe:hover img{transform:none}
+.pgal figcaption{font-size:14px;color:var(--mute);margin:8px 0 0}
+/* covers */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vw,22px);margin-top:22px}
+.three figure{margin:0}
+.three img{border-radius:12px;box-shadow:0 10px 30px rgba(40,10,16,.18)}
+.three figcaption{font-size:14px;color:var(--mute);margin-top:10px}
+.palette{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.palette div{flex:1 1 110px;border-radius:14px;padding:52px 12px 10px;font-size:13px;font-weight:600;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.palette small{display:block;font-weight:500;opacity:.75;font-variant-numeric:tabular-nums}
+@media(max-width:900px){.cons,.orn{grid-template-columns:minmax(0,1fr)}.pgal .w4,.pgal .w3{grid-column:span 6}}
+@media(max-width:600px){.skg,.three{grid-template-columns:minmax(0,1fr)}.pgal .w6,.pgal .w4,.pgal .w3{grid-column:1/-1}.rowc{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.rdraw .rp,.orfig{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"></header>
+
+<main id="top">
+  <section class="wrap p-hero">
+    <a class="crumb" href="../../#work">← <span lang="zh-CN">全部作品</span><span lang="en">All work</span></a>
+    <p class="kick"><span lang="zh-CN">书籍设计 · 一个字母的研究</span><span lang="en">Book design · a study of one letter</span></p>
+    <h1 class="d">R Book</h1>
+    <p class="lede" lang="zh-CN">一本 16 页的方形小书，从头到尾只讲一个字母 R：先手绘，再用圆和直线把它搭出来，然后转向、镜像、拼合，让同一个 R 变成徽章、花边、玫瑰窗和一整面墙纸。</p>
+    <p class="lede" lang="en">A 16-page square book about a single letter, R. It is sketched by hand, built from circles and straight lines, then turned, mirrored and joined until the same R becomes emblems, borders, a rose window and a whole wall of wallpaper.</p>
+    <div class="p-tags">
+      <a href="#" data-tag="book"><span lang="zh-CN">书籍设计</span><span lang="en">Book design</span></a>
+      <a href="#" data-tag="type"><span lang="zh-CN">字体设计</span><span lang="en">Type design</span></a>
+      <a href="#" data-tag="pattern"><span lang="zh-CN">图案</span><span lang="en">Pattern</span></a>
+      <a href="#" data-tag="print"><span lang="zh-CN">印刷品</span><span lang="en">Print</span></a>
+    </div>
+    <dl class="facts">
+      <div><dt><span lang="zh-CN">年份</span><span lang="en">Year</span></dt><dd>2025</dd></div>
+      <div><dt><span lang="zh-CN">规格</span><span lang="en">Format</span></dt><dd><span lang="zh-CN">8 × 8 英寸 · 16 页</span><span lang="en">8 × 8 in · 16 pages</span></dd></div>
+      <div><dt><span lang="zh-CN">主角</span><span lang="en">Cast</span></dt><dd><span lang="zh-CN">一个字母：R</span><span lang="en">One letter: R</span></dd></div>
+      <div><dt><span lang="zh-CN">排版</span><span lang="en">Layout</span></dt><dd>InDesign</dd></div>
+    </dl>
+    <figure class="cover"><img src="../../images/rbook/wrap.jpg" width="2400" height="1200" alt="R Book 的封底和封面摊开：酒红底上的奶白网格线，封面上是用圆搭起来的双线 R" data-alt-en="R Book's back and front covers laid flat: cream grid lines on maroon, and on the front the double-line R built from circles"></figure>
+    <p class="cap"><span lang="zh-CN">封底和封面摊开：横线从封底一直接到封面，R 只出现在封面上。</span><span lang="en">Back and front covers laid flat: the horizontal lines run from the back across to the front; the R appears only on the front.</span></p>
+  </section>
+
+  <nav class="toc" aria-label="本页目录" data-label-en="On this page"><div class="wrap">
+    <a href="#read" data-s="read"><span lang="zh-CN">翻阅</span><span lang="en">Read</span></a>
+    <a href="#build" data-s="build"><span lang="zh-CN">构造</span><span lang="en">Construction</span></a>
+    <a href="#sketch" data-s="sketch"><span lang="zh-CN">草图</span><span lang="en">Sketches</span></a>
+    <a href="#ornament" data-s="ornament"><span lang="zh-CN">变形</span><span lang="en">Ornament</span></a>
+    <a href="#pattern" data-s="pattern"><span lang="zh-CN">纹样</span><span lang="en">Patterns</span></a>
+    <a href="#covers" data-s="covers"><span lang="zh-CN">封面与规格</span><span lang="en">Covers &amp; specs</span></a>
+  </div></nav>
+
+  <section class="sec" id="read" style="padding-bottom:0">
+    <div class="wrap">
+      <p class="kick"><i>01</i><span lang="zh-CN">翻阅</span><span lang="en">Read the book</span></p>
+      <h2 class="d"><span lang="zh-CN">往下滚，书一页一页翻过去</span><span lang="en">Scroll, and the book turns its own pages</span></h2>
+      <div class="prose">
+        <p lang="zh-CN">书按真实的样子排成跨页：封面单独一页，之后是 2–3、4–5……一直到封底。往下滚动，书停在原地，书页一张张翻过；也可以按住书页往左或往右拖，书角会跟着鼠标卷起来。点书的左右两边也能翻页，右下角的按钮可以放大当前跨页。</p>
+        <p lang="en">The book is shown as it really sits: the front cover on its own, then spreads 2–3, 4–5 … to the back cover. Scroll down and the book stays put while the pages turn; or grab a page and drag it left or right, and its corner curls after the pointer. Clicking either side turns a page too, and the button at the bottom right enlarges the open spread.</p>
+      </div>
+    </div>
+    <div class="fbtrack" id="rbTrack"><div class="fbstage" id="rbStage"></div></div>
+  </section>
+
+  <section class="wrap sec" id="build">
+    <p class="kick"><i>02</i><span lang="zh-CN">构造</span><span lang="en">Construction</span></p>
+    <h2 class="d"><span lang="zh-CN">四个圆、三条横线、两条竖线</span><span lang="en">Four circles, three horizontals, two verticals</span></h2>
+    <div class="cons">
+      <div>
+        <div class="consfig" id="consFig"></div>
+        <p class="cap"><span lang="zh-CN">按第 3 页的矢量原稿重画：线和圆的位置、R 的骨架都是从原稿里量出来的。</span><span lang="en">Redrawn from the vector artwork of page 3: the lines, the circles and the R's skeleton are measured from the original.</span></p>
+      </div>
+      <div class="ctlcol">
+        <div class="prose">
+          <p lang="zh-CN">第 3 页把 R 摊开给人看：三条横线定出顶、中、底，两条竖线定出竖笔和字碗的外沿，四个一样大的圆分别给出肩部、字碗、腿的第一道弯和收尾的第二道弯。</p>
+          <p lang="en">Page 3 lays the R open: three horizontals fix the top, middle and baseline; two verticals fix the stem and the outer edge of the bowl; four equal circles give the shoulder, the bowl, and the leg's first and second bends.</p>
+          <p lang="zh-CN">整个 R 是一根粗细不变的线，两头是圆头，所有转弯都是四分之一圆或半圆。字碗和腿在中线上碰头，那里留了一个小小的圆头。</p>
+          <p lang="en">The whole R is one line of even weight with round ends, and every turn is a quarter or a half circle. Bowl and leg meet on the middle line, where a small round end is left showing.</p>
+        </div>
+        <div>
+          <h3><span lang="zh-CN">显示</span><span lang="en">Show</span></h3>
+          <div class="seg" id="consShow">
+            <button type="button" data-k="grid" aria-pressed="true"><span lang="zh-CN">网格线</span><span lang="en">Grid lines</span></button>
+            <button type="button" data-k="circ" aria-pressed="true"><span lang="zh-CN">圆</span><span lang="en">Circles</span></button>
+            <button type="button" data-k="skel" aria-pressed="false"><span lang="zh-CN">中线</span><span lang="en">Centre line</span></button>
+          </div>
+        </div>
+        <label class="ctl"><span><span><span lang="zh-CN">粗细</span><span lang="en">Weight</span></span><output id="wOut">13.7 pt</output></span><input type="range" id="wIn" min="2" max="30" step="0.1" value="13.7"></label>
+        <div class="ticks" id="wTicks" style="margin-top:-12px"></div>
+        <div>
+          <h3><span lang="zh-CN">笔画</span><span lang="en">Stroke</span></h3>
+          <div class="seg" id="consStroke">
+            <button type="button" data-k="single" aria-pressed="true"><span lang="zh-CN">单线（第 3 页）</span><span lang="en">Single (page 3)</span></button>
+            <button type="button" data-k="double" aria-pressed="false"><span lang="zh-CN">双线（封面）</span><span lang="en">Double (cover)</span></button>
+          </div>
+        </div>
+        <div><button class="btn" type="button" id="consDraw"><span lang="zh-CN">重新画一遍</span><span lang="en">Draw it again</span></button></div>
+        <div class="stats">
+          <div><b>4</b><span><span lang="zh-CN">个圆 · 半径 48 pt</span><span lang="en">circles · radius 48 pt</span></span></div>
+          <div><b>13.7</b><span><span lang="zh-CN">pt · 笔画粗细</span><span lang="en">pt · stroke weight</span></span></div>
+          <div><b>3</b><span><span lang="zh-CN">段 · 一笔写完</span><span lang="en">strokes · that's all</span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="sketch">
+    <p class="kick"><i>03</i><span lang="zh-CN">草图</span><span lang="en">Sketches</span></p>
+    <h2 class="d"><span lang="zh-CN">先画九个完全不一样的 R</span><span lang="en">First, nine Rs with nothing in common</span></h2>
+    <div class="two" style="margin-top:20px">
+      <div class="prose">
+        <p lang="zh-CN">第 2 页的九个手绘 R 什么样子都有：书法的、刷子的、碎成点的、像链条的、只剩几笔的。底下那一排是定稿的 R，从细到粗三种分量。</p>
+        <p lang="en">The nine hand-drawn Rs on page 2 go everywhere: calligraphic, brushy, broken into dots, chain-like, down to a few strokes. The row beneath is the final R in three weights, from fine to bold.</p>
+        <p lang="zh-CN">第 3 页把两种 R 放在一起：上面是用圆和直线搭出来的，下面是在方框里反复描、越描越乱的 R。一个是规则，一个是手的痕迹，整本书在这两者之间来回。</p>
+        <p lang="en">Page 3 puts two kinds of R side by side: above, the one built from circles and lines; below, an R traced again and again inside its box until it gets messy. One is a rule, the other the trace of a hand, and the book moves back and forth between the two.</p>
+      </div>
+      <div class="skg" data-lb>
+        <figure class="fig"><button class="shot" type="button" data-full="../../images/rbook/sk-nine.webp" data-cap="第 2 页：九个手绘 R" data-cap-en="Page 2: nine hand-drawn Rs"><img src="../../images/rbook/sk-nine.webp" alt="酒红底上九个浅色手绘 R" data-alt-en="Nine pale hand-drawn Rs on maroon" width="1400" height="1423" loading="lazy"></button><figcaption><span lang="zh-CN">九个手绘 R（第 2 页）</span><span lang="en">Nine hand-drawn Rs (page 2)</span></figcaption></figure>
+        <figure class="fig cr"><button class="shot" type="button" data-full="../../images/rbook/sk-rough.webp" data-cap="第 3 页：在方框里反复描的 R" data-cap-en="Page 3: the R traced over and over in its box"><img src="../../images/rbook/sk-rough.webp" alt="奶白底上，方框里一个用很多乱线描出来的深红 R" data-alt-en="On cream, a dark red R drawn with many rough lines inside a box" width="1100" height="1039" loading="lazy"></button><figcaption><span lang="zh-CN">反复描出来的 R（第 3 页）</span><span lang="en">The traced-over R (page 3)</span></figcaption></figure>
+        <figure class="fig wide"><button class="shot" type="button" data-full="../../images/rbook/sk-rrr.webp" data-cap="第 2 页底部：定稿的 R，三种粗细" data-cap-en="Bottom of page 2: the final R in three weights"><img src="../../images/rbook/sk-rrr.webp" alt="三个并排的 R，从很细到粗" data-alt-en="Three Rs side by side, from very fine to bold" width="1400" height="489" loading="lazy"></button><figcaption><span lang="zh-CN">定稿的 R，三种粗细（第 2 页）</span><span lang="en">The final R in three weights (page 2)</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="ornament">
+    <p class="kick"><i>04</i><span lang="zh-CN">变形</span><span lang="en">Ornament</span></p>
+    <h2 class="d"><span lang="zh-CN">转一下、照一下镜子，R 就不像 R 了</span><span lang="en">Turn it, mirror it, and the R stops looking like an R</span></h2>
+    <div class="prose">
+      <p lang="zh-CN">书的后半部分只用了几个简单的动作：把 R 转 90°、左右镜像、上下镜像、绕一个点旋转复制。两个背靠背的 R 共用一根竖笔，四个 R 合成一个对称的徽章，十几个 R 绕成一圈就是玫瑰窗。下面可以自己试：选一种动作，调粗细和距离，也可以把结果铺成一整面。</p>
+      <p lang="en">The second half of the book uses only a few simple moves: turn the R 90°, mirror it left–right or top–bottom, repeat it around a point. Two Rs back to back share one stem, four make a symmetrical emblem, a dozen around a circle make a rose window. Try it below: pick a move, adjust weight and distance, or repeat the result into a whole surface.</p>
+    </div>
+    <div class="orn">
+      <div>
+        <div class="orfig" id="orFig"><svg id="orSvg" role="img" aria-label="用 R 拼出的图案" data-label-en="An ornament built from the R"></svg><button class="ref" type="button" id="orRef"></button></div>
+        <p class="cap"><span lang="zh-CN">用的是第 3 页量出来的 R 骨架。书里的成品是另外细画的，细节不完全一样。</span><span lang="en">This uses the R skeleton measured from page 3. The finished ornaments in the book were drawn separately, so details differ.</span></p>
+      </div>
+      <div class="ctlcol">
+        <div>
+          <h3><span lang="zh-CN">动作</span><span lang="en">Move</span></h3>
+          <div class="seg" id="orMode">
+            <button type="button" data-m="one"><span lang="zh-CN">一个 R</span><span lang="en">One R</span></button>
+            <button type="button" data-m="mirror"><span lang="zh-CN">左右镜像</span><span lang="en">Mirror</span></button>
+            <button type="button" data-m="four"><span lang="zh-CN">四向对称</span><span lang="en">Four-way</span></button>
+            <button type="button" data-m="wheel"><span lang="zh-CN">风车 ×4</span><span lang="en">Pinwheel ×4</span></button>
+            <button type="button" data-m="rose"><span lang="zh-CN">玫瑰窗</span><span lang="en">Rose window</span></button>
+          </div>
+        </div>
+        <div>
+          <h3><span lang="zh-CN">先把 R 转向</span><span lang="en">Turn the R first</span></h3>
+          <div class="seg" id="orRot">
+            <button type="button" data-r="0" aria-pressed="true">0°</button><button type="button" data-r="90">90°</button><button type="button" data-r="180">180°</button><button type="button" data-r="270">270°</button>
+          </div>
+        </div>
+        <label class="ctl"><span><span><span lang="zh-CN">粗细</span><span lang="en">Weight</span></span><output id="oWo"></output></span><input type="range" id="oW" min="3" max="30" step="0.5" value="13.5"></label>
+        <label class="ctl" data-for="mirror four"><span><span><span lang="zh-CN">左右距离</span><span lang="en">Side distance</span></span><output id="oSxo"></output></span><input type="range" id="oSx" min="-160" max="60" step="1" value="-49"></label>
+        <label class="ctl" data-for="four"><span><span><span lang="zh-CN">上下距离</span><span lang="en">Vertical distance</span></span><output id="oSyo"></output></span><input type="range" id="oSy" min="-150" max="140" step="1" value="98"></label>
+        <label class="ctl" data-for="wheel"><span><span><span lang="zh-CN">离中心</span><span lang="en">From the centre</span></span><output id="oSpo"></output></span><input type="range" id="oSp" min="-80" max="140" step="1" value="0"></label>
+        <div class="rowc" data-for="rose">
+          <label class="ctl"><span><span><span lang="zh-CN">数量</span><span lang="en">Count</span></span><output id="oNo"></output></span><input type="range" id="oN" min="3" max="20" step="1" value="16"></label>
+          <label class="ctl"><span><span><span lang="zh-CN">半径</span><span lang="en">Radius</span></span><output id="oRo"></output></span><input type="range" id="oR" min="-60" max="240" step="1" value="170"></label>
+        </div>
+        <div>
+          <h3><span lang="zh-CN">颜色</span><span lang="en">Colours</span></h3>
+          <div class="pals" id="orPal"></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <button class="btn" type="button" id="orTile" aria-pressed="false"><span lang="zh-CN">铺满成纹样</span><span lang="en">Repeat as a pattern</span></button>
+          <button class="btn" type="button" id="orSave"><span lang="zh-CN">保存 SVG</span><span lang="en">Save SVG</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="pattern">
+    <p class="kick"><i>05</i><span lang="zh-CN">纹样</span><span lang="en">Patterns</span></p>
+    <h2 class="d"><span lang="zh-CN">同一个 R，铺成十种表面</span><span lang="en">One R, ten surfaces</span></h2>
+    <div class="prose"><p lang="zh-CN">书里的纹样都很细，鼠标移到图上可以用放大镜看线条。点图可以放大。</p><p lang="en">The patterns in the book are fine; move the mouse over an image to look through a loupe. Click to enlarge.</p></div>
+    <div class="pgal" id="pgal" data-lb></div>
+  </section>
+
+  <section class="wrap sec" id="covers">
+    <p class="kick"><i>06</i><span lang="zh-CN">封面与规格</span><span lang="en">Covers &amp; specs</span></p>
+    <h2 class="d"><span lang="zh-CN">封面有 R，封底只剩网格</span><span lang="en">The R on the front, only the grid on the back</span></h2>
+    <div class="prose">
+      <p lang="zh-CN">封面把 R 画成双线，叠在构造网格上；第 3 页把同一套网格和圆拆开讲清楚；封底用同样的线，却把 R 拿走了。书从“有 R”开始，到“只剩网格”结束。</p>
+      <p lang="en">The front cover draws the R as a double line over its construction grid; page 3 takes the same grid and circles apart; the back cover keeps the lines but takes the R away. The book opens with the R and closes with only its grid.</p>
+    </div>
+    <div class="three" data-lb>
+      <figure><button class="shot" type="button" data-full="../../images/rbook/p01.webp" data-cap="封面" data-cap-en="Front cover"><img src="../../images/rbook/p01.webp" alt="封面：酒红底，奶白双线 R 和网格" data-alt-en="Front cover: a cream double-line R and grid on maroon" width="1200" height="1200" loading="lazy"></button><figcaption><span lang="zh-CN">封面 · 双线 R + 网格</span><span lang="en">Front · double-line R + grid</span></figcaption></figure>
+      <figure><button class="shot" type="button" data-full="../../images/rbook/p03.webp" data-cap="第 3 页：构造" data-cap-en="Page 3: construction"><img src="../../images/rbook/p03.webp" alt="第 3 页：奶白底上的构造线、圆和 R，下面是手描的 R" data-alt-en="Page 3: construction lines, circles and the R on cream, with the hand-traced R below" width="1200" height="1200" loading="lazy"></button><figcaption><span lang="zh-CN">第 3 页 · 网格拆开讲</span><span lang="en">Page 3 · the grid explained</span></figcaption></figure>
+      <figure><button class="shot" type="button" data-full="../../images/rbook/p16.webp" data-cap="封底" data-cap-en="Back cover"><img src="../../images/rbook/p16.webp" alt="封底：酒红底上只有奶白网格线" data-alt-en="Back cover: only the cream grid lines on maroon" width="1200" height="1200" loading="lazy"></button><figcaption><span lang="zh-CN">封底 · 只剩网格</span><span lang="en">Back · only the grid</span></figcaption></figure>
+    </div>
+    <h3 class="sub"><span lang="zh-CN">五种颜色</span><span lang="en">Five colours</span></h3>
+    <p class="mute" style="margin:0"><span lang="zh-CN">从原稿里取的色值。整本书只用这五种。</span><span lang="en">Values picked from the artwork. The whole book uses only these five.</span></p>
+    <div class="palette">
+      <div style="background:#40141c;color:#faf7e3"><span lang="zh-CN">酒红</span><span lang="en">Maroon</span><small>#40141C</small></div>
+      <div style="background:#faf7e3;color:#40141c"><span lang="zh-CN">奶白</span><span lang="en">Cream</span><small>#FAF7E3</small></div>
+      <div style="background:#b49876;color:#faf7e3"><span lang="zh-CN">驼色</span><span lang="en">Camel</span><small>#B49876</small></div>
+      <div style="background:#231f20;color:#faf7e3"><span lang="zh-CN">炭黑</span><span lang="en">Charcoal</span><small>#231F20</small></div>
+      <div style="background:#ffffff;color:#40141c"><span lang="zh-CN">白</span><span lang="en">White</span><small>#FFFFFF</small></div>
+    </div>
+    <div class="stats" style="max-width:760px">
+      <div><b>8×8</b><span><span lang="zh-CN">英寸 · 方形</span><span lang="en">inches · square</span></span></div>
+      <div><b>16</b><span><span lang="zh-CN">页 · 7 个跨页</span><span lang="en">pages · 7 spreads</span></span></div>
+      <div><b>0</b><span><span lang="zh-CN">个字 · 全书无文字</span><span lang="en">words · none at all</span></span></div>
+    </div>
+
+    <a class="next" href="../wilhelm-tell/"><span><small><span lang="zh-CN">下一个作品</span><span lang="en">Next project</span></small><b>Wilhelm Tell</b></span><span class="arr" aria-hidden="true">→</span></a>
+  </section>
+</main>
+
+<footer class="end"><div class="wrap"><span>© 2026 Yiran Huang</span><a href="#top"><span lang="zh-CN">回到顶部 ↑</span><span lang="en">Back to top ↑</span></a></div></footer>
+
+<script src="../../works.js?v=20261217b"></script>
+<script src="../../assets/site.js?v=20261217b"></script>
+<script src="../../assets/flipbook.js?v=20261217b"></script>
+<script>
+{
+const {lang,esc}=window.YHI18N,t=(zh,en)=>lang()==="en"?en:zh;
+const IMG="../../images/rbook/",pad=i=>String(i+1).padStart(2,"0");
+const D=document;
+
+/* ---------- 01 the book ---------- */
+const CAPS=[
+  {zh:"封面：双线的 R 搭在网格上",en:"Front cover: the double-line R on its grid"},
+  {zh:"九个手绘 R 和三种粗细；右页用圆和直线搭出 R",en:"Nine hand-drawn Rs and three weights; right, the R built from circles and lines"},
+  {zh:"R 砌成的台阶；右页是另一个 R，四角星落在字碗和腿相接处",en:"Stairs built of Rs; right, another R with a four-point star where bowl and leg meet"},
+  {zh:"转向的 R 成了一块纹样；右页一圈圈的 R 绕成玫瑰窗",en:"A turned R becomes a motif; right, rings of Rs form a rose window"},
+  {zh:"跨页：四个 R 拼成的方块斜着排满两页",en:"Across the spread: tiles of four Rs marching diagonally over both pages"},
+  {zh:"镜像的 R 连成栏杆；右页四个 R 合成徽章，外面一圈 R 做花边",en:"Mirrored Rs joined into railings; right, four Rs merged into an emblem inside a border of Rs"},
+  {zh:"R 和它的倒影合成一个新图形；右页放大到出血",en:"The R and its reflections merged into a new figure; right, blown up past the edge"},
+  {zh:"跨页墙纸：R 的线稿连成一整片",en:"Wallpaper across the spread: outlined Rs joined into one field"},
+  {zh:"封底：R 拿走了，只剩网格",en:"Back cover: the R is gone, only the grid remains"}
+];
+const book=YHBook(D.getElementById("rbStage"),{n:16,ratio:1,paper:"#faf7e3",track:D.getElementById("rbTrack"),per:"60svh",
+  src:i=>IMG+"p"+pad(i)+".webp",thumb:i=>IMG+"t"+pad(i)+".webp",label:{zh:"R Book",en:"R Book"},caps:CAPS});
+const openAt=k=>book.go(k);
+
+/* ---------- 02 construction ---------- */
+// skeleton of the R measured from page 3 (pt): shoulder + stem, top bar + bowl, leg
+const RP=["M51 42.84A49.05 49.05 0 0 1 100.05 92V239.4","M51 42.84H149.3A49.25 49.25 0 0 1 149.3 141.34","M149.3 141.34A49.25 49.25 0 0 1 198.4 190.6A49.2 49.2 0 0 0 247.4 239.8"];
+const RD=RP.join("");
+const cons={grid:true,circ:true,skel:false,w:13.7,dbl:false};
+const WT=[[5.4,{zh:"细",en:"fine"}],[13.7,{zh:"常规",en:"regular"}],[20,{zh:"粗",en:"bold"}]];
+function drawCons(animate){
+  const M="#40141c",C="#faf7e3",w=cons.w;
+  const lines=`<g stroke="${M}" stroke-width="1" opacity="${cons.grid?1:0}" style="transition:opacity .3s">${[43.5,141.3,239.4].map(y=>`<line x1="-20" x2="320" y1="${y}" y2="${y}"/>`).join("")}${[100,198.08].map(x=>`<line y1="8" y2="272" x1="${x}" x2="${x}"/>`).join("")}</g>`;
+  const circ=`<g fill="none" stroke="${M}" stroke-width="1" opacity="${cons.circ?1:0}" style="transition:opacity .3s">${[[49.96,93.53],[149.04,91.25],[149.13,191.33],[247.26,191.55]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="48"/>`).join("")}</g>`;
+  const stroke=(col,sw,cls)=>RP.map((d,i)=>`<path class="${cls}" d="${d}" pathLength="1" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" style="stroke-dasharray:1;stroke-dashoffset:${animate?1:0};transition-delay:${i*.42}s"/>`).join("");
+  const r=`<g class="rdraw">${stroke(M,w,"rp")}${cons.dbl?stroke(C,Math.max(.6,w*.42),"rp"):""}</g>`;
+  const sk=`<path d="${RD}" fill="none" stroke="#ff5b14" stroke-width="1.3" stroke-dasharray="4 3" opacity="${cons.skel?1:0}" style="transition:opacity .3s"/>`;
+  const lab=`<g font-family="Inter,sans-serif" font-size="8.5" font-weight="600" fill="${M}" opacity="${cons.grid?.75:0}" style="transition:opacity .3s"><text x="292" y="39.5" text-anchor="end">${esc(t("顶","top"))}</text><text x="292" y="137.3" text-anchor="end">${esc(t("中","middle"))}</text><text x="292" y="252" text-anchor="end">${esc(t("底","baseline"))}</text></g>`;
+  D.getElementById("consFig").innerHTML=`<svg viewBox="-16 14 330 254" role="img" aria-label="${esc(t("R 的构造：网格线、四个圆和 R","The R's construction: grid lines, four circles and the R"))}"><rect x="-16" y="14" width="330" height="254" fill="${C}"/>${lines}${circ}${r}${sk}${lab}</svg>`;
+  if(animate)requestAnimationFrame(()=>requestAnimationFrame(()=>D.querySelectorAll("#consFig .rp").forEach(p=>p.style.strokeDashoffset=0)));
+  D.getElementById("wOut").textContent=w.toFixed(1)+" pt";
+}
+function ticks(){
+  D.getElementById("wTicks").innerHTML=WT.map(([v,l])=>`<button type="button" data-v="${v}">${esc(t(l.zh,l.en))} ${v}</button>`).join("");
+}
+D.getElementById("consShow").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cons[b.dataset.k]=!cons[b.dataset.k];b.setAttribute("aria-pressed",cons[b.dataset.k]);drawCons()});
+D.getElementById("consStroke").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cons.dbl=b.dataset.k==="double";[...e.currentTarget.children].forEach(x=>x.setAttribute("aria-pressed",x===b));drawCons()});
+D.getElementById("wIn").addEventListener("input",e=>{cons.w=+e.target.value;drawCons()});
+D.getElementById("wTicks").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cons.w=+b.dataset.v;D.getElementById("wIn").value=cons.w;drawCons()});
+D.getElementById("consDraw").addEventListener("click",()=>drawCons(true));
+let consSeen=false;
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!consSeen){consSeen=true;drawCons(!matchMedia("(prefers-reduced-motion: reduce)").matches);o.disconnect()}},{threshold:.35}).observe(D.getElementById("consFig"));
+
+/* ---------- 04 ornament playground ---------- */
+const PALS=[
+  {bg:"#40141c",ink:"#faf7e3",zh:"酒红",en:"Maroon"},
+  {bg:"#b49876",ink:"#faf7e3",zh:"驼色",en:"Camel"},
+  {bg:"#231f20",ink:"#faf7e3",zh:"炭黑",en:"Charcoal"},
+  {bg:"#faf7e3",ink:"#40141c",zh:"奶白",en:"Cream"},
+  {bg:"#ffffff",ink:"#b49876",zh:"白底驼色",en:"Camel on white"}
+];
+const REF={mirror:5,four:5,wheel:4,rose:3,one:1};
+const C0={x:149.2,y:141.3};
+const or={mode:"rose",rot:0,w:13.5,sx:-49,sy:98,sp:0,n:16,r:170,tile:false,pal:0};
+const mx=a=>`matrix(-1 0 0 1 ${2*a} 0)`,my=b=>`matrix(1 0 0 -1 0 ${2*b})`;
+function copies(){
+  const rot=`rotate(${or.rot} ${C0.x} ${C0.y})`;
+  switch(or.mode){
+    case "one":return[rot];
+    case "mirror":{const a=C0.x+or.sx;return[rot,`${mx(a)} ${rot}`]}
+    case "four":{const a=C0.x+or.sx,b=C0.y+or.sy;return[rot,`${mx(a)} ${rot}`,`${my(b)} ${rot}`,`${mx(a)} ${my(b)} ${rot}`]}
+    case "wheel":{const cx=100.05-or.sp,cy=239.4+or.sp;return[0,90,180,270].map(d=>`rotate(${d} ${cx} ${cy}) ${rot}`)}
+    case "rose":{const cx=C0.x,cy=246+or.r;return Array.from({length:or.n},(_,k)=>`rotate(${(k*360/or.n).toFixed(3)} ${cx} ${cy}) ${rot}`)}
+  }
+}
+const orSvg=D.getElementById("orSvg");
+function drawOr(){
+  const p=PALS[or.pal],motif=copies().map(tf=>`<use href="#orR" transform="${tf}"/>`).join("");
+  const def=`<defs><path id="orR" d="${RD}" fill="none" stroke="${p.ink}" stroke-width="${or.w}" stroke-linecap="round" stroke-linejoin="round"/></defs>`;
+  orSvg.innerHTML=`${def}<g id="orM" style="visibility:hidden">${motif}</g>`;
+  const bb=D.getElementById("orM").getBBox(),q=or.w/2+1;
+  const x=bb.x-q,y=bb.y-q,w=bb.width+2*q,h=bb.height+2*q;
+  D.getElementById("orFig").style.background=p.bg;
+  if(or.tile){
+    const g=Math.max(w,h)*.06,tw=w+g,th=h+g,S=Math.max(tw,th)*3.6;
+    orSvg.setAttribute("viewBox",`0 0 ${S} ${S}`);
+    orSvg.innerHTML=`<defs><path id="orR" d="${RD}" fill="none" stroke="${p.ink}" stroke-width="${or.w}" stroke-linecap="round" stroke-linejoin="round"/><pattern id="orP" patternUnits="userSpaceOnUse" width="${tw}" height="${th}" viewBox="${x-g/2} ${y-g/2} ${tw} ${th}">${motif}</pattern></defs><rect width="${S}" height="${S}" fill="${p.bg}"/><rect width="${S}" height="${S}" fill="url(#orP)"/>`;
+  }else{
+    const m=Math.max(w,h)*.1,S=Math.max(w,h)+2*m,cx=x+w/2,cy=y+h/2;
+    orSvg.setAttribute("viewBox",`${cx-S/2} ${cy-S/2} ${S} ${S}`);
+    orSvg.innerHTML=`${def}<rect x="${cx-S/2}" y="${cy-S/2}" width="${S}" height="${S}" fill="${p.bg}"/><g>${motif}</g>`;
+  }
+  D.getElementById("oWo").textContent=or.w.toFixed(1);
+  D.getElementById("oSxo").textContent=or.sx;D.getElementById("oSyo").textContent=or.sy;D.getElementById("oSpo").textContent=or.sp;
+  D.getElementById("oNo").textContent=or.n;D.getElementById("oRo").textContent=or.r;
+  D.querySelectorAll("#ornament [data-for]").forEach(el=>el.classList.toggle("hide",!el.dataset.for.split(" ").includes(or.mode)));
+  D.querySelectorAll("#orMode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===or.mode));
+  const ref=D.getElementById("orRef"),k=REF[or.mode];
+  ref.textContent=t(`看书里的第 ${2*k}–${2*k+1} 页 ↑`,`See pages ${2*k}–${2*k+1} in the book ↑`);ref.dataset.k=k;
+}
+function pals(){D.getElementById("orPal").innerHTML=PALS.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===or.pal}" aria-label="${esc(t(p.zh,p.en))}" title="${esc(t(p.zh,p.en))}" style="background:${p.bg}"><i style="background:${p.ink}"></i></button>`).join("")}
+D.getElementById("orMode").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;or.mode=b.dataset.m;drawOr()});
+D.getElementById("orRot").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;or.rot=+b.dataset.r;[...e.currentTarget.children].forEach(x=>x.setAttribute("aria-pressed",x===b));drawOr()});
+[["oW","w"],["oSx","sx"],["oSy","sy"],["oSp","sp"],["oN","n"],["oR","r"]].forEach(([id,k])=>D.getElementById(id).addEventListener("input",e=>{or[k]=+e.target.value;drawOr()}));
+D.getElementById("orPal").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;or.pal=+b.dataset.i;[...e.currentTarget.children].forEach(x=>x.setAttribute("aria-pressed",x===b));drawOr()});
+D.getElementById("orTile").addEventListener("click",e=>{or.tile=!or.tile;e.currentTarget.setAttribute("aria-pressed",or.tile);e.currentTarget.classList.toggle("solid",or.tile);drawOr()});
+D.getElementById("orRef").addEventListener("click",e=>openAt(+e.currentTarget.dataset.k));
+D.getElementById("orSave").addEventListener("click",()=>{
+  const c=orSvg.cloneNode(true);c.setAttribute("xmlns","http://www.w3.org/2000/svg");c.setAttribute("width","1200");c.setAttribute("height","1200");
+  c.querySelectorAll("[style]").forEach(n=>n.removeAttribute("style"));
+  const blob=new Blob([new XMLSerializer().serializeToString(c)],{type:"image/svg+xml"}),a=D.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download="r-ornament.svg";D.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+});
+
+/* ---------- 05 patterns ---------- */
+const PG=[
+  ["s14-15","w12","s14-15-hi",2,{zh:"第 14–15 页 · 墙纸：R 的线稿连成一整片，跨过书脊",en:"Pages 14–15 · wallpaper: outlined Rs joined into one field, right across the spine"}],
+  ["s8-9","w12","s8-9-hi",2,{zh:"第 8–9 页 · 四个 R 拼成的风车方块，斜着排满跨页",en:"Pages 8–9 · pinwheel tiles of four Rs, marching diagonally across the spread"}],
+  ["p07","w6","hi07",1,{zh:"第 7 页 · 玫瑰窗：一圈套一圈的 R，越往中心越小",en:"Page 7 · rose window: ring inside ring of Rs, smaller towards the centre"}],
+  ["p11","w6","hi11",1,{zh:"第 11 页 · 四个 R 合成的徽章，外面一圈小 R 做花边",en:"Page 11 · an emblem of four Rs inside a border of small Rs"}],
+  ["p04","w3",null,1,{zh:"第 4 页 · R 砌成的台阶",en:"Page 4 · stairs built of Rs"}],
+  ["p05","w3",null,1,{zh:"第 5 页 · 深色 R 纹样上的另一个 R",en:"Page 5 · another R over a dark R pattern"}],
+  ["p06","w3",null,1,{zh:"第 6 页 · 转向的 R 和它铺出的底纹",en:"Page 6 · the turned R and the pattern it makes"}],
+  ["p10","w3",null,1,{zh:"第 10 页 · 镜像的 R 连成栏杆",en:"Page 10 · mirrored Rs joined into railings"}],
+  ["p12","w6",null,1,{zh:"第 12 页 · R 和它的倒影合成的新图形",en:"Page 12 · a new figure from the R and its reflections"}],
+  ["p13","w6",null,1,{zh:"第 13 页 · 一条细纹样，和放大到出血的局部",en:"Page 13 · a strip of fine pattern and a detail blown up past the edge"}]
+];
+function drawPG(){
+  D.getElementById("pgal").innerHTML=PG.map(([f,w,hi,ar,c])=>{
+    const src=IMG+f+".webp",full=IMG+(hi||f)+".webp";
+    return `<figure class="${w}"><button class="shot loupe" type="button" ${hi?`data-hi="${full}" data-z="${ar===2?2.6:2.4}"`:""} data-full="${full}" data-cap="${esc(c.zh)}" data-cap-en="${esc(c.en)}"><img src="${src}" alt="${esc(t(c.zh,c.en))}" loading="lazy" style="aspect-ratio:${ar}"></button><figcaption>${esc(t(c.zh,c.en))}</figcaption></figure>`;
+  }).join("");
+}
+
+function all(){ticks();drawCons();pals();drawOr();drawPG()}
+all();
+D.addEventListener("langchange",()=>{ticks();drawCons();pals();drawOr();drawPG()});
+}
+</script>
+</body>
+</html>

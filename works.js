@@ -10,7 +10,8 @@
   theme     作品自己的颜色：bg 底色 / ink 文字 / a、b 强调色（首页卡片和悬停时使用）
   cover     卡片 / 搜索结果用的图
   link      在线版本（可选）
-  REEL      首页播放器的顺序：视频（video + poster）或原稿图片（src），fit:"contain" = 完整显示不裁切
+  REEL      首页播放器的顺序：视频（video + poster）或原稿图片（src），fit:"contain" = 完整显示不裁切，
+            kind:{zh,en} = 左上角的小标签（不写就是“实时渲染录屏”或“原稿”）
 */
 window.TAGS = {
   web:          { zh: "交互网页",   en: "Interactive web" },
@@ -34,7 +35,10 @@ window.TAGS = {
   print:        { zh: "印刷品",     en: "Print" },
   illustration: { zh: "插画",       en: "Illustration" },
   sound:        { zh: "声音",       en: "Sound" },
-  research:     { zh: "研究",       en: "Research" }
+  research:     { zh: "研究",       en: "Research" },
+  book:         { zh: "书籍设计",   en: "Book design" },
+  photo:        { zh: "摄影",       en: "Photography" },
+  app:          { zh: "App 设计",   en: "App design" }
 };
 
 window.WORKS = [
@@ -106,6 +110,59 @@ window.WORKS = [
     course: { zh: "Intermediate Typography · 课程项目", en: "Intermediate Typography · course project" },
     theme: { bg: "#9c1f25", ink: "#f1e8d7", a: "#f2c11c", b: "#194c2b" },
     cover: "images/xmas/hero-yellow.jpg"
+  },
+  {
+    id: "fontform26",
+    year: "2026",
+    title: { zh: "FontForm26", en: "FontForm26" },
+    tags: ["brand", "type", "poster", "app", "packaging"],
+    blurb: {
+      zh: "为一场虚构的纽约字体大会做整套视觉：阶梯状的 F 标志、上下叠在一起的字标、海报、活动 App 和电子票。",
+      en: "A full identity for an imagined typography conference in New York: a stepped F mark, a wordmark stacked over itself, a poster, an event app and an e-ticket."
+    },
+    course: { zh: "Typography · 视觉识别", en: "Typography · visual identity" },
+    theme: { bg: "#2b2a2a", ink: "#f2f2f2", a: "#f46c1f", b: "#5b3f8c" },
+    cover: "images/fontform/cover.jpg"
+  },
+  {
+    id: "r-book",
+    year: "2025",
+    title: { zh: "R Book", en: "R Book" },
+    tags: ["book", "type", "pattern", "print"],
+    blurb: {
+      zh: "一本只讲一个字母的 16 页方形书：先手绘，再用圆和直线搭出 R，然后转向、镜像，把它拼成徽章、玫瑰窗和墙纸。",
+      en: "A 16-page square book about one letter: sketched by hand, built from circles and lines, then turned and mirrored into emblems, a rose window and wallpaper."
+    },
+    course: { zh: "书籍设计 · 16 页", en: "Book design · 16 pages" },
+    theme: { bg: "#40141c", ink: "#faf7e3", a: "#b49876", b: "#faf7e3" },
+    cover: "images/rbook/cover.jpg"
+  },
+  {
+    id: "wilhelm-tell",
+    year: "2025",
+    title: { zh: "Wilhelm Tell", en: "Wilhelm Tell" },
+    tags: ["poster", "photo", "type", "print"],
+    blurb: {
+      zh: "一个苹果，六张海报：先画六张小草图，再自己拍苹果，最后让字去回应苹果的形状——三张黑白，三张彩色。",
+      en: "One apple, six posters: six thumbnail sketches, my own photographs of apples, then type that answers the apple's shape — three in black and white, three in colour."
+    },
+    course: { zh: "Graphic Design · 2025 秋", en: "Graphic Design · Fall 2025" },
+    theme: { bg: "#1c1c1e", ink: "#f2efe9", a: "#e8202a", b: "#a8dcd9" },
+    cover: "images/tell/cover.jpg"
+  },
+  {
+    id: "graphic-design-fall-2025",
+    year: "2025",
+    title: { zh: "Graphic Design Fall 2025", en: "Graphic Design Fall 2025" },
+    short: "GRAPHIC DESIGN FALL 2025",
+    tags: ["book", "layout", "poster", "motion", "photo"],
+    blurb: {
+      zh: "一学期六个海报项目收进一本 44 页的合集书：包豪斯展览、ABC 构成、纽约、和平、威廉·退尔，还有会动的电影海报。",
+      en: "A semester of six poster projects collected in a 44-page book: a Bauhaus exhibition, ABC compositions, New York, Peace, Wilhelm Tell and an animated film poster."
+    },
+    course: { zh: "Graphic Design · 2025 秋 · 作品合集", en: "Graphic Design · Fall 2025 · catalog" },
+    theme: { bg: "#f6e1bb", ink: "#2d2a32", a: "#d22f27", b: "#efb21a" },
+    cover: "images/gdcat/cover.jpg"
   }
 ];
 
@@ -117,12 +174,20 @@ window.REEL = [
     alt: { zh: "中庭横幅原稿：JOHN / GALLIANO / FASHION 与 THE ART OF DECONSTRUCTION", en: "Atrium banner artwork: JOHN / GALLIANO / FASHION and THE ART OF DECONSTRUCTION" } },
   { work: "two-sides-of-vinyl", video: "images/vinyl/flip.mp4", poster: "images/vinyl/flip.jpg",
     alt: { zh: "唱针落下，A 面开始转动，再翻到金色的 B 面", en: "The needle drops, side A spins, then the record flips to the gold side B" } },
+  { work: "r-book", video: "images/rbook/flip.mp4", poster: "images/rbook/flip.jpg", kind: { zh: "网页上翻书的录屏", en: "Page-turning on the site" },
+    alt: { zh: "R Book 从封面翻到封底：手绘的 R、构造、玫瑰窗和墙纸", en: "R Book turned from cover to cover: hand-drawn Rs, the construction, a rose window and wallpaper" } },
   { work: "supernova", video: "images/supernova/explosion.mp4", poster: "images/supernova/explosion.jpg",
     alt: { zh: "在亮度峰值处爆炸：白热闪光、冲击波和碎片", en: "The explosion at peak brightness: white-hot flash, shockwave and shards" } },
+  { work: "wilhelm-tell", src: "images/tell/reel.jpg", fit: "contain", bg: "#1a1a1c",
+    alt: { zh: "三张黑白的威廉·退尔海报：苹果、水里的苹果片、苹果顶部的特写", en: "Three black-and-white Wilhelm Tell posters: the apple, apple slices in water, the top of the apple up close" } },
   { work: "moma-deconstruction", src: "images/moma/reel-posters.jpg", fit: "contain", bg: "#26242a",
     alt: { zh: "三张海报原稿", en: "Three poster artworks" } },
+  { work: "fontform26", src: "images/fontform/hero.jpg", fit: "contain", bg: "#2b2b2b",
+    alt: { zh: "FontForm26 视觉识别：橙色字标和大大的阶梯 F", en: "FontForm26 identity: the orange wordmark and the big stepped F" } },
   { work: "christmas-iconography", src: "images/xmas/hero-yellow.jpg", fit: "contain", bg: "#f2c11c",
     alt: { zh: "十个圣诞图标，黄底白图配色", en: "The ten Christmas icons, white on yellow" } },
+  { work: "graphic-design-fall-2025", video: "images/gdcat/flip.mp4", poster: "images/gdcat/flip.jpg", kind: { zh: "网页上翻书的录屏", en: "Page-turning on the site" },
+    alt: { zh: "Graphic Design Fall 2025 合集书一页页翻过：六个章节页和里面的海报", en: "The Graphic Design Fall 2025 catalog leafed through: six chapter openers and the posters inside" } },
   { work: "christmas-iconography", src: "images/xmas/paper-red.jpg", fit: "cover",
     alt: { zh: "红色包装纸图案原稿", en: "Red wrapping-paper pattern artwork" } }
 ];

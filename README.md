@@ -14,11 +14,16 @@ assets/site.css                    所有页面共用的样式（导航、搜索
 assets/site.js                     所有页面共用的交互：导航栏（自动生成）、作品搜索、中英切换、灯箱、视频
 assets/glyphs.js                   Deconstruction 字体：36 个字形（矢量）和每一对字母的字距
 assets/xmas-icons.js               十个圣诞图标（矢量）
+assets/flipbook.js                 可以翻的书：跨页、拖动书页翻页、滚动翻页（R Book 和合集书都用它）
 work/supernova/                    SUPERNOVA 过程页（sn-data.js：19 颗超新星的数据；supernova.js：交互）
 work/moma-deconstruction/          The Art of Deconstruction 过程页（moma.js：交互）
 work/two-sides-of-vinyl/           Two Sides of Vinyl 过程页（live/ 是作品本身）
 work/christmas-iconography/        Christmas Iconography 过程页
-images/<作品>/                     作品图片和视频
+work/fontform26/                   FontForm26 过程页（ff-data.js：标志和字标的矢量）
+work/r-book/                       R Book：可翻阅的书 + R 的构造、变形实验
+work/wilhelm-tell/                 Wilhelm Tell：草图 → 照片 → 海报
+work/graphic-design-fall-2025/     Graphic Design Fall 2025 合集书：可翻阅的 44 页 + 六个项目
+images/<作品>/                     作品图片和视频（书页在 images/rbook/、images/gdcat/：p01.webp… 是整页，t01.webp… 是缩略图）
 ```
 
 ## 加一个新作品
@@ -30,6 +35,28 @@ images/<作品>/                     作品图片和视频
    - 想放进首页播放器，就在 `REEL` 里加一条（视频写 `video` + `poster`，原稿图片写 `src`）。
 3. 复制 `work/` 里任意一个作品文件夹，改名成新作品的 id，替换文字和图片。
 4. 上传后网站一两分钟内自动更新；导航栏的搜索会自动收录新作品和它的标签。
+
+## 放一本可以翻的书
+
+书页导出成图片（每页一张，按页码命名 `p01.webp`、`p02.webp`…，再各配一张很小的缩略图 `t01.webp`…），然后在页面里：
+
+```html
+<div class="fbtrack" id="myTrack"><div class="fbstage" id="myStage"></div></div>
+<script src="../../assets/flipbook.js"></script>
+<script>
+YHBook(document.getElementById("myStage"),{
+  n:16,                       // 总页数（偶数：封面单独一页，之后两页一开，最后封底单独一页）
+  ratio:1,                    // 单页的宽 / 高
+  track:document.getElementById("myTrack"), per:"60svh",   // 有 track 就是“滚动翻页”，per = 每翻一页要滚多少
+  src:i=>"../../images/xxx/p"+String(i+1).padStart(2,"0")+".webp",
+  thumb:i=>"../../images/xxx/t"+String(i+1).padStart(2,"0")+".webp",
+  caps:[{zh:"封面",en:"Cover"}, …],                       // 每个跨页一句说明（封面、2–3、4–5 …、封底）
+  chapters:[{s:0,zh:"封面",en:"Cover"}, …]                 // 可选：书下面的章节按钮，s = 第几个跨页
+});
+</script>
+```
+
+读者可以往下滚动翻页、拖动书页、点左右两边、用键盘左右键，右下角按钮放大当前跨页。系统设置了“减少动态效果”时，书不再跟着滚动，只用按钮翻。
 
 ## 写双语内容
 

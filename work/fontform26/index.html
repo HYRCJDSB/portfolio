@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var l=localStorage.getItem("yh-lang")}catch(e){}document.documentElement.dataset.lang=l||(/^zh/i.test(navigator.language||"")?"zh":"en")</script>
+<title data-en="FontForm26 — Yiran Huang">FontForm26 — Yiran Huang</title>
+<meta name="description" content="一场虚构字体大会的视觉识别：阶梯 F、叠字字标、海报、App 与电子票 / Identity for an imagined typography conference: stepped F, stacked wordmark, poster, app and e-ticket">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css?v=20261217b">
+<style>
+:root{--fo:#f46c1f;--fc:#333230;--fk:#1e1e1e;--fl:#f2f2f2;--fp:#2e1e42;--fpe:#ffbe8e}
+.cover{background:var(--fc)}
+.cover img{aspect-ratio:2400/1240;object-fit:cover}
+.dk{background:var(--fc);color:var(--fl);border-radius:var(--r-m)}
+/* exploration */
+.exw{position:relative;border-radius:var(--r-m);overflow:hidden;background:#606060;margin-top:16px}
+.exw img{width:100%;height:auto;display:block}
+.exw svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.exw .dim{transition:opacity .35s}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:14px}
+.groups button{text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:var(--r-m);padding:12px 14px;cursor:pointer;font:500 14px/1.45 var(--text)}
+.groups button b{display:flex;align-items:center;gap:8px;font-size:15px;margin-bottom:2px}
+.groups button b i{width:12px;height:12px;border-radius:3px;flex:none}
+.groups button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.groups button .pick{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--orange);color:var(--inkc);margin-left:auto}
+/* mark + wordmark */
+.lab2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(18px,3vw,40px);align-items:start;margin-top:22px}
+.markfig{background:var(--fc);border-radius:var(--r-m);aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden}
+.markfig svg{width:70%;height:84%;overflow:visible}
+.markfig path{transition:fill .35s}
+.wordfig{background:var(--fc);border-radius:var(--r-m);aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden}
+.wordfig svg{width:82%;height:80%;overflow:visible}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+/* lockups */
+.locks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.4vw,18px);margin-top:20px}
+.locks .shot{border-radius:var(--r-m);box-shadow:inset 0 0 0 1px var(--line)}
+.locks img{aspect-ratio:1323/756;object-fit:cover}
+.locks .w img{aspect-ratio:984/495}
+.palette{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.palette div{flex:1 1 110px;border-radius:14px;padding:52px 12px 10px;font-size:13px;font-weight:600;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.palette small{display:block;font-weight:500;opacity:.75;font-variant-numeric:tabular-nums}
+.app2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(12px,2vw,24px);align-items:end;margin-top:20px}
+.app2 .shot{background:var(--fc);border-radius:var(--r-m)}
+.app2 figure{margin:0}
+.postw{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,3vw,44px);align-items:center;margin-top:20px}
+.postw figure{margin:0;max-width:460px;justify-self:center;width:100%}
+.postw img{aspect-ratio:839/1261;object-fit:cover;border-radius:6px;box-shadow:0 18px 44px rgba(23,21,26,.3)}
+@media(max-width:900px){.lab2,.postw,.app2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.locks{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.exw .dim,.markfig path{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"></header>
+
+<main id="top">
+  <section class="wrap p-hero">
+    <a class="crumb" href="../../#work">← <span lang="zh-CN">全部作品</span><span lang="en">All work</span></a>
+    <p class="kick"><span lang="zh-CN">视觉识别 · 字体大会</span><span lang="en">Visual identity · a typography conference</span></p>
+    <h1 class="d">FontForm26</h1>
+    <p class="lede" lang="zh-CN">一场虚构的字体大会：2026 年 5 月 1–3 日，纽约。我为它做了整套视觉——一个用阶梯线条搭起来的 F、两个词叠在一起的字标、一张海报、一个活动 App 和电子票。</p>
+    <p class="lede" lang="en">An imagined typography conference: 1–3 May 2026, New York. I made its whole identity: an F built from stepped lines, a wordmark of two words stacked into each other, a poster, an event app and an e-ticket.</p>
+    <div class="p-tags">
+      <a href="#" data-tag="brand"><span lang="zh-CN">品牌视觉</span><span lang="en">Brand identity</span></a>
+      <a href="#" data-tag="type"><span lang="zh-CN">字体设计</span><span lang="en">Type design</span></a>
+      <a href="#" data-tag="poster"><span lang="zh-CN">海报</span><span lang="en">Posters</span></a>
+      <a href="#" data-tag="app"><span lang="zh-CN">App 设计</span><span lang="en">App design</span></a>
+      <a href="#" data-tag="packaging"><span lang="zh-CN">包装与周边</span><span lang="en">Packaging &amp; merch</span></a>
+    </div>
+    <dl class="facts">
+      <div><dt><span lang="zh-CN">课程</span><span lang="en">Course</span></dt><dd>Typography · Richard Mehl</dd></div>
+      <div><dt><span lang="zh-CN">年份</span><span lang="en">Year</span></dt><dd>2026</dd></div>
+      <div><dt><span lang="zh-CN">活动（虚构）</span><span lang="en">Event (imagined)</span></dt><dd><span lang="zh-CN">2026 年 5 月 1–3 日 · 纽约</span><span lang="en">1–3 May 2026 · New York</span></dd></div>
+      <div><dt><span lang="zh-CN">内容</span><span lang="en">Deliverables</span></dt><dd><span lang="zh-CN">标志 · 字标 · 海报 · App · 电子票 · 周边</span><span lang="en">Mark · wordmark · poster · app · e-ticket · merch</span></dd></div>
+    </dl>
+    <figure class="cover"><img src="../../images/fontform/hero.jpg" width="2400" height="1240" alt="深灰底上，左边是橙色的 FontForm26 字标和 Visual Identity 标题，右边是一个巨大的白色阶梯 F" data-alt-en="On dark grey, the orange FontForm26 wordmark and the title Visual Identity on the left, a huge white stepped F on the right"></figure>
+    <p class="cap"><span lang="zh-CN">作品集里这个项目的第一页：字标和放大的标志。</span><span lang="en">The project's opening page in my portfolio: the wordmark and the mark blown up.</span></p>
+  </section>
+
+  <nav class="toc" aria-label="本页目录" data-label-en="On this page"><div class="wrap">
+    <a href="#brief" data-s="brief"><span lang="zh-CN">概念</span><span lang="en">Concept</span></a>
+    <a href="#explore" data-s="explore"><span lang="zh-CN">探索</span><span lang="en">Exploration</span></a>
+    <a href="#mark" data-s="mark"><span lang="zh-CN">标志与字标</span><span lang="en">Mark &amp; wordmark</span></a>
+    <a href="#system" data-s="system"><span lang="zh-CN">组合与颜色</span><span lang="en">Lockups &amp; colour</span></a>
+    <a href="#app" data-s="app"><span lang="zh-CN">App 与电子票</span><span lang="en">App &amp; e-ticket</span></a>
+    <a href="#poster" data-s="poster"><span lang="zh-CN">海报与周边</span><span lang="en">Poster &amp; merch</span></a>
+  </div></nav>
+
+  <section class="wrap sec" id="brief">
+    <div class="prose" style="max-width:760px">
+      <p class="kick"><i>01</i><span lang="zh-CN">概念</span><span lang="en">Concept</span></p>
+      <h2 class="d"><span lang="zh-CN">两个词，一个共同的 F</span><span lang="en">Two words that share an F</span></h2>
+      <p lang="zh-CN">FontForm26 是一场假想的字体大会，口号是 “A Global Celebration of Typography”。名字由两个词拼成：Font 和 Form。整套视觉都从这两个词和它们共同的首字母 F 长出来。</p>
+      <p lang="en">FontForm26 is an imagined typography conference, with the line “A Global Celebration of Typography”. Its name joins two words, Font and Form, and the whole identity grows out of those two words and the F they share.</p>
+      <p lang="zh-CN">大会的活动 App 叫 Font Forum，用来介绍大会，也装着电子票。</p>
+      <p lang="en">The conference's event app is called Font Forum; it introduces the conference and holds the e-ticket.</p>
+    </div>
+    <div class="stats" style="max-width:760px">
+      <div><b>20+</b><span><span lang="zh-CN">个标志方向</span><span lang="en">logo directions</span></span></div>
+      <div><b>4</b><span><span lang="zh-CN">段阶梯线组成 F</span><span lang="en">stepped strokes make the F</span></span></div>
+      <div><b>3</b><span><span lang="zh-CN">天 · 5 月 1–3 日</span><span lang="en">days · 1–3 May</span></span></div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="explore">
+    <p class="kick"><i>02</i><span lang="zh-CN">探索</span><span lang="en">Exploration</span></p>
+    <h2 class="d"><span lang="zh-CN">二十多个方向，留下阶梯 F</span><span lang="en">Twenty-odd directions, one stepped F</span></h2>
+    <div class="prose"><p lang="zh-CN">最左边那张是最早的一堆小草图；之后每个方向单独一张画板，上面是标志本身，下面是它配上口号的样子。试过的方向大致分四类，点一类看它在哪几张画板上。</p><p lang="en">The tall board on the left holds the first batch of tiny sketches; after that each direction gets its own artboard, the mark alone above and with the tagline below. The directions fall into four groups; pick one to see which boards it fills.</p></div>
+    <div class="groups" id="exG"></div>
+    <div class="exw"><img src="../../images/fontform/explore.jpg" width="2416" height="1096" alt="标志探索的所有画板：字标、FF26 组合、阶梯 F、立体 F" data-alt-en="All the logo exploration artboards: wordmarks, FF26 monograms, the stepped F and a 3D F"><svg id="exSvg" viewBox="0 0 2416 1096" aria-hidden="true"></svg></div>
+  </section>
+
+  <section class="wrap sec" id="mark">
+    <p class="kick"><i>03</i><span lang="zh-CN">标志与字标</span><span lang="en">Mark &amp; wordmark</span></p>
+    <h2 class="d"><span lang="zh-CN">一根线走台阶，走出一个 F</span><span lang="en">A line walks down steps and becomes an F</span></h2>
+    <div class="lab2">
+      <div>
+        <div class="markfig" id="markFig"></div>
+        <div class="legend" id="markLeg"></div>
+      </div>
+      <div class="ctlcol" style="display:grid;gap:18px">
+        <div class="prose">
+          <p lang="zh-CN">标志由四段粗线组成，每段都在直角处拐弯；前一段的末端和后一段的开头只在一个角上碰到，看起来像一根线一路往右下方走台阶。右下角的 2 和 6 也叠在一起。</p>
+          <p lang="en">The mark is four thick strokes, each turning at right angles; the end of one touches the start of the next at a single corner, so it reads as one line stepping down to the right. The 2 and 6 in the corner overlap as well.</p>
+        </div>
+        <label class="ctl"><span><span><span lang="zh-CN">拆开</span><span lang="en">Pull apart</span></span><output id="mOut">0</output></span><input type="range" id="mIn" min="0" max="40" step="1" value="0"></label>
+        <div class="seg" id="mCol"><button type="button" data-c="0" aria-pressed="true"><span lang="zh-CN">原色</span><span lang="en">As designed</span></button><button type="button" data-c="1" aria-pressed="false"><span lang="zh-CN">每段一种颜色</span><span lang="en">One colour per stroke</span></button></div>
+        <p class="note"><span lang="zh-CN">图形是从原稿的矢量里直接取出来的。</span><span lang="en">The shapes are taken straight from the vector artwork.</span></p>
+      </div>
+    </div>
+    <h3 class="sub"><span lang="zh-CN">字标：Font 压在 Form 上</span><span lang="en">The wordmark: Font stacked on Form</span></h3>
+    <div class="lab2">
+      <div class="wordfig" id="wordFig"></div>
+      <div class="ctlcol" style="display:grid;gap:18px">
+        <div class="prose">
+          <p lang="zh-CN">两个词上下叠：上面的 Font 往左让出半个字母，下面的 Form26 往上压进去将近一半字高，两个 F 错开叠在一起，读起来既是 Font 也是 Form。拖动滑块把两行拉开，看看它们各自原来的样子。</p>
+          <p lang="en">The two words are stacked: Font steps half a letter to the left, and Form26 is pushed up into it by almost half a letter height, so the two Fs overlap, offset, and read as both Font and Form. Drag the slider to pull the lines apart.</p>
+        </div>
+        <label class="ctl"><span><span><span lang="zh-CN">行距</span><span lang="en">Line spacing</span></span><output id="wsOut"></output></span><input type="range" id="wsIn" min="0" max="100" step="1" value="0"></label>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="system">
+    <p class="kick"><i>04</i><span lang="zh-CN">组合与颜色</span><span lang="en">Lockups &amp; colour</span></p>
+    <h2 class="d"><span lang="zh-CN">深灰、白、一抹橙</span><span lang="en">Dark grey, white and a flash of orange</span></h2>
+    <div class="prose"><p lang="zh-CN">标志和口号左右排成一组，有浅底和深底两个版本；字标也一样。日常用深灰和白，橙色只给字标和标题；海报上再加一个深紫和一个浅橙。</p><p lang="en">The mark and tagline sit side by side as one lockup, in a light and a dark version; the wordmark too. Day to day it is dark grey and white, with orange kept for the wordmark and headings; the poster adds a deep purple and a pale orange.</p></div>
+    <div class="locks" data-lb>
+      <figure class="fig"><button class="shot" type="button" data-full="../../images/fontform/lock-w.jpg" data-cap="组合：浅底" data-cap-en="Lockup, light"><img src="../../images/fontform/lock-w.jpg" alt="白底上的深灰阶梯 F 和 A Global Celebration of Typography" data-alt-en="Dark grey stepped F and A Global Celebration of Typography on white" loading="lazy"></button></figure>
+      <figure class="fig"><button class="shot" type="button" data-full="../../images/fontform/lock-d.jpg" data-cap="组合：深底" data-cap-en="Lockup, dark"><img src="../../images/fontform/lock-d.jpg" alt="黑底上的白色阶梯 F 和口号" data-alt-en="White stepped F and the tagline on black" loading="lazy"></button></figure>
+      <figure class="fig w"><button class="shot" type="button" data-full="../../images/fontform/word-w.jpg" data-cap="字标：浅底" data-cap-en="Wordmark, light"><img src="../../images/fontform/word-w.jpg" alt="白底深灰字标 FontForm26" data-alt-en="The FontForm26 wordmark in dark grey on white" loading="lazy"></button></figure>
+      <figure class="fig w"><button class="shot" type="button" data-full="../../images/fontform/word-d.jpg" data-cap="字标：深底" data-cap-en="Wordmark, dark"><img src="../../images/fontform/word-d.jpg" alt="深底白色字标 FontForm26" data-alt-en="The FontForm26 wordmark in white on dark" loading="lazy"></button></figure>
+    </div>
+    <div class="palette">
+      <div style="background:#333230;color:#f2f2f2"><span lang="zh-CN">深灰</span><span lang="en">Dark grey</span><small>#333230</small></div>
+      <div style="background:#f2f2f2;color:#333230"><span lang="zh-CN">浅灰白</span><span lang="en">Off-white</span><small>#F2F2F2</small></div>
+      <div style="background:#f46c1f;color:#17151a"><span lang="zh-CN">橙</span><span lang="en">Orange</span><small>#F46C1F</small></div>
+      <div style="background:#2e1e42;color:#ffbe8e"><span lang="zh-CN">深紫（海报）</span><span lang="en">Deep purple (poster)</span><small>#2E1E42</small></div>
+      <div style="background:#ffbe8e;color:#2e1e42"><span lang="zh-CN">浅橙（海报）</span><span lang="en">Pale orange (poster)</span><small>#FFBE8E</small></div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="app">
+    <p class="kick"><i>05</i><span lang="zh-CN">App 与电子票</span><span lang="en">App &amp; e-ticket</span></p>
+    <h2 class="d"><span lang="zh-CN">打开 App，票就在手机里</span><span lang="en">Open the app and the ticket is there</span></h2>
+    <div class="prose"><p lang="zh-CN">开场页只有标志和 Font Forum26 字标，底下一行 “Swipe up to start”。电子票是一张撕口票的样子：上面是活动名和日期，中间二维码，下面是持票人、票种和 “NON-TRANSFERABLE”。</p><p lang="en">The opening screen has only the mark and the Font Forum26 wordmark, with “Swipe up to start” beneath. The e-ticket looks like a torn stub: event name and dates on top, a QR code in the middle, holder, pass type and “NON-TRANSFERABLE” below.</p></div>
+    <div class="app2" data-lb>
+      <figure class="fig"><button class="shot" type="button" data-full="../../images/fontform/app.jpg" data-cap="App 开场页" data-cap-en="App opening screens"><img src="../../images/fontform/app.jpg" width="1542" height="1368" alt="两部手机上的深色开场页：白色阶梯 F 和 Font Forum26" data-alt-en="Two phones with the dark opening screen: the white stepped F and Font Forum26" loading="lazy"></button><figcaption><span lang="zh-CN">开场页</span><span lang="en">Opening screens</span></figcaption></figure>
+      <figure class="fig"><button class="shot" type="button" data-full="../../images/fontform/ticket.jpg" data-cap="手机里的电子票" data-cap-en="The e-ticket on a phone"><img src="../../images/fontform/ticket.jpg" width="848" height="1246" alt="手拿着手机，屏幕上是带二维码的 Font Forum 26 电子票" data-alt-en="A hand holding a phone showing the Font Forum 26 e-ticket with a QR code" loading="lazy"></button><figcaption><span lang="zh-CN">电子票（手机效果图）</span><span lang="en">E-ticket (phone mockup)</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="poster">
+    <p class="kick"><i>06</i><span lang="zh-CN">海报与周边</span><span lang="en">Poster &amp; merch</span></p>
+    <h2 class="d"><span lang="zh-CN">把 F 放大到整张海报</span><span lang="en">The F blown up to fill the poster</span></h2>
+    <div class="postw" data-lb>
+      <figure><button class="shot" type="button" data-full="../../images/fontform/poster.jpg" data-cap="FontForm26 海报" data-cap-en="FontForm26 poster"><img src="../../images/fontform/poster.jpg" width="839" height="1261" alt="黑底海报：深紫色的大阶梯 F，橙色 Font 和浅橙色 Forum26，右下角一个小的橙色 F" data-alt-en="Black poster: a huge deep-purple stepped F, an orange Font and pale orange Forum26, a small orange F at the bottom right" loading="lazy"></button></figure>
+      <div class="prose">
+        <p lang="zh-CN">阶梯 F 放大到几乎占满整张，深紫色压在黑底上，几乎要隐进背景里；标题分两行，Font 用橙色、Forum26 用浅橙。右上角是口号，右下角再放一个小号的橙色 F，和大 F 呼应。</p>
+        <p lang="en">The stepped F is enlarged until it nearly fills the sheet, deep purple on black, almost sinking into the background. The title runs in two lines, Font in orange and Forum26 in pale orange; the tagline sits top right, and a small orange F at the bottom right echoes the big one.</p>
+        <figure class="fig" style="margin-top:18px"><button class="shot" type="button" data-full="../../images/fontform/merch.jpg" data-cap="周边效果图" data-cap-en="Merchandise mockup"><img src="../../images/fontform/merch.jpg" width="1376" height="768" alt="深色桌面上的周边：帆布袋、帽子、卫衣、T 恤、水瓶、笔记本和礼盒，都印着阶梯 F" data-alt-en="Merchandise on a dark table: tote bag, caps, hoodie, T-shirt, bottles, notebook and a gift box, all printed with the stepped F" loading="lazy"></button><figcaption><span lang="zh-CN">周边效果图：帆布袋、帽子、卫衣、水瓶、笔记本和礼盒。</span><span lang="en">Merchandise mockup: tote, caps, hoodie, bottles, notebook and gift box.</span></figcaption></figure>
+      </div>
+    </div>
+    <a class="next" href="../r-book/"><span><small><span lang="zh-CN">下一个作品</span><span lang="en">Next project</span></small><b>R Book</b></span><span class="arr" aria-hidden="true">→</span></a>
+  </section>
+</main>
+
+<footer class="end"><div class="wrap"><span>© 2026 Yiran Huang</span><a href="#top"><span lang="zh-CN">回到顶部 ↑</span><span lang="en">Back to top ↑</span></a></div></footer>
+
+<script src="../../works.js?v=20261217b"></script>
+<script src="../../assets/site.js?v=20261217b"></script>
+<script src="ff-data.js?v=20261217b"></script>
+<script>
+{
+const {lang,esc}=window.YHI18N,t=(zh,en)=>lang()==="en"?en:zh,L=v=>t(v.zh,v.en);
+const D=document,F=window.FF;
+
+/* ---------- exploration: which artboards belong to which direction ---------- */
+const COL=[460,782,1104,1425,1747,2068],ROW=[64,317,571,825],AW=297,AH=229;
+const cell=(r,c)=>[COL[c-1],ROW[r-1],AW,AH];
+const G=[
+  {k:"all",col:"#ffffff",n:{zh:"全部",en:"Everything"},d:{zh:"二十多张画板放在一起看。",en:"All twenty-odd boards together."},cells:[]},
+  {k:"sk",col:"#ddf35a",n:{zh:"最早的草图",en:"First sketches"},d:{zh:"一张画板上挤满的小草图，什么方向都试一下。",en:"One board crowded with tiny sketches, trying a bit of everything."},cells:[[46,64,351,514]]},
+  {k:"wm",col:"#c7b6ff",n:{zh:"叠字字标",en:"Stacked wordmark"},d:{zh:"Font 和 Form 叠在一起，有白底和酒红方块两种。",en:"Font and Form stacked into each other, on white and in a maroon box."},cells:[cell(1,1),cell(2,1),cell(1,2),cell(2,2)]},
+  {k:"ff",col:"#ff6a6a",n:{zh:"FF26 字母组合",en:"FF26 monogram"},d:{zh:"两个 F 加 26：红底白字、描边、粗黑体。",en:"Two Fs and 26: white on red, outlined, heavy black."},cells:[cell(1,5),cell(2,5),cell(1,6),cell(2,6),cell(3,1),cell(4,1),cell(3,3),cell(4,3),cell(3,4)]},
+  {k:"step",col:"#f46c1f",pick:true,n:{zh:"阶梯 F",en:"Stepped F"},d:{zh:"一根线走台阶拼出的 F，黑色和粉蓝错位两种。最后留下的就是它。",en:"An F built from a line walking down steps, in black and in an off-register pink and blue. This is the one that stayed."},cells:[cell(1,3),cell(2,3),cell(1,4),cell(2,4)]},
+  {k:"iso",col:"#7fd3ff",n:{zh:"立体 F",en:"3D F"},d:{zh:"把 F 画成一个有厚度的立体块。",en:"The F drawn as a solid block with depth."},cells:[cell(3,2),cell(4,2),cell(3,5),cell(4,5),cell(3,6)]}
+];
+let ex="step";
+function drawEx(){
+  D.getElementById("exG").innerHTML=G.map(g=>`<button type="button" data-k="${g.k}" aria-pressed="${g.k===ex}"><b><i style="background:${g.col};box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)"></i>${esc(L(g.n))}${g.pick?`<span class="pick">${esc(t("定稿","chosen"))}</span>`:""}</b>${esc(L(g.d))}</button>`).join("");
+  const g=G.find(x=>x.k===ex),svg=D.getElementById("exSvg");
+  if(ex==="all"){svg.innerHTML="";return}
+  const holes=g.cells.map(([x,y,w,h])=>`M${x-6} ${y-30}h${w+12}v${h+36}h${-(w+12)}z`).join("");
+  svg.innerHTML=`<path class="dim" d="M0 0H2416V1096H0Z${holes}" fill="rgba(20,18,22,.72)" fill-rule="evenodd"/>${g.cells.map(([x,y,w,h])=>`<rect x="${x-6}" y="${y-30}" width="${w+12}" height="${h+36}" rx="10" fill="none" stroke="${g.col}" stroke-width="6"/>`).join("")}`;
+}
+D.getElementById("exG").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;ex=b.dataset.k;drawEx()});
+
+/* ---------- the stepped F, pulled apart ---------- */
+// parts as stored: 0 middle bar, 1 outer stem + top, 2 upper step, 3 lower step, 4 "2", 5 "6"; order along the line:
+const ORDER=[1,2,0,3,4,5],PCOL=["#f46c1f","#ddf35a","#c7b6ff","#7fd3ff","#ffbe8e","#ff8fb8"];
+const NAMES=[{zh:"外框：竖笔 + 顶",en:"Outer: stem + top"},{zh:"上台阶",en:"Upper step"},{zh:"中间一横",en:"Middle bar"},{zh:"下台阶",en:"Lower step"},{zh:"数字 2",en:"Digit 2"},{zh:"数字 6",en:"Digit 6"}];
+let mk=0,mc=0;
+function drawMark(){
+  const w=F.mark.w,h=F.mark.h,pad=10+mk*5;
+  const paths=ORDER.map((pi,k)=>{const step=Math.min(k,4);return `<path d="${F.mark.parts[pi]}" fill="${mc?PCOL[k]:"#f2f2f2"}" fill-rule="evenodd" transform="translate(${step*mk} ${step*mk*.75})"/>`}).join("");
+  D.getElementById("markFig").innerHTML=`<svg viewBox="${-pad} ${-pad} ${w+2*pad+4*mk} ${h+2*pad+3*mk}" role="img" aria-label="${esc(t("FontForm26 的阶梯 F 标志","The FontForm26 stepped F mark"))}">${paths}</svg>`;
+  D.getElementById("mOut").textContent=mk;
+  D.getElementById("markLeg").innerHTML=mc?ORDER.map((_,k)=>`<span><i style="background:${PCOL[k]}"></i>${esc(L(NAMES[k]))}</span>`).join(""):"";
+}
+D.getElementById("mIn").addEventListener("input",e=>{mk=+e.target.value;drawMark()});
+D.getElementById("mCol").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;mc=+b.dataset.c;[...e.currentTarget.children].forEach(x=>x.setAttribute("aria-pressed",x===b));drawMark()});
+
+/* ---------- the wordmark, line spacing ---------- */
+let ws=0;
+function drawWord(){
+  const w=F.word.w,h=F.word.h,sp=ws/100*90;
+  const g=(ps,dy,col)=>`<g transform="translate(0 ${dy})" fill="${col}">${ps.map(d=>`<path d="${d}"/>`).join("")}</g>`;
+  D.getElementById("wordFig").innerHTML=`<svg viewBox="-10 ${-10-sp} ${w+20} ${h+20+2*sp}" role="img" aria-label="${esc(t("FontForm26 字标","The FontForm26 wordmark"))}">${g(F.word.form,sp,"#f46c1f")}${g(F.word.font,-sp,ws?"#ffbe8e":"#f46c1f")}</svg>`;
+  D.getElementById("wsOut").textContent=ws?t("拉开 "+ws+"%","apart "+ws+"%"):t("原样","as designed");
+}
+D.getElementById("wsIn").addEventListener("input",e=>{ws=+e.target.value;drawWord()});
+
+function all(){drawEx();drawMark();drawWord()}
+all();
+D.addEventListener("langchange",all);
+}
+</script>
+</body>
+</html>

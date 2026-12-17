@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var l=localStorage.getItem("yh-lang")}catch(e){}document.documentElement.dataset.lang=l||(/^zh/i.test(navigator.language||"")?"zh":"en")</script>
+<title data-en="Graphic Design Fall 2025 — Yiran Huang">Graphic Design Fall 2025 — Yiran Huang</title>
+<meta name="description" content="一学期六个海报项目的 44 页合集书，可以在线翻阅 / A 44-page catalog of a semester's six poster projects, to leaf through online">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css?v=20261217b">
+<style>
+:root{--gc:#f6e1ba;--gy:#eeb012;--gr:#d02c24;--gb:#326084;--gk:#181513;--gs:#3b4151}
+.cover{background:var(--gc)}
+.cover img{aspect-ratio:2200/1424;object-fit:cover}
+#gdTrack{--fbbg:light-dark(#e9e3d8,#1d1b20)}
+/* projects */
+.proj{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(18px,3vw,44px);align-items:start;padding-block:clamp(28px,4vw,52px);border-top:1px solid var(--line)}
+.proj:first-of-type{border-top:0;padding-top:12px}
+.proj .no{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;font:800 20px var(--display);color:#fff;margin-bottom:12px}
+.proj h3{font-size:clamp(22px,2.4vw,30px);margin:0 0 6px}
+.proj .pp{font-size:13px;font-weight:700;letter-spacing:.05em;color:var(--mute);margin:0 0 12px;text-transform:uppercase}
+.proj p{margin:0 0 12px;font-size:16px;max-width:34em}
+.proj q{font-style:italic}
+.proj .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.proj .gal .shot{background:var(--soft)}
+.proj .gal img{object-fit:contain}
+.tell{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;text-decoration:none;border-radius:var(--r-m);overflow:hidden;background:#1c1c1e;color:#f2efe9;border:var(--frame)}
+.tell img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.tell span{padding:0 22px;font:700 18px var(--display)}
+.tell:hover{background:var(--orange);color:var(--inkc)}
+/* system */
+.openers{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1.2vw,14px);margin-top:20px}
+.openers button{padding:0;border:0;background:none;cursor:pointer;text-align:left;color:inherit}
+.openers img{aspect-ratio:1100/1424;width:100%;border-radius:8px;box-shadow:0 8px 22px rgba(23,21,26,.16);transition:transform .3s var(--ease)}
+.openers button:hover img{transform:translateY(-4px)}
+.openers small{display:block;font-size:13px;color:var(--mute);margin-top:6px}
+.palette{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.palette div{flex:1 1 100px;border-radius:14px;padding:52px 12px 10px;font-size:13px;font-weight:600;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.palette small{display:block;font-weight:500;opacity:.75;font-variant-numeric:tabular-nums}
+.fonts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:14px}
+.fonts div{background:var(--soft);border-radius:var(--r-m);padding:14px 16px}
+.fonts b{display:block}
+.fonts span{font-size:14px;color:var(--mute)}
+/* motion */
+.anims{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,2.4vw,32px);margin-top:22px}
+.anim{background:var(--gs);border-radius:var(--r-m);padding:clamp(14px,2vw,22px);color:#f3efe8}
+.anim.cl{background:#f6e1bb;color:#2d2a32}
+.anim h3{font-size:18px;margin:0 0 4px}
+.anim p{margin:0 0 12px;font-size:14px;opacity:.85}
+.stagef{position:relative;margin:0 auto;max-width:360px}
+.stagef img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .28s}
+.stagef img.on{opacity:1}
+.anim.lct .stagef{aspect-ratio:1}
+.anim.cl .stagef{aspect-ratio:560/834;max-width:300px}
+.strip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin-top:12px}
+.strip button{padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;background:rgba(0,0,0,.15);cursor:pointer;opacity:.75}
+.strip button img{width:100%;aspect-ratio:1;object-fit:contain}
+.anim.cl .strip button img{aspect-ratio:560/834}
+.strip button.on{border-color:var(--orange);opacity:1}
+.strip .ph{grid-column:span 4;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;opacity:.7;margin:6px 0 0}
+.actl{display:flex;align-items:center;gap:10px;margin-top:12px}
+.actl .btn{min-height:40px;font-size:14px;color:inherit}
+@media(max-width:900px){.proj{grid-template-columns:minmax(0,1fr)}.openers{grid-template-columns:repeat(3,minmax(0,1fr))}.anims{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.stagef img,.openers img{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"></header>
+
+<main id="top">
+  <section class="wrap p-hero">
+    <a class="crumb" href="../../#work">← <span lang="zh-CN">全部作品</span><span lang="en">All work</span></a>
+    <p class="kick"><span lang="zh-CN">作品合集 · 书籍设计</span><span lang="en">Course catalog · book design</span></p>
+    <h1 class="d">Graphic Design Fall 2025</h1>
+    <p class="lede" lang="zh-CN">一学期的六个海报项目，收进一本 44 页的书：包豪斯展览、ABC 构成、纽约、和平、威廉·退尔，还有会动的电影海报。书本身也是一件作品——红黄蓝黑和奶白，每一章用一个几何数字开头。</p>
+    <p class="lede" lang="en">A semester's six poster projects in one 44-page book: a Bauhaus exhibition, ABC compositions, New York, Peace, Wilhelm Tell and an animated film poster. The book is a piece of work too: red, yellow, blue, black and cream, each chapter opening with a geometric numeral.</p>
+    <div class="p-tags">
+      <a href="#" data-tag="book"><span lang="zh-CN">书籍设计</span><span lang="en">Book design</span></a>
+      <a href="#" data-tag="layout"><span lang="zh-CN">版式系统</span><span lang="en">Layout system</span></a>
+      <a href="#" data-tag="poster"><span lang="zh-CN">海报</span><span lang="en">Posters</span></a>
+      <a href="#" data-tag="motion"><span lang="zh-CN">动效</span><span lang="en">Motion</span></a>
+      <a href="#" data-tag="photo"><span lang="zh-CN">摄影</span><span lang="en">Photography</span></a>
+    </div>
+    <dl class="facts">
+      <div><dt><span lang="zh-CN">课程</span><span lang="en">Course</span></dt><dd>Graphic Design · Richard Mehl</dd></div>
+      <div><dt><span lang="zh-CN">学期</span><span lang="en">Term</span></dt><dd><span lang="zh-CN">2025 秋</span><span lang="en">Fall 2025</span></dd></div>
+      <div><dt><span lang="zh-CN">规格</span><span lang="en">Format</span></dt><dd><span lang="zh-CN">Letter 8.5 × 11 英寸 · 44 页</span><span lang="en">US Letter 8.5 × 11 in · 44 pages</span></dd></div>
+      <div><dt><span lang="zh-CN">内容</span><span lang="en">Inside</span></dt><dd><span lang="zh-CN">6 个项目</span><span lang="en">6 projects</span></dd></div>
+    </dl>
+    <figure class="cover"><img src="../../images/gdcat/wrap.jpg" width="2200" height="1424" alt="合集书的封底和封面：奶白底上用红、黄、蓝的圆和方块拼出的图形，封面写着 Graphic Design Fall 2025 和 Yiran Huang" data-alt-en="The catalog's back and front covers: figures built from red, yellow and blue circles and squares on cream, the front reading Graphic Design Fall 2025 and Yiran Huang"></figure>
+    <p class="cap"><span lang="zh-CN">封底（左）和封面（右）。</span><span lang="en">Back cover (left) and front cover (right).</span></p>
+  </section>
+
+  <nav class="toc" aria-label="本页目录" data-label-en="On this page"><div class="wrap">
+    <a href="#read" data-s="read"><span lang="zh-CN">翻阅</span><span lang="en">Read</span></a>
+    <a href="#projects" data-s="projects"><span lang="zh-CN">六个项目</span><span lang="en">Six projects</span></a>
+    <a href="#system" data-s="system"><span lang="zh-CN">书的结构</span><span lang="en">The book's system</span></a>
+    <a href="#motion" data-s="motion"><span lang="zh-CN">会动的海报</span><span lang="en">Posters that move</span></a>
+  </div></nav>
+
+  <section class="sec" id="read" style="padding-bottom:0">
+    <div class="wrap">
+      <p class="kick"><i>01</i><span lang="zh-CN">翻阅</span><span lang="en">Read the book</span></p>
+      <h2 class="d"><span lang="zh-CN">44 页，往下滚就能翻完</span><span lang="en">44 pages, turned by scrolling</span></h2>
+      <div class="prose">
+        <p lang="zh-CN">书按真实的跨页排：封面单独一页，之后两页一开，最后是封底。往下滚动，书停在原地一页页翻过去；书下面的章节按钮可以直接跳到某个项目，也可以用鼠标拖着书页翻。</p>
+        <p lang="en">The book is laid out in its real spreads: the front cover alone, then two pages at a time, then the back cover. Scroll and the book stays put while the pages turn; the chapter buttons under it jump straight to a project, and you can drag the pages with the mouse too.</p>
+      </div>
+    </div>
+    <div class="fbtrack" id="gdTrack"><div class="fbstage" id="gdStage"></div></div>
+  </section>
+
+  <section class="wrap sec" id="projects">
+    <p class="kick"><i>02</i><span lang="zh-CN">六个项目</span><span lang="en">Six projects</span></p>
+    <h2 class="d"><span lang="zh-CN">书里的六章，一章一个海报项目</span><span lang="en">Six chapters, one poster project each</span></h2>
+    <div id="projList"></div>
+  </section>
+
+  <section class="wrap sec" id="system">
+    <p class="kick"><i>03</i><span lang="zh-CN">书的结构</span><span lang="en">The book's system</span></p>
+    <h2 class="d"><span lang="zh-CN">每一章，用一个几何数字开头</span><span lang="en">Every chapter opens with a geometric numeral</span></h2>
+    <div class="prose">
+      <p lang="zh-CN">六个章节页都只放一个大数字和章节名。数字和封面一样，用圆、半圆、方块拼出来；底色有黄、白、深灰，也有整页的照片。结尾和开头呼应：第 2–3 页和第 42–43 页都是同一种斜线构成。</p>
+      <p lang="en">Each of the six chapter pages carries only a large numeral and the chapter title. Like the cover, the numerals are built from circles, half circles and squares, on grounds of yellow, white, slate or a full-page photograph. The end echoes the start: pages 2–3 and 42–43 use the same kind of diagonal composition.</p>
+    </div>
+    <div class="openers" id="openers"></div>
+    <h3 class="sub"><span lang="zh-CN">颜色</span><span lang="en">Colour</span></h3>
+    <p class="mute" style="margin:0"><span lang="zh-CN">从页面原稿里取的色值。</span><span lang="en">Values picked from the page artwork.</span></p>
+    <div class="palette">
+      <div style="background:#f6e1ba;color:#181513"><span lang="zh-CN">奶白</span><span lang="en">Cream</span><small>#F6E1BA</small></div>
+      <div style="background:#eeb012;color:#181513"><span lang="zh-CN">黄</span><span lang="en">Yellow</span><small>#EEB012</small></div>
+      <div style="background:#d02c24;color:#fff"><span lang="zh-CN">红</span><span lang="en">Red</span><small>#D02C24</small></div>
+      <div style="background:#326084;color:#fff"><span lang="zh-CN">蓝</span><span lang="en">Blue</span><small>#326084</small></div>
+      <div style="background:#181513;color:#f6e1ba"><span lang="zh-CN">黑</span><span lang="en">Black</span><small>#181513</small></div>
+      <div style="background:#3b4151;color:#f6e1ba"><span lang="zh-CN">深灰蓝</span><span lang="en">Slate</span><small>#3B4151</small></div>
+    </div>
+    <h3 class="sub"><span lang="zh-CN">字体</span><span lang="en">Type</span></h3>
+    <p class="mute" style="margin:0"><span lang="zh-CN">书里用到的字体和字重，从 PDF 里读出来的。</span><span lang="en">Typefaces and weights used in the book, as read from the PDF.</span></p>
+    <div class="fonts">
+      <div><b>Adrianna Extended</b><span>Light · Regular · DemiBold Italic</span></div>
+      <div><b>Anek Devanagari Expanded</b><span>Thin · Light · Regular · Medium</span></div>
+      <div><b>Alfarn</b><span><span lang="zh-CN">展示用字</span><span lang="en">Display</span></span></div>
+      <div><b>Apple Chancery</b><span><span lang="zh-CN">书法体</span><span lang="en">Calligraphic script</span></span></div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="motion">
+    <p class="kick"><i>04</i><span lang="zh-CN">会动的海报</span><span lang="en">Posters that move</span></p>
+    <h2 class="d"><span lang="zh-CN">出现，再消失</span><span lang="en">Appear, then disappear</span></h2>
+    <div class="prose">
+      <p lang="zh-CN">第六章的两个动画——林肯中心剧院的标志和《五至七时的克莱奥》的电影海报——在书里各印了八帧：四帧“出现”，四帧“消失”。这里把这八帧按顺序串起来播放，可以点下面的小图逐帧看。</p>
+      <p lang="en">The two animations in chapter six, for the Lincoln Center Theater logo and the film poster for Cléo from 5 to 7, are printed in the book as eight frames each: four appearing, four disappearing. Here the eight frames play in order; click the thumbnails to step through them.</p>
+    </div>
+    <div class="anims">
+      <div class="anim lct" id="aLct"></div>
+      <div class="anim cl" id="aCl"></div>
+    </div>
+    <p class="note"><span lang="zh-CN">这是用书里印出来的八帧串起来的示意，不是原来的动画文件。</span><span lang="en">This is a sketch strung together from the eight frames printed in the book, not the original animation file.</span></p>
+    <a class="next" href="../supernova/"><span><small><span lang="zh-CN">下一个作品</span><span lang="en">Next project</span></small><b>SUPERNOVA</b></span><span class="arr" aria-hidden="true">→</span></a>
+  </section>
+</main>
+
+<footer class="end"><div class="wrap"><span>© 2026 Yiran Huang</span><a href="#top"><span lang="zh-CN">回到顶部 ↑</span><span lang="en">Back to top ↑</span></a></div></footer>
+
+<script src="../../works.js?v=20261217b"></script>
+<script src="../../assets/site.js?v=20261217b"></script>
+<script src="../../assets/flipbook.js?v=20261217b"></script>
+<script>
+{
+const {lang,esc}=window.YHI18N,t=(zh,en)=>lang()==="en"?en:zh,L=v=>t(v.zh,v.en);
+const IMG="../../images/gdcat/",pad=i=>String(i+1).padStart(2,"0"),D=document,RM=matchMedia("(prefers-reduced-motion: reduce)");
+
+/* ---------- 01 the book ---------- */
+const CAPS=[
+  {zh:"封面：只用圆、半圆和方块",en:"Front cover: only circles, half circles and squares"},
+  {zh:"斜线和圆的构成；右页是目录",en:"A composition of diagonals and circles; contents on the right"},
+  {zh:"第一章：展览海报；草图",en:"Chapter 1: exhibition posters; sketches"},
+  {zh:"三张 “Form Follows Function” 展览海报",en:"Three “Form Follows Function” exhibition posters"},
+  {zh:"第二章：ABC 构成；网格上的草图",en:"Chapter 2: ABC compositions; sketches on a grid"},
+  {zh:"同一组构成的三种做法：Illustrator、手绘、Photoshop",en:"The same compositions made three ways: Illustrator, by hand, Photoshop"},
+  {zh:"第三章：纽约海报；草图",en:"Chapter 3: the New York poster; sketches"},
+  {zh:"路牌、天际线和地铁：照片加上自己设计的字",en:"Street signs, skyline and subway: photographs with my own lettering"},
+  {zh:"最终展示：海报贴在地铁口",en:"Final presentation: the poster at a subway entrance"},
+  {zh:"纽约海报定稿",en:"The finished New York poster"},
+  {zh:"第四章：和平海报；铅笔草图",en:"Chapter 4: the Peace poster; pencil sketches"},
+  {zh:"跨页海报：Peace",en:"The poster across the spread: Peace"},
+  {zh:"手写的和平句子；另外两个版本",en:"Handwritten lines on peace; two more versions"},
+  {zh:"第五章：威廉·退尔海报；草图",en:"Chapter 5: Wilhelm Tell posters; sketches"},
+  {zh:"苹果的照片",en:"Photographs of apples"},
+  {zh:"黑白海报",en:"Black-and-white posters"},
+  {zh:"彩色海报",en:"Colour posters"},
+  {zh:"第六章：《五至七时的克莱奥》，会动的海报",en:"Chapter 6: Cléo from 5 to 7, posters that move"},
+  {zh:"两张电影海报",en:"Two film posters"},
+  {zh:"林肯中心剧院标志动画：出现与消失",en:"Lincoln Center Theater logo animation: appearing and disappearing"},
+  {zh:"电影海报动画的分帧",en:"Frames of the animated film poster"},
+  {zh:"结语：从简单的图形和颜色开始，一步步走到概念海报",en:"Afterword: from simple shapes and colours, step by step to concept posters"},
+  {zh:"封底",en:"Back cover"}
+];
+const CH=[{s:0,zh:"封面",en:"Cover"},{s:2,zh:"1 展览海报",en:"1 Exhibition"},{s:4,zh:"2 ABC 构成",en:"2 ABC"},{s:6,zh:"3 纽约",en:"3 New York"},{s:10,zh:"4 和平",en:"4 Peace"},{s:13,zh:"5 威廉·退尔",en:"5 Wilhelm Tell"},{s:17,zh:"6 克莱奥",en:"6 Cléo"},{s:21,zh:"结语",en:"Afterword"}];
+const book=YHBook(D.getElementById("gdStage"),{n:44,ratio:612/792,paper:"#ffffff",track:D.getElementById("gdTrack"),per:"40svh",
+  src:i=>IMG+"p"+pad(i)+".webp",thumb:i=>IMG+"t"+pad(i)+".webp",label:{zh:"Graphic Design Fall 2025 合集",en:"Graphic Design Fall 2025 catalog"},caps:CAPS,chapters:CH});
+
+/* ---------- 02 projects ---------- */
+const C="../../images/gdcat/ch/";
+const PJ=[
+  {s:2,col:"#eeb012",pp:"pp. 4–7",n:{zh:"展览海报：Form Follows Function",en:"Exhibition posters: Form Follows Function"},
+    d:[{zh:"为一场受包豪斯理念启发的设计展做海报：Bauhaus-Archiv，2025 年 10 月 2–31 日。草图从抽象的几何图形开始，书里说这些图形要表达的是 “Form Follows Function”。",en:"Posters for an exhibition of design inspired by Bauhaus philosophy: Bauhaus-Archiv, 2–31 October 2025. The sketches start from abstract geometric shapes, which the book says express “Form Follows Function”."},
+       {zh:"三张海报都只用包豪斯式的几何形和颜色：一张把红黄蓝的形状撒满白底，一张把字母拆成 X、L 和方块，一张在黑底上叠出彩色的轮廓线。",en:"All three use only Bauhaus-style shapes and colours: one scatters red, yellow and blue forms over white, one breaks letters into Xs, Ls and squares, one stacks coloured outlines on black."}],
+    imgs:[["c1-a","s6","1100/1600",{zh:"展览海报一",en:"Exhibition poster 1"}],["c1-b","s3","674/981",{zh:"展览海报二",en:"Exhibition poster 2"}],["c1-c","s3","674/981",{zh:"展览海报三",en:"Exhibition poster 3"}]]},
+  {s:4,col:"#d02c24",pp:"pp. 8–11",n:{zh:"ABC 构成",en:"ABC compositions"},
+    d:[{zh:"三个用简单几何字母形做的抽象构成。书里写着方法：用一套看不见的网格，安排字母形和负形的位置，让画面平衡。",en:"Three abstract compositions of simple geometric letterforms. The book states the method: an underlying, invisible grid places the letterforms and the negative shapes so the composition balances."},
+       {zh:"同样三个构成做了三遍：Illustrator 里的矢量版，手工画的版本，再在 Photoshop 里把手绘版换成九种配色。",en:"The same three compositions were made three times: as vectors in Illustrator, by hand in coloured pencil, and in Photoshop, where the hand-drawn versions were recoloured nine ways."}],
+    imgs:[["c2-ai","s3","514/1500",{zh:"Illustrator 版",en:"Illustrator"}],["c2-hand","s3","514/1500",{zh:"手绘版",en:"By hand"}],["c2-ps","s6","1262/1600",{zh:"Photoshop 换色",en:"Photoshop recolours"}]]},
+  {s:6,col:"#326084",pp:"pp. 12–19",n:{zh:"纽约：世界的文化之都",en:"New York City: Cultural Capital of the World"},
+    d:[{zh:"书里把纽约的“文化资本”落在三样东西上：独特的交通系统、路牌，和地铁。海报用的是我自己拍的纽约——23 街的路牌、天际线、地铁站台——再配上我自己设计的字。",en:"The book pins New York's cultural capital on three things: its unique transport system, its street signs and the subway. The posters use my own photographs of the city — the 23rd Street signs, the skyline, a subway platform — with lettering I designed."},
+       {zh:"一版是棕褐色的地铁车厢，定稿换成红黄配色的站台；最后把海报带到地铁口，贴在墙上拍成展示照片。",en:"One version is a sepia subway car; the final moves to the platform in red and yellow. Finally the poster went to a subway entrance and was photographed on the wall."}],
+    imgs:[["c3-sign","s3","618/925",{zh:"路牌",en:"Street signs"}],["c3-sky","s3","617/925",{zh:"天际线",en:"Skyline"}],["c3-v1","s3","1068/1600",{zh:"棕褐色的一版",en:"The sepia version"}],["c3-final","s3","1044/1600",{zh:"定稿",en:"Final"}],["c3-desk","s12","2000/1126",{zh:"最终展示：贴在地铁口",en:"Final presentation at a subway entrance"}]]},
+  {s:10,col:"#f0733a",pp:"pp. 20–25",n:{zh:"和平海报",en:"Peace poster"},
+    d:[{zh:"先用铅笔在纸上写了好几遍 Peace，书里收了三张照片；定稿把这个词放大成横跨两页的红字，一句手写的话从字母之间穿过去。",en:"First the word Peace, written out several times in pencil (the book keeps three photographs); the final blows the word up in red across both pages, with a handwritten line running between the letters."},
+       {zh:"后面一页是手写的和平句子，再后面是两张小卡片的配色版本。",en:"A page of handwritten lines about peace follows, then two smaller card versions in other colours."}],
+    imgs:[["c4-sketch","s4","1160/1500",{zh:"铅笔草图",en:"Pencil sketches"}],["c4-spread","s8","2000/1294",{zh:"跨页海报",en:"The poster across the spread"}],["c4-cards","s4","1133/1500",{zh:"两个配色版本",en:"Two colour versions"}]]},
+  {s:13,col:"#181513",pp:"pp. 26–33",tell:true,n:{zh:"威廉·退尔",en:"Wilhelm Tell"},
+    d:[{zh:"草图、苹果的照片、三张黑白和三张彩色海报。这个项目有单独的一页，过程拆得更细。",en:"Sketches, photographs of apples, three black-and-white and three colour posters. This project has its own page, with the process in much more detail."}]},
+  {s:17,col:"#585858",pp:"pp. 34–41",n:{zh:"《五至七时的克莱奥》",en:"Cléo from 5 to 7"},
+    d:[{zh:"为阿涅斯·瓦尔达的电影做了三张海报：一张用大字和色块，也做成了动画；另外两张用电影画面做拼贴。",en:"Three posters for Agnès Varda's film: one of large type and colour blocks, which was also animated, and two built as collages of film stills."},
+       {zh:"同一章还有林肯中心剧院标志的动画。两个动画在书里都印成了八帧，下面第 04 节把它们重新串起来。",en:"The same chapter has an animation for the Lincoln Center Theater logo. Both animations are printed as eight frames; section 04 below strings them back together."}],
+    imgs:[["c6-a","s4","1000/1500",{zh:"动画海报的最后一帧",en:"The animated poster, last frame"}],["c6-b","s4","1001/1500",{zh:"黑白拼贴海报",en:"Black-and-white collage poster"}],["c6-c","s4","985/1500",{zh:"红蓝拼贴海报",en:"Red and blue collage poster"}]]}
+];
+function drawPJ(){
+  D.getElementById("projList").innerHTML=PJ.map((p,i)=>`<article class="proj"><div><span class="no" style="background:${p.col}">${i+1}</span><h3 class="d">${esc(L(p.n))}</h3><p class="pp">${esc(p.pp)}</p>${p.d.map(x=>`<p>${esc(L(x))}</p>`).join("")}<div class="acts"><button class="btn" type="button" data-open="${p.s}">${esc(t("在书里打开 ↑","Open in the book ↑"))}</button></div></div>${p.tell?`<a class="tell" href="../wilhelm-tell/"><img src="../../images/tell/cover.jpg" alt="${esc(t("两张威廉·退尔海报","Two Wilhelm Tell posters"))}" loading="lazy"><span>${esc(t("看完整过程 →","See the full process →"))}</span></a>`:`<div class="gal" data-lb>${p.imgs.map(([f,sp,ar,c])=>`<figure class="fig ${sp}" style="margin:0"><button class="shot" type="button" style="aspect-ratio:${ar}" data-full="${C+f}.jpg" data-cap="${esc(c.zh)}" data-cap-en="${esc(c.en)}"><img src="${C+f}.jpg" alt="${esc(L(c))}" loading="lazy"></button><figcaption>${esc(L(c))}</figcaption></figure>`).join("")}</div>`}</article>`).join("");
+}
+D.getElementById("projList").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)book.go(+b.dataset.open)});
+
+/* ---------- 03 chapter openers ---------- */
+const OP=[[3,{zh:"1 · 展览海报",en:"1 · Exhibition posters"},2],[7,{zh:"2 · ABC 构成",en:"2 · ABC compositions"},4],[11,{zh:"3 · 纽约",en:"3 · New York"},6],[19,{zh:"4 · 和平",en:"4 · Peace"},10],[25,{zh:"5 · 威廉·退尔",en:"5 · Wilhelm Tell"},13],[33,{zh:"6 · 克莱奥",en:"6 · Cléo"},17]];
+function drawOp(){
+  D.getElementById("openers").innerHTML=OP.map(([i,c,s])=>`<button type="button" data-open="${s}" aria-label="${esc(t("在书里打开：","Open in the book: ")+L(c))}"><img src="${IMG}p${pad(i)}.webp" alt="" loading="lazy"><small>${esc(L(c))} · p.${i+1}</small></button>`).join("");
+}
+D.getElementById("openers").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)book.go(+b.dataset.open)});
+
+/* ---------- 04 the two animations, eight frames each ---------- */
+const AN={lct:{el:"aLct",n:{zh:"林肯中心剧院标志",en:"Lincoln Center Theater logo"},d:{zh:"灰色的块先变成线，字母一个个出现，拼成完整的标志；然后标志被一圈圈裁小，最后只剩一个黑点。",en:"Grey blocks turn into lines, letters appear one by one and lock into the full logo; then the logo is cropped smaller and smaller until only a black dot is left."}},
+          cleo:{el:"aCl",n:{zh:"《五至七时的克莱奥》动画海报",en:"Cléo from 5 to 7, animated poster"},d:{zh:"先出现 Cleo，再是巨大的 5 和 from，红色的 7 从右边盖过来，最后拼出整张海报；消失时颜色一层层褪掉，只剩一个 to。",en:"Cleo appears first, then a huge 5 and from; a red 7 sweeps in from the right and the poster completes; on the way out the colours fade layer by layer until only to remains."}}};
+const timers={};
+function drawAnim(k){
+  const a=AN[k],box=D.getElementById(a.el),fr=Array.from({length:8},(_,j)=>`${IMG}anim/${k}-${j+1}.webp`);
+  box.innerHTML=`<h3 class="d">${esc(L(a.n))}</h3><p>${esc(L(a.d))}</p><div class="stagef">${fr.map((f,j)=>`<img src="${f}" alt="${esc(t("第 "+(j+1)+" 帧","Frame "+(j+1)))}" class="${j===3?"on":""}" loading="lazy">`).join("")}</div><div class="strip">${fr.map((f,j)=>`<button type="button" data-j="${j}" class="${j===3?"on":""}" aria-label="${esc(t("第 "+(j+1)+" 帧","Frame "+(j+1)))}"><img src="${f}" alt="" loading="lazy"></button>`).join("")}<p class="ph">${esc(t("出现","Appearing"))}</p><p class="ph">${esc(t("消失","Disappearing"))}</p></div><div class="actl"><button class="btn" type="button" data-play>${esc(t("播放","Play"))}</button></div>`;
+  let j=3,play=false;
+  const show=n=>{j=(n+8)%8;box.querySelectorAll(".stagef img").forEach((im,q)=>im.classList.toggle("on",q===j));box.querySelectorAll(".strip button").forEach((b,q)=>b.classList.toggle("on",q===j))};
+  const stop=()=>{play=false;clearTimeout(timers[k]);box.querySelector("[data-play]").textContent=t("播放","Play")};
+  const tick=()=>{if(!play)return;show(j+1);timers[k]=setTimeout(tick,j===3?1400:j===7?900:560)};
+  box.querySelector("[data-play]").addEventListener("click",()=>{if(play){stop();return}play=true;box.querySelector("[data-play]").textContent=t("暂停","Pause");if(j===7)j=-1;tick()});
+  box.querySelector(".strip").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;stop();show(+b.dataset.j)});
+  box._start=()=>{if(!RM.matches&&!play){play=true;box.querySelector("[data-play]").textContent=t("暂停","Pause");j=-1;tick()}};
+  box._stop=stop;
+}
+function drawAnims(){clearTimeout(timers.lct);clearTimeout(timers.cleo);drawAnim("lct");drawAnim("cleo")}
+new IntersectionObserver(es=>es.forEach(en=>{const b=en.target;if(en.isIntersecting){b._start&&b._start()}else{b._stop&&b._stop()}}),{threshold:.4}).observe(D.getElementById("aLct"));
+new IntersectionObserver(es=>es.forEach(en=>{const b=en.target;if(en.isIntersecting){b._start&&b._start()}else{b._stop&&b._stop()}}),{threshold:.4}).observe(D.getElementById("aCl"));
+
+function all(){drawPJ();drawOp();drawAnims()}
+all();
+D.addEventListener("langchange",all);
+}
+</script>
+</body>
+</html>

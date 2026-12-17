@@ -224,6 +224,51 @@ dialog.lb .x{position:fixed;top:14px;right:14px;width:48px;height:48px;border-ra
 dialog.lb .nv{position:fixed;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:#fff3ea;color:#17151a;font-size:20px;cursor:pointer}
 dialog.lb .pv{left:14px}dialog.lb .nx{right:14px}
 
+/* ---------- flipbook (assets/flipbook.js): a sticky desk where scrolling turns the pages ---------- */
+.fbtrack{position:relative;height:calc(100svh + var(--leaves,8)*var(--per,62svh));margin-top:clamp(20px,3vw,36px)}
+.fbstage{position:sticky;top:64px;height:calc(100svh - 64px);display:flex;flex-direction:column;padding:12px 0 14px;background:var(--fbbg,light-dark(#ece6dc,#1d1a1f));overflow:hidden}
+@media(min-width:900px){.fbstage{top:114px;height:calc(100svh - 114px)}}
+.fbtrack.free{height:auto}.fbtrack.free .fbstage{position:relative;top:0;height:auto;padding:22px 0}.fbtrack.free .fb-box{flex:none}
+.fb-box{position:relative;flex:1;min-height:160px}
+.fb-cv{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;outline:none;cursor:pointer}
+.fb-cv.drag{cursor:grabbing!important}
+.fb-cv:focus-visible{outline:3px solid var(--orange);outline-offset:-3px;border-radius:12px}
+.fb-hint{position:absolute;left:50%;top:0;transform:translateX(-50%);margin:0;white-space:nowrap;font:600 13px var(--text);padding:6px 12px;border-radius:999px;background:var(--inkc);color:var(--paperc);pointer-events:none;transition:opacity .5s,transform .5s;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+.fb-hint.gone{opacity:0;transform:translate(-50%,-8px)}
+.fb-bar{display:flex;align-items:center;gap:10px;width:100%;max-width:900px;margin:10px auto 0;padding:0 16px}
+.fb-txt{flex:1;min-width:0;text-align:center;line-height:1.35}
+.fb-pg{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--mute);text-transform:uppercase;font-variant-numeric:tabular-nums}
+.fb-cap{font-size:15px;font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fb-b{width:44px;height:44px;flex:none;border-radius:50%;border:var(--frame);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer;display:grid;place-items:center;transition:background .2s,transform .2s}
+.fb-b:hover:not(:disabled){background:var(--orange);border-color:var(--orange);color:var(--inkc)}
+.fb-b:active:not(:disabled){transform:scale(.94)}
+.fb-b:disabled{opacity:.3;cursor:default}
+.fb-zoom{font-size:17px}
+.fb-rail{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:10px auto 0;padding:0 14px;max-width:1100px}
+.fb-dot{width:28px;height:28px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.fb-dot i{width:9px;height:9px;border-radius:50%;background:color-mix(in srgb,var(--ink) 28%,transparent);transition:width .3s var(--ease),background .3s}
+.fb-dot:hover i{background:var(--ink)}
+.fb-dot.on i{width:24px;border-radius:999px;background:var(--orange)}
+.fb-ch{min-height:34px;padding:0 12px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--ink) 20%,transparent);background:var(--card);color:var(--ink);font:600 13px var(--text);cursor:pointer;white-space:nowrap}
+.fb-ch:hover{border-color:var(--ink)}
+.fb-ch.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+dialog.fb-dlg{border:0;padding:0;background:transparent;max-width:98vw;max-height:96dvh;overflow:visible}
+dialog.fb-dlg::backdrop{background:rgba(12,10,14,.92)}
+.fb-zs{display:flex;justify-content:center;max-width:min(1600px,94vw);margin:auto;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.fb-zs img{width:auto;max-height:84dvh;max-width:47vw;height:auto;display:block;background:#fff}
+.fb-zs.one img{max-width:92vw}
+.fb-zc{color:#fff3ea;margin:12px 0 0;font-size:15px;text-align:center}
+dialog.fb-dlg .x{position:fixed;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;background:#fff3ea;color:#17151a;font-size:24px;cursor:pointer}
+dialog.fb-dlg .nv{position:fixed;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:#fff3ea;color:#17151a;font-size:20px;cursor:pointer}
+dialog.fb-dlg .nv:disabled{opacity:.3}
+dialog.fb-dlg .pv{left:14px}dialog.fb-dlg .nx{right:14px}
+@media(max-width:600px){.fb-cap{font-size:14px}.fb-bar{gap:6px;padding:0 10px}.fb-b{width:40px;height:40px}.fb-ch{min-height:32px;padding:0 10px;font-size:12px}.fb-zs img{max-width:48vw}}
+/* a magnifying loupe for fine print and hairlines: .loupe[data-hi] */
+.loupe{position:relative;cursor:zoom-in}
+.loupe .lens{position:absolute;width:190px;height:190px;border-radius:50%;pointer-events:none;border:3px solid var(--paperc);box-shadow:0 10px 30px rgba(0,0,0,.35);background-repeat:no-repeat;opacity:0;transform:scale(.6);transition:opacity .2s,transform .25s var(--spring);z-index:3}
+.loupe.on .lens{opacity:1;transform:none}
+@media(hover:none){.loupe .lens{display:none}}
+
 @media(max-width:900px){
 .two,.two.rev,.two.even{grid-template-columns:minmax(0,1fr)}
 .gal .s2,.gal .s3,.gal .s4,.gal .s5{grid-column:span 6}
